@@ -1,6 +1,6 @@
 # US-01M4APDJ: Take badge, list, detail and tree vocabulary from GET /api/v1/vocab
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BEX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

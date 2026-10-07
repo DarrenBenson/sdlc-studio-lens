@@ -9,8 +9,8 @@
 | --- | --- |
 | Proposed | 10 |
 | Approved | 0 |
-| In Progress | 3 |
-| Complete | 22 |
+| In Progress | 0 |
+| Complete | 25 |
 | Rejected | 0 |
 | Deferred | 0 |
 | inbox | 0 |
@@ -47,9 +47,9 @@
 | [CR-01KXCA1Q](CR-01KXCA1Q-wire-ci-to-push-and-pr-and-settle.md) | Wire CI to push and PR, and settle the E2E suite | High | Complete | Improvement | -- | 2026-07-13 |
 | [CR-01KXCAHV](CR-01KXCAHV-incremental-github-sync-hybrid-tarball-plus-trees-and.md) | Incremental GitHub sync: hybrid tarball plus Trees and Blobs re-sync | High | Complete | Feature | -- | 2026-07-13 |
 | [CR-01KXCAZJ](CR-01KXCAZJ-commit-sha-poll-trigger-to-keep-github-projects.md) | Commit-SHA poll trigger to keep GitHub projects fresh | Medium | Complete | Feature | -- | 2026-07-13 |
-| [CR-01M46BAX](CR-01M46BAX-migrate-the-lens-workspace-to-skill-6-1.md) | Migrate the lens workspace to skill 6.1 and re-baseline it | High | In Progress | Maintenance | -- | 2026-10-05 |
-| [CR-01M46BQ8](CR-01M46BQ8-prd-v2-0-the-lens-as-an-observability.md) | PRD v2.0: the lens as an observability plane, with a project-manager persona | High | In Progress | Documentation | -- | 2026-10-05 |
-| [CR-01M46BEX](CR-01M46BEX-read-a-skill-6-1-workspace-correctly-from.md) | Read a skill 6.1 workspace correctly, from one vocabulary source | High | In Progress | Feature | -- | 2026-10-05 |
+| [CR-01M46BAX](CR-01M46BAX-migrate-the-lens-workspace-to-skill-6-1.md) | Migrate the lens workspace to skill 6.1 and re-baseline it | High | Complete | Maintenance | -- | 2026-10-05 |
+| [CR-01M46BQ8](CR-01M46BQ8-prd-v2-0-the-lens-as-an-observability.md) | PRD v2.0: the lens as an observability plane, with a project-manager persona | High | Complete | Documentation | -- | 2026-10-05 |
+| [CR-01M46BEX](CR-01M46BEX-read-a-skill-6-1-workspace-correctly-from.md) | Read a skill 6.1 workspace correctly, from one vocabulary source | High | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46BKF](CR-01M46BKF-ingest-allow-listed-structured-records-alongside-the-markdown.md) | Ingest allow-listed structured records alongside the markdown | High | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46B00](CR-01M46B00-extract-structure-from-the-tracked-markdown-evidence.md) | Extract structure from the tracked markdown evidence | Medium | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46B9P](CR-01M46B9P-sprints-and-reports-view.md) | Sprints and reports view | High | Proposed | Feature | -- | 2026-10-05 |

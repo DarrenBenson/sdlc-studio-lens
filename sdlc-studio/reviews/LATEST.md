@@ -1,5 +1,10 @@
 # Latest state
 
+<!-- close-status:begin -->
+> **RUN-01M4B28Q closed goal-reached.** 11 unit(s) in the batch. This was a `plan` rung, not a build - its units end at their own terminal and no Done sign-off is owed.
+> Stamped by `sprint close` - edit the prose below, not this block.
+<!-- close-status:end -->
+
 > **As of:** 2026-10-07 - Sprint 0 (RUN-01M4B28Q) is built and in Review. Not signed.
 
 **Read first:** [RV0003](RV0003-observability-gap-analysis-against-skill-6-1.md), the gap analysis between the lens

@@ -11,8 +11,8 @@
 | Ready | 0 |
 | Planned | 0 |
 | In Progress | 0 |
-| Review | 10 |
-| Done | 46 |
+| Review | 0 |
+| Done | 56 |
 | Not Started | 0 |
 | Superseded | 2 |
 | **Total** | **58** |
@@ -131,26 +131,26 @@
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US-01M4AP49](US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md) | Clear the 13 shipped bugs from the engagement floor | Review | 2 | -- |
-| [US-01M4APFW](US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md) | Refresh agent instructions from the skill 6.1 template | Review | 2 | -- |
-| [US-01M4APNS](US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md) | Clear the Done-story placeholders and record EP0005's resolved question | Review | 5 | -- |
+| [US-01M4AP49](US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md) | Clear the 13 shipped bugs from the engagement floor | Done | 2 | -- |
+| [US-01M4APFW](US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md) | Refresh agent instructions from the skill 6.1 template | Done | 2 | -- |
+| [US-01M4APNS](US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md) | Clear the Done-story placeholders and record EP0005's resolved question | Done | 5 | -- |
 
 ### [EP-01M4APGG: Write the observability-plane PRD and the project-manager persona](../epics/EP-01M4APGG-write-the-observability-plane-prd-and-the-project.md)
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US-01M4APFD](US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md) | Add a project-manager persona and rewrite the developer persona | Review | 3 | -- |
-| [US-01M4APH4](US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md) | Rewrite the PRD to v2.0 with shipped and unstarted features | Review | 5 | -- |
+| [US-01M4APFD](US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md) | Add a project-manager persona and rewrite the developer persona | Done | 3 | -- |
+| [US-01M4APH4](US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md) | Rewrite the PRD to v2.0 with shipped and unstarted features | Done | 5 | -- |
 
 ### [EP-01M4APJP: Read a skill 6.1 workspace from one vocabulary](../epics/EP-01M4APJP-read-a-skill-6-1-workspace-from-one.md)
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US-01M4AP74](US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md) | Sync issue, charter and report artefacts, including archive indexes | Review | 5 | -- |
-| [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | Review | 5 | -- |
-| [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | Review | 5 | -- |
-| [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | Review | 3 | -- |
-| [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | Review | 5 | -- |
+| [US-01M4AP74](US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md) | Sync issue, charter and report artefacts, including archive indexes | Done | 5 | -- |
+| [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | Done | 5 | -- |
+| [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | Done | 5 | -- |
+| [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | Done | 3 | -- |
+| [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | Done | 5 | -- |
 
 ## All Stories
 
@@ -204,16 +204,16 @@
 | [US-01KXDD5K](US-01KXDD5K-poll-the-branch-head-sha-one-cheap-call.md) | Poll the branch head SHA: one cheap call, and only advance it on a successful sync | EP-01KXDDG7 | Done | 3 | Priya Nair (Engineering amigo) |
 | [US-01KXDD0K](US-01KXDD0K-run-the-poller-in-process-isolated-per-project.md) | Run the poller in-process, isolated per project, and shut it down cleanly | EP-01KXDDG7 | Done | 3 | Priya Nair (Engineering amigo) |
 | [US-01KXDDA0](US-01KXDDA0-make-auto-sync-opt-in-and-make-staleness.md) | Make auto-sync opt-in and make staleness legible in the UI | EP-01KXDDG7 | Done | 2 | Elena Foss (Product amigo) |
-| [US-01M4APFW](US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md) | Refresh agent instructions from the skill 6.1 template | EP-01M4APDA | Review | 2 | -- |
-| [US-01M4APNS](US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md) | Clear the Done-story placeholders and record EP0005's resolved question | EP-01M4APDA | Review | 5 | -- |
-| [US-01M4AP49](US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md) | Clear the 13 shipped bugs from the engagement floor | EP-01M4APDA | Review | 2 | -- |
-| [US-01M4APH4](US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md) | Rewrite the PRD to v2.0 with shipped and unstarted features | EP-01M4APGG | Review | 5 | -- |
-| [US-01M4APFD](US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md) | Add a project-manager persona and rewrite the developer persona | EP-01M4APGG | Review | 3 | -- |
-| [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | EP-01M4APJP | Review | 5 | -- |
-| [US-01M4AP74](US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md) | Sync issue, charter and report artefacts, including archive indexes | EP-01M4APJP | Review | 5 | -- |
-| [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | EP-01M4APJP | Review | 5 | -- |
-| [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | EP-01M4APJP | Review | 3 | -- |
-| [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | EP-01M4APJP | Review | 5 | -- |
+| [US-01M4APFW](US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md) | Refresh agent instructions from the skill 6.1 template | EP-01M4APDA | Done | 2 | -- |
+| [US-01M4APNS](US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md) | Clear the Done-story placeholders and record EP0005's resolved question | EP-01M4APDA | Done | 5 | -- |
+| [US-01M4AP49](US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md) | Clear the 13 shipped bugs from the engagement floor | EP-01M4APDA | Done | 2 | -- |
+| [US-01M4APH4](US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md) | Rewrite the PRD to v2.0 with shipped and unstarted features | EP-01M4APGG | Done | 5 | -- |
+| [US-01M4APFD](US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md) | Add a project-manager persona and rewrite the developer persona | EP-01M4APGG | Done | 3 | -- |
+| [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | EP-01M4APJP | Done | 5 | -- |
+| [US-01M4AP74](US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md) | Sync issue, charter and report artefacts, including archive indexes | EP-01M4APJP | Done | 5 | -- |
+| [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | EP-01M4APJP | Done | 5 | -- |
+| [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | EP-01M4APJP | Done | 3 | -- |
+| [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | EP-01M4APJP | Done | 5 | -- |
 
 ## Notes
 

@@ -1,6 +1,6 @@
 # US-01M4APFQ: Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BEX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

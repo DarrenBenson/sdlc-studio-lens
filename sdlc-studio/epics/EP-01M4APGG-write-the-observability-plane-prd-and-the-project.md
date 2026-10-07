@@ -1,6 +1,6 @@
 # EP-01M4APGG: Write the observability-plane PRD and the project-manager persona
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 8
 > **Parent:** CR-01M46BQ8
 > **Created:** 2026-10-07
@@ -14,8 +14,8 @@ Decomposed from CR-01M46BQ8. Delivers the work CR-01M46BQ8 requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M4APH4: Rewrite the PRD to v2.0 with shipped and unstarted features](../stories/US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md)
-- [ ] [US-01M4APFD: Add a project-manager persona and rewrite the developer persona](../stories/US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md)
+- [x] [US-01M4APH4: Rewrite the PRD to v2.0 with shipped and unstarted features](../stories/US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md)
+- [x] [US-01M4APFD: Add a project-manager persona and rewrite the developer persona](../stories/US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md)
 
 ## Acceptance Criteria (Epic Level)
 

@@ -1,6 +1,6 @@
 # US-01M4APFW: Refresh agent instructions from the skill 6.1 template
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BAX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

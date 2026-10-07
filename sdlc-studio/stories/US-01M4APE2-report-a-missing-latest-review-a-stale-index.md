@@ -1,6 +1,6 @@
 # US-01M4APE2: Report a missing LATEST review, a stale index stamp, and an unsigned report
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BEX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

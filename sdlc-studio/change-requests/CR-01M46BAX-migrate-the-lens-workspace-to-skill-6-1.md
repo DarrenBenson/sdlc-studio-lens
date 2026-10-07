@@ -1,6 +1,6 @@
 # CR-01M46BAX: Migrate the lens workspace to skill 6.1 and re-baseline it
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M4APDA
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05

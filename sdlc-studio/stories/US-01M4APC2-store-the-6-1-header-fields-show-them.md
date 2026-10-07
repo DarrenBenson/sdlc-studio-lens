@@ -1,6 +1,6 @@
 # US-01M4APC2: Store the 6.1 header fields, show them, and bump the parser epoch
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BEX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

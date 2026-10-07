@@ -1,6 +1,6 @@
 # EP-01M4APDA: Re-baseline the lens workspace on skill 6.1
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 9
 > **Parent:** CR-01M46BAX
 > **Created:** 2026-10-07
@@ -14,9 +14,9 @@ Decomposed from CR-01M46BAX. Delivers the work CR-01M46BAX requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M4APFW: Refresh agent instructions from the skill 6.1 template](../stories/US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md)
-- [ ] [US-01M4APNS: Clear the Done-story placeholders and record EP0005's resolved question](../stories/US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md)
-- [ ] [US-01M4AP49: Clear the 13 shipped bugs from the engagement floor](../stories/US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md)
+- [x] [US-01M4APFW: Refresh agent instructions from the skill 6.1 template](../stories/US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md)
+- [x] [US-01M4APNS: Clear the Done-story placeholders and record EP0005's resolved question](../stories/US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md)
+- [x] [US-01M4AP49: Clear the 13 shipped bugs from the engagement floor](../stories/US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md)
 
 ## Acceptance Criteria (Epic Level)
 

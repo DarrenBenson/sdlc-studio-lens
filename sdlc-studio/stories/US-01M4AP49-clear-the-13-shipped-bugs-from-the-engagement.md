@@ -1,6 +1,6 @@
 # US-01M4AP49: Clear the 13 shipped bugs from the engagement floor
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BAX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

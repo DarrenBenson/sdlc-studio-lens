@@ -21,3 +21,4 @@ Registry of sprint/batch retrospectives.
 | [RETRO-0006](RETRO0006-add-project-overhaul-sprint-browse-every-connection-plus.md) | Add-project overhaul sprint: browse every connection, plus three review fixes | 2026-07-12 | -- | -- |
 | [RETRO-0007](RETRO0007-incremental-sync-sprint-ci-that-gates-and-three.md) | Incremental sync sprint: CI that gates, and three critics that found what green could not | 2026-07-13 | -- | -- |
 | [RETRO-0008](RETRO0008-poll-trigger-sprint-the-critic-found-three-high.md) | Poll-trigger sprint: the critic found three HIGH bugs in a 300-line feature | 2026-07-13 | -- | -- |
+| [RETRO-0009](RETRO0009-the-lens-validates-as-a-6-1-project.md) | The lens validates as a 6.1 project and reads a 6.1 workspace from one vocabulary | 2026-10-07 | -- | -- |

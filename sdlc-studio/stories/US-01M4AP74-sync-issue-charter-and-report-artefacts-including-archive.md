@@ -1,6 +1,6 @@
 # US-01M4AP74: Sync issue, charter and report artefacts, including archive indexes
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BEX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

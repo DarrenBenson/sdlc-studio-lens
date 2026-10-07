@@ -1,6 +1,6 @@
 # EP-01M4APJP: Read a skill 6.1 workspace from one vocabulary
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 23
 > **Parent:** CR-01M46BEX
 > **Created:** 2026-10-07
@@ -14,11 +14,11 @@ Decomposed from CR-01M46BEX. Delivers the work CR-01M46BEX requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M4APFQ: Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses](../stories/US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md)
-- [ ] [US-01M4AP74: Sync issue, charter and report artefacts, including archive indexes](../stories/US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md)
-- [ ] [US-01M4APC2: Store the 6.1 header fields, show them, and bump the parser epoch](../stories/US-01M4APC2-store-the-6-1-header-fields-show-them.md)
-- [ ] [US-01M4APE2: Report a missing LATEST review, a stale index stamp, and an unsigned report](../stories/US-01M4APE2-report-a-missing-latest-review-a-stale-index.md)
-- [ ] [US-01M4APDJ: Take badge, list, detail and tree vocabulary from GET /api/v1/vocab](../stories/US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md)
+- [x] [US-01M4APFQ: Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses](../stories/US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md)
+- [x] [US-01M4AP74: Sync issue, charter and report artefacts, including archive indexes](../stories/US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md)
+- [x] [US-01M4APC2: Store the 6.1 header fields, show them, and bump the parser epoch](../stories/US-01M4APC2-store-the-6-1-header-fields-show-them.md)
+- [x] [US-01M4APE2: Report a missing LATEST review, a stale index stamp, and an unsigned report](../stories/US-01M4APE2-report-a-missing-latest-review-a-stale-index.md)
+- [x] [US-01M4APDJ: Take badge, list, detail and tree vocabulary from GET /api/v1/vocab](../stories/US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md)
 
 ## Acceptance Criteria (Epic Level)
 

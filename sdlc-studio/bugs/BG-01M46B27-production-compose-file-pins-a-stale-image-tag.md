@@ -1,6 +1,6 @@
 # BG-01M46B27: Production compose file pins a stale image tag
 
-> **Status:** In Progress
+> **Status:** Fixed
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new

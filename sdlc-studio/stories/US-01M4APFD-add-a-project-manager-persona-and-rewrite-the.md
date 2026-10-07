@@ -1,6 +1,6 @@
 # US-01M4APFD: Add a project-manager persona and rewrite the developer persona
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BQ8
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

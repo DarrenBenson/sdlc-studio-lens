@@ -1,6 +1,6 @@
 # US-01M4APH4: Rewrite the PRD to v2.0 with shipped and unstarted features
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BQ8
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new

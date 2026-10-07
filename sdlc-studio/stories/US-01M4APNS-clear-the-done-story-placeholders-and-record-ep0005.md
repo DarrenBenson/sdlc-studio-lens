@@ -1,6 +1,6 @@
 # US-01M4APNS: Clear the Done-story placeholders and record EP0005's resolved question
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BAX
 > **Created:** 2026-10-07
 > **Created-by:** sdlc-studio new
