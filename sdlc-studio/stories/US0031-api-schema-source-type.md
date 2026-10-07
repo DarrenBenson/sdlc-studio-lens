@@ -204,7 +204,7 @@ Only `"local"` and `"github"` are valid. A `Literal["local", "github"]` type or 
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

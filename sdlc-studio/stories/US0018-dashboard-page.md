@@ -146,7 +146,7 @@ The dashboard is the application landing page (route `/`). It displays a card fo
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

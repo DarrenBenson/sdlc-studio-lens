@@ -14,9 +14,11 @@ Confidence: INFERRED
 ## Who They Are
 
 Elena is a product-minded engineer who builds tools for developers and has watched too many internal
-tools die of feature creep. She knows the single user of this dashboard - a developer managing a
-handful of sdlc-studio projects on a homelab who wants visual oversight without walking the
-filesystem. She measures every proposed feature against that one person's actual working session.
+tools die of feature creep. The primary reader of this dashboard is a project manager with no
+harness and no repo-write access. The developer on the homelab is secondary: he registers projects
+and checks that a sync matches the files. She measures every proposed feature against the project
+manager's actual review, and against the developer's working session only where he is the one
+using it.
 
 ## Craft Goals
 

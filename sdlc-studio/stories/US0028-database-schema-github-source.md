@@ -142,7 +142,7 @@ access_token: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

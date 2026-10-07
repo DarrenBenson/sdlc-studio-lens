@@ -343,6 +343,24 @@ export async function checkRepoHasSdlcStudio(
   return data.has_sdlc_studio;
 }
 
+export interface VocabResponse {
+  statuses: Record<string, string[]>;
+  terminal: Record<string, string[]>;
+  prefixes: Record<string, string>;
+  colours: Record<string, string>;
+  types: string[];
+  type_labels: Record<string, string>;
+}
+
+/** The one vocabulary. Badge colours, type lists and id prefixes come from here. */
+export async function fetchVocab(): Promise<VocabResponse> {
+  const res = await fetch(`${BASE}/vocab`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<VocabResponse>;
+}
+
 /** Search documents by query. */
 export async function fetchSearchResults(
   params: Record<string, string>,

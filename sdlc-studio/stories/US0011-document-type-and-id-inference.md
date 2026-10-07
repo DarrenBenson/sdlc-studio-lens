@@ -155,7 +155,7 @@ sdlc-studio uses consistent naming conventions: epics are `EP0001.md`, stories a
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

@@ -139,7 +139,7 @@ The sidebar is the persistent navigation element visible on every page. It lists
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

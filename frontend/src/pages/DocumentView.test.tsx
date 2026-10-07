@@ -12,6 +12,7 @@ import type { DocumentDetail } from "../types/index.ts";
 import { DocumentView } from "./DocumentView.tsx";
 
 vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: { EP: "epic", US: "story" }, colours: { Done: "done" } })),
   fetchProjects: vi.fn(),
   fetchProject: vi.fn(),
   createProject: vi.fn(),
@@ -570,6 +571,25 @@ describe("CR-01KXASF9: metadata header card", () => {
     expect(article.textContent).not.toContain("Raised by");
     // Body prose after the metadata is preserved.
     expect(within(article).getByText("Body prose here.")).toBeInTheDocument();
+  });
+});
+
+describe("6.1 header fields", () => {
+  it("shows Size, Affects, Estimated-by and Delivered-by", async () => {
+    mockFetchDocument.mockResolvedValueOnce({
+      ...sampleDocument,
+      metadata: {
+        size: "M",
+        affects: "src/a.py",
+        "estimated-by": "Priya",
+        "delivered-by": "the build",
+      },
+    });
+    renderDocumentView();
+    expect(await screen.findByText("Size")).toBeInTheDocument();
+    expect(screen.getByText("Affects")).toBeInTheDocument();
+    expect(screen.getByText("Estimated-by")).toBeInTheDocument();
+    expect(screen.getByText("Delivered-by")).toBeInTheDocument();
   });
 });
 

@@ -1,6 +1,7 @@
 # CR-01M46BQ8: PRD v2.0: the lens as an observability plane, with a project-manager persona
 
-> **Status:** Proposed
+> **Status:** In Progress
+> **Decomposed-into:** EP-01M4APGG
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new

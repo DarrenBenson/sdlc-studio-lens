@@ -12,7 +12,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { fetchProject, fetchProjectStats } from "../api/client.ts";
+import { fetchProject, fetchProjectStats, fetchVocab } from "../api/client.ts";
 import { ProgressRing } from "../components/ProgressRing.tsx";
 import { StatsCard } from "../components/StatsCard.tsx";
 import { ChartTooltip } from "../components/ChartTooltip.tsx";
@@ -26,6 +26,23 @@ export function ProjectDetail() {
   const [project, setProject] = useState<Project | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [statusOrder, setStatusOrder] = useState<string[]>([]);
+
+  useEffect(() => {
+    let live = true;
+    fetchVocab()
+      .then((vocab) => {
+        if (!live) return;
+        const order = [...new Set(Object.values(vocab.statuses).flat())];
+        setStatusOrder(["null", ...order]);
+      })
+      .catch(() => {
+        /* chart order stays unsorted until the vocabulary responds */
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const load = useCallback(() => {
     if (!slug) return;
@@ -95,10 +112,6 @@ export function ProjectDetail() {
     mergedStatus[normalised] = (mergedStatus[normalised] ?? 0) + count;
   }
 
-  const STATUS_ORDER = [
-    "null", "Draft", "Ready", "Planned", "In Progress",
-    "Review", "Active", "Done", "Won't Implement",
-  ];
   const statusData = Object.entries(mergedStatus)
     .map(([name, value]) => ({
       name,
@@ -107,8 +120,8 @@ export function ProjectDetail() {
       fill: STATUS_COLOURS[name] ?? (name === "Done" ? STATUS_COLOURS["Done"] : CHART_THEME.text),
     }))
     .sort((a, b) => {
-      const ai = STATUS_ORDER.indexOf(a.name);
-      const bi = STATUS_ORDER.indexOf(b.name);
+      const ai = statusOrder.indexOf(a.name);
+      const bi = statusOrder.indexOf(b.name);
       return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
     });
 

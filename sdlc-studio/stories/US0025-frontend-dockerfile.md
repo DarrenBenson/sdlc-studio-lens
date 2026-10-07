@@ -150,7 +150,7 @@ EXPOSE 80
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

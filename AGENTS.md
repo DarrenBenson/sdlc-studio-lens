@@ -8,9 +8,11 @@ point to it rather than duplicate it.
 
 ## Operating doctrine
 
+`<skill>` below is the folder the sdlc-studio skill is installed in for your tool: `~/.claude/skills/sdlc-studio` (Claude Code), `~/.agents/skills/sdlc-studio` (Copilot CLI, Codex, Gemini CLI, Cursor), or `.claude/skills/sdlc-studio` / `.agents/skills/sdlc-studio` in this repository for a project-local install.
+
 This project runs on the **sdlc-studio** skill. Before substantive work:
 
-1. Read `.claude/skills/sdlc-studio/reference-doctrine.md` - the project-agnostic
+1. Read `<skill>/reference-doctrine.md` - the project-agnostic
    operating rules (the SDLC is the operating system; files are truth, indexes are
    derived; reconcile cadence; TDD by default).
 2. Read `sdlc-studio/reviews/LATEST.md` for current orientation (created on first review).
@@ -34,6 +36,12 @@ In order, before tagging any release:
 2. `/sdlc-studio review` - the full review set, **all five legs: PRD - TRD - TSD - Persona -
    CODE**. The CODE leg is not optional; doc-only review never finds a crash bug, a deploy gap,
    or an untested hot path.
+
+**Review is independent of the author.** Whoever wrote the change never records its
+verdict. One independent reviewer (a fresh context that did not write the code)
+records each unit's delivery verdict with `critic.py record`, and its APPROVE decides
+the unit. The run is then signed once, with `sprint sign`, by its reviewer of
+record, never a unit's author or a reviewer recorded on it.
 
 Triage and **fix** the findings before tagging. No exceptions - even a genuine production
 hotfix files a `bug` (rationale + `Verify:` expression + audit pin).

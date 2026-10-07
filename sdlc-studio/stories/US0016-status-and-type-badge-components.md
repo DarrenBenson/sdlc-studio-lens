@@ -154,7 +154,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

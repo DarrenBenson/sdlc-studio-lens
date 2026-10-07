@@ -1,54 +1,16 @@
-const DONE = "bg-badge-done/15 text-badge-done";
-const PROGRESS = "bg-badge-progress/15 text-badge-progress";
-const DRAFT = "bg-badge-draft/15 text-badge-draft";
-const BLOCKED = "bg-badge-blocked/15 text-badge-blocked";
-const REVIEW = "bg-badge-review/15 text-badge-review";
-const READY = "bg-badge-ready/15 text-badge-ready";
-const PLANNED = "bg-badge-planned/15 text-badge-planned";
-const INBOX = "bg-badge-inbox/15 text-badge-inbox";
+import { useEffect, useState } from "react";
 
-// Full schema-v3 vocabulary across all artefact types, grouped by lifecycle stage.
-const STATUS_CLASSES: Record<string, string> = {
-  // Terminal / complete
-  Done: DONE,
-  Complete: DONE,
-  Fixed: DONE,
-  Verified: DONE,
-  Closed: DONE,
-  Accepted: DONE,
-  // In-flight
-  "In Progress": PROGRESS,
-  Planning: PROGRESS,
-  Implementing: PROGRESS,
-  Testing: PROGRESS,
-  Verifying: PROGRESS,
-  Reviewing: PROGRESS,
-  Checking: PROGRESS,
-  "In Review": PROGRESS,
-  // Review / awaiting
-  Review: REVIEW,
-  // Ready / approved
-  Ready: READY,
-  Approved: READY,
-  // Planned / created
-  Planned: PLANNED,
-  Created: PLANNED,
-  // Draft / proposed (not started)
-  Draft: DRAFT,
-  Proposed: DRAFT,
-  "Not Started": DRAFT,
-  // Triage lane
-  inbox: INBOX,
-  // Blocked / rejected / abandoned
-  Blocked: BLOCKED,
-  Rejected: BLOCKED,
-  "Won't Fix": BLOCKED,
-  "Won't Implement": BLOCKED,
-  Withdrawn: BLOCKED,
-  // Inactive (deferred/paused/superseded) - muted grey
-  Deferred: DRAFT,
-  Paused: DRAFT,
-  Superseded: DRAFT,
+import { fetchVocab } from "../api/client.ts";
+
+const COLOUR_CLASS: Record<string, string> = {
+  done: "bg-badge-done/15 text-badge-done",
+  progress: "bg-badge-progress/15 text-badge-progress",
+  draft: "bg-badge-draft/15 text-badge-draft",
+  blocked: "bg-badge-blocked/15 text-badge-blocked",
+  review: "bg-badge-review/15 text-badge-review",
+  ready: "bg-badge-ready/15 text-badge-ready",
+  planned: "bg-badge-planned/15 text-badge-planned",
+  inbox: "bg-badge-inbox/15 text-badge-inbox",
 };
 
 const DEFAULT_CLASS = "bg-badge-default/15 text-badge-default";
@@ -59,7 +21,23 @@ interface StatusBadgeProps {
 
 export function StatusBadge({ status }: StatusBadgeProps): React.JSX.Element {
   const trimmed = status?.trim() || "Unknown";
-  const colourClass = STATUS_CLASSES[trimmed] ?? DEFAULT_CLASS;
+  const [token, setToken] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetchVocab()
+      .then((vocab) => {
+        if (live) setToken(vocab.colours[trimmed] ?? null);
+      })
+      .catch(() => {
+        if (live) setToken(null);
+      });
+    return () => {
+      live = false;
+    };
+  }, [trimmed]);
+
+  const colourClass = (token && COLOUR_CLASS[token]) || DEFAULT_CLASS;
 
   return (
     <span

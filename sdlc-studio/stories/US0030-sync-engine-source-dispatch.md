@@ -172,7 +172,7 @@ The existing code that walks the filesystem, reads file content, and computes SH
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

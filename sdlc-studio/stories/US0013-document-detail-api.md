@@ -153,7 +153,7 @@ The document detail endpoint returns the full document including raw markdown co
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

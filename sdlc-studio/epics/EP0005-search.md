@@ -191,8 +191,11 @@ Type a term into the search bar and instantly see matching documents from all pr
 
 ## Open Questions
 
-- [x] Should FTS5 use porter stemmer or unicode61 tokeniser? - Owner: Darren
-  **Resolved:** unicode61 with `tokenchars '_'`. Technical documents need exact matching over stemmed recall. Underscore as a token character keeps snake_case identifiers intact. See TRD §12 for full rationale.
+None.
+
+## Resolved Questions
+
+- Should FTS5 use porter stemmer or unicode61 tokeniser? Owner: Darren. Ruling: unicode61 with tokenchars `_`. Technical documents need exact matching over stemmed recall. Underscore as a token character keeps snake_case identifiers intact. See TRD section 12 for the full rationale.
 
 ## Revision History
 

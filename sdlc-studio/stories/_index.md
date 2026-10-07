@@ -11,11 +11,11 @@
 | Ready | 0 |
 | Planned | 0 |
 | In Progress | 0 |
-| Review | 0 |
+| Review | 10 |
 | Done | 46 |
 | Not Started | 0 |
 | Superseded | 2 |
-| **Total** | **48** |
+| **Total** | **58** |
 
 ## Stories by Epic
 
@@ -23,68 +23,68 @@
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0001](US0001-register-new-project.md) | Register a New Project | Done | -- | Darren |
-| [US0002](US0002-project-list-and-management-api.md) | Project List and Management API | Done | -- | Darren |
-| [US0003](US0003-trigger-sync-and-track-status.md) | Trigger Sync and Track Status | Done | -- | Darren |
-| [US0004](US0004-settings-page-project-management.md) | Settings Page - Project Management | Done | -- | Darren |
-| [US0005](US0005-sidebar-project-navigation.md) | Sidebar Project Navigation | Done | -- | Darren |
+| [US0001](US0001-register-new-project.md) | Register a New Project | Done | 5 | Darren |
+| [US0002](US0002-project-list-and-management-api.md) | Project List and Management API | Done | 3 | Darren |
+| [US0003](US0003-trigger-sync-and-track-status.md) | Trigger Sync and Track Status | Done | 5 | Darren |
+| [US0004](US0004-settings-page-project-management.md) | Settings Page - Project Management | Done | 5 | Darren |
+| [US0005](US0005-sidebar-project-navigation.md) | Sidebar Project Navigation | Done | 3 | Darren |
 
 ### EP0002DOCUMENTSYNCPARSINGEPICSEP0002DOCUMENTSYNCANDPARSINGMD
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0006](US0006-blockquote-frontmatter-parser.md) | Blockquote Frontmatter Parser | Done | -- | Darren |
-| [US0007](US0007-filesystem-sync-service.md) | Filesystem Sync Service | Done | -- | Darren |
-| [US0008](US0008-change-detection-and-skip-logic.md) | Change Detection via SHA-256 Hashing | Done | -- | Darren |
-| [US0009](US0009-document-deletion-detection.md) | Document Deletion Detection | Done | -- | Darren |
-| [US0010](US0010-fts5-search-index-management.md) | FTS5 Search Index Management | Done | -- | Darren |
-| [US0011](US0011-document-type-and-id-inference.md) | Document Type and ID Inference | Done | -- | Darren |
+| [US0006](US0006-blockquote-frontmatter-parser.md) | Blockquote Frontmatter Parser | Done | 5 | Darren |
+| [US0007](US0007-filesystem-sync-service.md) | Filesystem Sync Service | Done | 8 | Darren |
+| [US0008](US0008-change-detection-and-skip-logic.md) | Change Detection via SHA-256 Hashing | Done | 3 | Darren |
+| [US0009](US0009-document-deletion-detection.md) | Document Deletion Detection | Done | 3 | Darren |
+| [US0010](US0010-fts5-search-index-management.md) | FTS5 Search Index Management | Done | 5 | Darren |
+| [US0011](US0011-document-type-and-id-inference.md) | Document Type and ID Inference | Done | 3 | Darren |
 
 ### EP0003DOCUMENTBROWSINGEPICSEP0003DOCUMENTBROWSINGMD
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0012](US0012-document-list-api.md) | Document List API with Filtering | Done | -- | Darren |
-| [US0013](US0013-document-detail-api.md) | Document Detail API | Done | -- | Darren |
-| [US0014](US0014-document-list-page.md) | Document List Page | Done | -- | Darren |
-| [US0015](US0015-document-view-page.md) | Document View Page | Done | -- | Darren |
-| [US0016](US0016-status-and-type-badge-components.md) | Status and Type Badge Components | Done | -- | Darren |
+| [US0012](US0012-document-list-api.md) | Document List API with Filtering | Done | 5 | Darren |
+| [US0013](US0013-document-detail-api.md) | Document Detail API | Done | 3 | Darren |
+| [US0014](US0014-document-list-page.md) | Document List Page | Done | 5 | Darren |
+| [US0015](US0015-document-view-page.md) | Document View Page | Done | 5 | Darren |
+| [US0016](US0016-status-and-type-badge-components.md) | Status and Type Badge Components | Done | 3 | Darren |
 
 ### EP0004DASHBOARDSTATISTICSEPICSEP0004DASHBOARDANDSTATISTICSMD
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0017](US0017-statistics-api-endpoints.md) | Statistics API Endpoints | Done | -- | Darren |
-| [US0018](US0018-dashboard-page.md) | Multi-Project Dashboard Page | Done | -- | Darren |
-| [US0019](US0019-project-detail-statistics-page.md) | Project Detail Statistics Page | Done | -- | Darren |
-| [US0020](US0020-progress-ring-and-chart-components.md) | Progress Ring and Chart Components | Done | -- | Darren |
+| [US0017](US0017-statistics-api-endpoints.md) | Statistics API Endpoints | Done | 5 | Darren |
+| [US0018](US0018-dashboard-page.md) | Multi-Project Dashboard Page | Done | 5 | Darren |
+| [US0019](US0019-project-detail-statistics-page.md) | Project Detail Statistics Page | Done | 5 | Darren |
+| [US0020](US0020-progress-ring-and-chart-components.md) | Progress Ring and Chart Components | Done | 5 | Darren |
 
 ### EP0005SEARCHEPICSEP0005SEARCHMD
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0021](US0021-full-text-search-api.md) | Full-Text Search API | Done | -- | Darren |
-| [US0022](US0022-search-results-page.md) | Search Results Page | Done | -- | Darren |
-| [US0023](US0023-global-search-bar.md) | Global Search Bar Component | Done | -- | Darren |
+| [US0021](US0021-full-text-search-api.md) | Full-Text Search API | Done | 5 | Darren |
+| [US0022](US0022-search-results-page.md) | Search Results Page | Done | 5 | Darren |
+| [US0023](US0023-global-search-bar.md) | Global Search Bar Component | Done | 3 | Darren |
 
 ### EP0006DOCKERDEPLOYMENTEPICSEP0006DOCKERDEPLOYMENTMD
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0024](US0024-backend-dockerfile.md) | Combined Dockerfile | Done | -- | Darren |
-| [US0025](US0025-frontend-dockerfile.md) | Frontend Dockerfile [SUPERSEDED] | Superseded | -- | Darren |
-| [US0026](US0026-docker-compose-orchestration.md) | Docker Compose Orchestration | Done | -- | Darren |
-| [US0027](US0027-nginx-reverse-proxy-config.md) | Nginx Reverse Proxy Configuration [SUPERSEDED] | Superseded | -- | Darren |
+| [US0024](US0024-backend-dockerfile.md) | Combined Dockerfile | Done | 5 | Darren |
+| [US0025](US0025-frontend-dockerfile.md) | Frontend Dockerfile [SUPERSEDED] | Superseded | 3 | Darren |
+| [US0026](US0026-docker-compose-orchestration.md) | Docker Compose Orchestration | Done | 5 | Darren |
+| [US0027](US0027-nginx-reverse-proxy-config.md) | Nginx Reverse Proxy Configuration [SUPERSEDED] | Superseded | 3 | Darren |
 
 ### EP0007GITREPOSITORYSYNCEPICSEP0007GITREPOSITORYSYNCMD
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US0028](US0028-database-schema-github-source.md) | Database Schema & Project Model | Done | -- | Darren |
-| [US0029](US0029-github-api-source-module.md) | GitHub API Source Module | Done | -- | Darren |
-| [US0030](US0030-sync-engine-source-dispatch.md) | Sync Engine Source Dispatch | Done | -- | Darren |
-| [US0031](US0031-api-schema-source-type.md) | API Schema Updates | Done | -- | Darren |
-| [US0032](US0032-frontend-source-type-ui.md) | Frontend Source Type UI | Done | -- | Darren |
+| [US0028](US0028-database-schema-github-source.md) | Database Schema & Project Model | Done | 5 | Darren |
+| [US0029](US0029-github-api-source-module.md) | GitHub API Source Module | Done | 8 | Darren |
+| [US0030](US0030-sync-engine-source-dispatch.md) | Sync Engine Source Dispatch | Done | 5 | Darren |
+| [US0031](US0031-api-schema-source-type.md) | API Schema Updates | Done | 5 | Darren |
+| [US0032](US0032-frontend-source-type-ui.md) | Frontend Source Type UI | Done | 5 | Darren |
 
 ### EP0008DOCUMENTRELATIONSHIPNAVIGATIONEPICSEP0008DOCUMENTRELATIONSHIPNAVIGATIONMD
 
@@ -127,42 +127,67 @@
 | [US-01KXDD5K](US-01KXDD5K-poll-the-branch-head-sha-one-cheap-call.md) | Poll the branch head SHA: one cheap call, and only advance it on a successful sync | Done | 3 | -- |
 | [US-01KXDDA0](US-01KXDDA0-make-auto-sync-opt-in-and-make-staleness.md) | Make auto-sync opt-in and make staleness legible in the UI | Done | 2 | -- |
 
+### [EP-01M4APDA: Re-baseline the lens workspace on skill 6.1](../epics/EP-01M4APDA-re-baseline-the-lens-workspace-on-skill-6.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4AP49](US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md) | Clear the 13 shipped bugs from the engagement floor | Review | 2 | -- |
+| [US-01M4APFW](US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md) | Refresh agent instructions from the skill 6.1 template | Review | 2 | -- |
+| [US-01M4APNS](US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md) | Clear the Done-story placeholders and record EP0005's resolved question | Review | 5 | -- |
+
+### [EP-01M4APGG: Write the observability-plane PRD and the project-manager persona](../epics/EP-01M4APGG-write-the-observability-plane-prd-and-the-project.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4APFD](US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md) | Add a project-manager persona and rewrite the developer persona | Review | 3 | -- |
+| [US-01M4APH4](US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md) | Rewrite the PRD to v2.0 with shipped and unstarted features | Review | 5 | -- |
+
+### [EP-01M4APJP: Read a skill 6.1 workspace from one vocabulary](../epics/EP-01M4APJP-read-a-skill-6-1-workspace-from-one.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4AP74](US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md) | Sync issue, charter and report artefacts, including archive indexes | Review | 5 | -- |
+| [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | Review | 5 | -- |
+| [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | Review | 5 | -- |
+| [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | Review | 3 | -- |
+| [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | Review | 5 | -- |
+
 ## All Stories
 
 | ID | Title | Epic | Status | Points | Persona |
 |----|-------|------|--------|--------|---------|
-| [US0001](US0001-register-new-project.md) | Register a New Project | [EP0001](../epics/EP0001-project-management.md) | Done | TBD | Darren |
-| [US0002](US0002-project-list-and-management-api.md) | Project List and Management API | [EP0001](../epics/EP0001-project-management.md) | Done | TBD | Darren |
-| [US0003](US0003-trigger-sync-and-track-status.md) | Trigger Sync and Track Status | [EP0001](../epics/EP0001-project-management.md) | Done | TBD | Darren |
-| [US0004](US0004-settings-page-project-management.md) | Settings Page - Project Management | [EP0001](../epics/EP0001-project-management.md) | Done | TBD | Darren |
-| [US0005](US0005-sidebar-project-navigation.md) | Sidebar Project Navigation | [EP0001](../epics/EP0001-project-management.md) | Done | TBD | Darren |
-| [US0006](US0006-blockquote-frontmatter-parser.md) | Blockquote Frontmatter Parser | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | TBD | Darren |
-| [US0007](US0007-filesystem-sync-service.md) | Filesystem Sync Service | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | TBD | Darren |
-| [US0008](US0008-change-detection-and-skip-logic.md) | Change Detection via SHA-256 Hashing | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | TBD | Darren |
-| [US0009](US0009-document-deletion-detection.md) | Document Deletion Detection | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | TBD | Darren |
-| [US0010](US0010-fts5-search-index-management.md) | FTS5 Search Index Management | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | TBD | Darren |
-| [US0011](US0011-document-type-and-id-inference.md) | Document Type and ID Inference | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | TBD | Darren |
-| [US0012](US0012-document-list-api.md) | Document List API with Filtering | [EP0003](../epics/EP0003-document-browsing.md) | Done | TBD | Darren |
-| [US0013](US0013-document-detail-api.md) | Document Detail API | [EP0003](../epics/EP0003-document-browsing.md) | Done | TBD | Darren |
-| [US0014](US0014-document-list-page.md) | Document List Page | [EP0003](../epics/EP0003-document-browsing.md) | Done | TBD | Darren |
-| [US0015](US0015-document-view-page.md) | Document View Page | [EP0003](../epics/EP0003-document-browsing.md) | Done | TBD | Darren |
-| [US0016](US0016-status-and-type-badge-components.md) | Status and Type Badge Components | [EP0003](../epics/EP0003-document-browsing.md) | Done | TBD | Darren |
-| [US0017](US0017-statistics-api-endpoints.md) | Statistics API Endpoints | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | TBD | Darren |
-| [US0018](US0018-dashboard-page.md) | Multi-Project Dashboard Page | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | TBD | Darren |
-| [US0019](US0019-project-detail-statistics-page.md) | Project Detail Statistics Page | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | TBD | Darren |
-| [US0020](US0020-progress-ring-and-chart-components.md) | Progress Ring and Chart Components | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | TBD | Darren |
-| [US0021](US0021-full-text-search-api.md) | Full-Text Search API | [EP0005](../epics/EP0005-search.md) | Done | TBD | Darren |
-| [US0022](US0022-search-results-page.md) | Search Results Page | [EP0005](../epics/EP0005-search.md) | Done | TBD | Darren |
-| [US0023](US0023-global-search-bar.md) | Global Search Bar Component | [EP0005](../epics/EP0005-search.md) | Done | TBD | Darren |
-| [US0024](US0024-backend-dockerfile.md) | Combined Dockerfile | [EP0006](../epics/EP0006-docker-deployment.md) | Done | TBD | Darren |
-| [US0025](US0025-frontend-dockerfile.md) | Frontend Dockerfile [SUPERSEDED] | [EP0006](../epics/EP0006-docker-deployment.md) | Superseded | TBD | Darren |
-| [US0026](US0026-docker-compose-orchestration.md) | Docker Compose Orchestration | [EP0006](../epics/EP0006-docker-deployment.md) | Done | TBD | Darren |
-| [US0027](US0027-nginx-reverse-proxy-config.md) | Nginx Reverse Proxy Configuration [SUPERSEDED] | [EP0006](../epics/EP0006-docker-deployment.md) | Superseded | TBD | Darren |
-| [US0028](US0028-database-schema-github-source.md) | Database Schema & Project Model | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | TBD | Darren |
-| [US0029](US0029-github-api-source-module.md) | GitHub API Source Module | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | TBD | Darren |
-| [US0030](US0030-sync-engine-source-dispatch.md) | Sync Engine Source Dispatch | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | TBD | Darren |
-| [US0031](US0031-api-schema-source-type.md) | API Schema Updates | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | TBD | Darren |
-| [US0032](US0032-frontend-source-type-ui.md) | Frontend Source Type UI | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | TBD | Darren |
+| [US0001](US0001-register-new-project.md) | Register a New Project | [EP0001](../epics/EP0001-project-management.md) | Done | 5 | Darren |
+| [US0002](US0002-project-list-and-management-api.md) | Project List and Management API | [EP0001](../epics/EP0001-project-management.md) | Done | 3 | Darren |
+| [US0003](US0003-trigger-sync-and-track-status.md) | Trigger Sync and Track Status | [EP0001](../epics/EP0001-project-management.md) | Done | 5 | Darren |
+| [US0004](US0004-settings-page-project-management.md) | Settings Page - Project Management | [EP0001](../epics/EP0001-project-management.md) | Done | 5 | Darren |
+| [US0005](US0005-sidebar-project-navigation.md) | Sidebar Project Navigation | [EP0001](../epics/EP0001-project-management.md) | Done | 3 | Darren |
+| [US0006](US0006-blockquote-frontmatter-parser.md) | Blockquote Frontmatter Parser | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | 5 | Darren |
+| [US0007](US0007-filesystem-sync-service.md) | Filesystem Sync Service | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | 8 | Darren |
+| [US0008](US0008-change-detection-and-skip-logic.md) | Change Detection via SHA-256 Hashing | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | 3 | Darren |
+| [US0009](US0009-document-deletion-detection.md) | Document Deletion Detection | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | 3 | Darren |
+| [US0010](US0010-fts5-search-index-management.md) | FTS5 Search Index Management | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | 5 | Darren |
+| [US0011](US0011-document-type-and-id-inference.md) | Document Type and ID Inference | [EP0002](../epics/EP0002-document-sync-and-parsing.md) | Done | 3 | Darren |
+| [US0012](US0012-document-list-api.md) | Document List API with Filtering | [EP0003](../epics/EP0003-document-browsing.md) | Done | 5 | Darren |
+| [US0013](US0013-document-detail-api.md) | Document Detail API | [EP0003](../epics/EP0003-document-browsing.md) | Done | 3 | Darren |
+| [US0014](US0014-document-list-page.md) | Document List Page | [EP0003](../epics/EP0003-document-browsing.md) | Done | 5 | Darren |
+| [US0015](US0015-document-view-page.md) | Document View Page | [EP0003](../epics/EP0003-document-browsing.md) | Done | 5 | Darren |
+| [US0016](US0016-status-and-type-badge-components.md) | Status and Type Badge Components | [EP0003](../epics/EP0003-document-browsing.md) | Done | 3 | Darren |
+| [US0017](US0017-statistics-api-endpoints.md) | Statistics API Endpoints | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | 5 | Darren |
+| [US0018](US0018-dashboard-page.md) | Multi-Project Dashboard Page | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | 5 | Darren |
+| [US0019](US0019-project-detail-statistics-page.md) | Project Detail Statistics Page | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | 5 | Darren |
+| [US0020](US0020-progress-ring-and-chart-components.md) | Progress Ring and Chart Components | [EP0004](../epics/EP0004-dashboard-and-statistics.md) | Done | 5 | Darren |
+| [US0021](US0021-full-text-search-api.md) | Full-Text Search API | [EP0005](../epics/EP0005-search.md) | Done | 5 | Darren |
+| [US0022](US0022-search-results-page.md) | Search Results Page | [EP0005](../epics/EP0005-search.md) | Done | 5 | Darren |
+| [US0023](US0023-global-search-bar.md) | Global Search Bar Component | [EP0005](../epics/EP0005-search.md) | Done | 3 | Darren |
+| [US0024](US0024-backend-dockerfile.md) | Combined Dockerfile | [EP0006](../epics/EP0006-docker-deployment.md) | Done | 5 | Darren |
+| [US0025](US0025-frontend-dockerfile.md) | Frontend Dockerfile [SUPERSEDED] | [EP0006](../epics/EP0006-docker-deployment.md) | Superseded | 3 | Darren |
+| [US0026](US0026-docker-compose-orchestration.md) | Docker Compose Orchestration | [EP0006](../epics/EP0006-docker-deployment.md) | Done | 5 | Darren |
+| [US0027](US0027-nginx-reverse-proxy-config.md) | Nginx Reverse Proxy Configuration [SUPERSEDED] | [EP0006](../epics/EP0006-docker-deployment.md) | Superseded | 3 | Darren |
+| [US0028](US0028-database-schema-github-source.md) | Database Schema & Project Model | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | 5 | Darren |
+| [US0029](US0029-github-api-source-module.md) | GitHub API Source Module | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | 8 | Darren |
+| [US0030](US0030-sync-engine-source-dispatch.md) | Sync Engine Source Dispatch | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | 5 | Darren |
+| [US0031](US0031-api-schema-source-type.md) | API Schema Updates | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | 5 | Darren |
+| [US0032](US0032-frontend-source-type-ui.md) | Frontend Source Type UI | [EP0007](../epics/EP0007-git-repository-sync.md) | Done | 5 | Darren |
 | [US0033](US0033-relationship-data-extraction.md) | Relationship Data Extraction | [EP0008](../epics/EP0008-document-relationship-navigation.md) | Done | 3 | Darren |
 | [US0034](US0034-relationships-api.md) | Relationships API | [EP0008](../epics/EP0008-document-relationship-navigation.md) | Done | 5 | Darren |
 | [US0035](US0035-document-view-navigation.md) | Document View Navigation | [EP0008](../epics/EP0008-document-relationship-navigation.md) | Done | 5 | Darren |
@@ -179,6 +204,16 @@
 | [US-01KXDD5K](US-01KXDD5K-poll-the-branch-head-sha-one-cheap-call.md) | Poll the branch head SHA: one cheap call, and only advance it on a successful sync | EP-01KXDDG7 | Done | 3 | Priya Nair (Engineering amigo) |
 | [US-01KXDD0K](US-01KXDD0K-run-the-poller-in-process-isolated-per-project.md) | Run the poller in-process, isolated per project, and shut it down cleanly | EP-01KXDDG7 | Done | 3 | Priya Nair (Engineering amigo) |
 | [US-01KXDDA0](US-01KXDDA0-make-auto-sync-opt-in-and-make-staleness.md) | Make auto-sync opt-in and make staleness legible in the UI | EP-01KXDDG7 | Done | 2 | Elena Foss (Product amigo) |
+| [US-01M4APFW](US-01M4APFW-refresh-agent-instructions-from-the-skill-6-1.md) | Refresh agent instructions from the skill 6.1 template | EP-01M4APDA | Review | 2 | -- |
+| [US-01M4APNS](US-01M4APNS-clear-the-done-story-placeholders-and-record-ep0005.md) | Clear the Done-story placeholders and record EP0005's resolved question | EP-01M4APDA | Review | 5 | -- |
+| [US-01M4AP49](US-01M4AP49-clear-the-13-shipped-bugs-from-the-engagement.md) | Clear the 13 shipped bugs from the engagement floor | EP-01M4APDA | Review | 2 | -- |
+| [US-01M4APH4](US-01M4APH4-rewrite-the-prd-to-v2-0-with-shipped.md) | Rewrite the PRD to v2.0 with shipped and unstarted features | EP-01M4APGG | Review | 5 | -- |
+| [US-01M4APFD](US-01M4APFD-add-a-project-manager-persona-and-rewrite-the.md) | Add a project-manager persona and rewrite the developer persona | EP-01M4APGG | Review | 3 | -- |
+| [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | EP-01M4APJP | Review | 5 | -- |
+| [US-01M4AP74](US-01M4AP74-sync-issue-charter-and-report-artefacts-including-archive.md) | Sync issue, charter and report artefacts, including archive indexes | EP-01M4APJP | Review | 5 | -- |
+| [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | EP-01M4APJP | Review | 5 | -- |
+| [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | EP-01M4APJP | Review | 3 | -- |
+| [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | EP-01M4APJP | Review | 5 | -- |
 
 ## Notes
 

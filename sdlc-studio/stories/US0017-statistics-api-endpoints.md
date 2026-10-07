@@ -170,7 +170,7 @@ Statistics are calculated from the documents table using SQL GROUP BY queries. T
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

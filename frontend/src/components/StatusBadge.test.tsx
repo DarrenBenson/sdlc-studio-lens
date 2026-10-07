@@ -4,11 +4,41 @@
  * Test cases: TC0136-TC0144 from TS0016.
  */
 
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { StatusBadge } from "./StatusBadge.tsx";
 import { TypeBadge } from "./TypeBadge.tsx";
+
+vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({
+    statuses: { story: ["Done", "In Progress", "Draft", "Spent"] },
+    terminal: {},
+    prefixes: {},
+    colours: {
+      Done: "done",
+      "In Progress": "progress",
+      Draft: "draft",
+      Blocked: "blocked",
+      "Not Started": "draft",
+      Review: "review",
+      Ready: "ready",
+      Planned: "planned",
+      Complete: "done",
+      Fixed: "done",
+      Verified: "done",
+      Accepted: "done",
+      Proposed: "draft",
+      Approved: "ready",
+      inbox: "inbox",
+      Rejected: "blocked",
+      "Won't Implement": "blocked",
+      Superseded: "draft",
+      "In Review": "progress",
+      Spent: "done",
+    },
+  })),
+}));
 
 // ---------------------------------------------------------------------------
 // TC0136: StatusBadge renders "Done" with green colour
@@ -20,10 +50,11 @@ describe("TC0136: StatusBadge done colour", () => {
     expect(screen.getByText("Done")).toBeInTheDocument();
   });
 
-  it("has green colour class", () => {
+  it("has green colour class", async () => {
     render(<StatusBadge status="Done" />);
-    const badge = screen.getByText("Done");
-    expect(badge.className).toMatch(/done/i);
+    await waitFor(() => {
+      expect(screen.getByText("Done").className).toMatch(/done/i);
+    });
   });
 });
 
@@ -43,10 +74,11 @@ describe("TC0137: All status colours", () => {
     ["Planned", /planned/i],
   ];
 
-  it.each(cases)("renders %s with correct colour class", (status, pattern) => {
+  it.each(cases)("renders %s with correct colour class", async (status, pattern) => {
     render(<StatusBadge status={status} />);
-    const badge = screen.getByText(status);
-    expect(badge.className).toMatch(pattern);
+    await waitFor(() => {
+      expect(screen.getByText(status).className).toMatch(pattern);
+    });
   });
 });
 
@@ -93,10 +125,11 @@ describe("TC0140: Whitespace trimming", () => {
     expect(screen.getByText("Done")).toBeInTheDocument();
   });
 
-  it("applies correct colour after trimming", () => {
+  it("applies correct colour after trimming", async () => {
     render(<StatusBadge status="  Done  " />);
-    const badge = screen.getByText("Done");
-    expect(badge.className).toMatch(/done/i);
+    await waitFor(() => {
+      expect(screen.getByText("Done").className).toMatch(/done/i);
+    });
   });
 });
 
@@ -188,8 +221,24 @@ describe("v3 status vocabulary", () => {
     ["Superseded", /draft/i],
     ["In Review", /progress/i],
   ];
-  it.each(cases)("colours %s", (status, pattern) => {
+  it.each(cases)("colours %s", async (status, pattern) => {
     render(<StatusBadge status={status} />);
-    expect(screen.getByText(status).className).toMatch(pattern);
+    await waitFor(() => {
+      expect(screen.getByText(status).className).toMatch(pattern);
+    });
+  });
+});
+
+describe("every vocabulary status has a badge colour", () => {
+  it("colours every status the vocabulary names", async () => {
+    const { fetchVocab } = await import("../api/client.ts");
+    const vocab = await fetchVocab();
+    for (const status of Object.keys(vocab.colours)) {
+      const { unmount } = render(<StatusBadge status={status} />);
+      await waitFor(() => {
+        expect(screen.getByText(status).className).not.toMatch(/default/i);
+      });
+      unmount();
+    }
   });
 });

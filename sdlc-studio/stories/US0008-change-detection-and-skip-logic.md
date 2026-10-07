@@ -133,7 +133,7 @@ def compute_file_hash(content: bytes) -> str:
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

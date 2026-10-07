@@ -41,7 +41,7 @@ logger = logging.getLogger(__name__)
 # unchanged, so a byte-identical document heals its derived fields after an app
 # upgrade instead of keeping the values an older build computed. Existing rows
 # default to 0 (pre-epoch) and re-parse once to reach the current epoch.
-PARSER_EPOCH = 1
+PARSER_EPOCH = 2
 
 # Directories to skip during filesystem walk
 _EXCLUDED_DIRS = frozenset(

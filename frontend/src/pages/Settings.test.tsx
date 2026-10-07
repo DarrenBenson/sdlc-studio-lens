@@ -11,6 +11,7 @@ import type { GitHubConnection, Project } from "../types/index.ts";
 import { Settings } from "./Settings.tsx";
 
 vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: { EP: "epic", US: "story" }, colours: { Done: "done" } })),
   fetchProjects: vi.fn(),
   fetchProject: vi.fn(),
   createProject: vi.fn(),

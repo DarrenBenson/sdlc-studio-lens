@@ -10,6 +10,10 @@ from sdlc_lens.db.models.document import Document
 from sdlc_lens.db.models.project import Project
 from sdlc_lens.utils.sdlc_status import is_terminal
 
+# Types whose terminal statuses count in the completion figure. Stories were the
+# whole figure; epic Superseded and charter Spent are terminal too.
+_COMPLETION_TYPES = ("story", "epic", "charter")
+
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -48,26 +52,26 @@ async def get_project_stats(
         key = status_val if status_val is not None else "null"
         by_status[key] = count
 
-    # Completion: Done stories / Total stories
-    story_rows = await session.execute(
-        select(Document.status, func.count())
+    # Completion: terminal stories, epics and charters over all of those types.
+    counted_rows = await session.execute(
+        select(Document.doc_type, Document.status, func.count())
         .where(
             Document.project_id == project_id,
-            Document.doc_type == "story",
+            Document.doc_type.in_(_COMPLETION_TYPES),
         )
-        .group_by(Document.status)
+        .group_by(Document.doc_type, Document.status)
     )
-    total_stories = 0
-    done_stories = 0
-    for status_val, count in story_rows:
-        total_stories += count
-        # A story counts as "done" when it is in a terminal/resolved state.
+    total_counted = 0
+    done_counted = 0
+    for doc_type, status_val, count in counted_rows:
+        total_counted += count
         # is_terminal canonicalises (strips prose/bold/parentheses) first, so
-        # "Complete (81/88 ...)" and "Done — shipped" both count.
-        if is_terminal("story", status_val):
-            done_stories += count
+        # "Complete (81/88 ...)" and "Done — shipped" both count. Epic
+        # Superseded, story Won't Implement and charter Spent are terminal.
+        if is_terminal(doc_type, status_val):
+            done_counted += count
 
-    completion = round(done_stories / total_stories * 100, 1) if total_stories > 0 else 0.0
+    completion = round(done_counted / total_counted * 100, 1) if total_counted > 0 else 0.0
 
     return {
         "slug": project.slug,
@@ -134,20 +138,20 @@ async def get_aggregate_stats(session: AsyncSession) -> dict:
     # aggregate completion from TRUE integer counts, never reconstructed from
     # a rounded percentage.
     story_rows = await session.execute(
-        select(Document.project_id, Document.status, func.count())
-        .where(Document.doc_type == "story")
-        .group_by(Document.project_id, Document.status)
+        select(Document.project_id, Document.doc_type, Document.status, func.count())
+        .where(Document.doc_type.in_(_COMPLETION_TYPES))
+        .group_by(Document.project_id, Document.doc_type, Document.status)
     )
     project_total_stories: dict[int, int] = {}
     project_done_stories: dict[int, int] = {}
     total_stories = 0
     total_done_stories = 0
-    for project_id, status_val, count in story_rows:
+    for project_id, doc_type, status_val, count in story_rows:
         project_total_stories[project_id] = project_total_stories.get(project_id, 0) + count
         total_stories += count
-        # A story counts as "done" when it is in a terminal/resolved state,
+        # A counted artefact is done when it is terminal for its type,
         # canonicalised via sdlc_status so prose/bold/parentheses are stripped.
-        if is_terminal("story", status_val):
+        if is_terminal(doc_type, status_val):
             project_done_stories[project_id] = project_done_stories.get(project_id, 0) + count
             total_done_stories += count
 

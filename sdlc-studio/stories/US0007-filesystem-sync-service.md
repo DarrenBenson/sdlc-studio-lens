@@ -179,7 +179,7 @@ async def sync_project(project_id: int, sdlc_path: str, db: AsyncSession) -> Syn
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 8
 **Complexity:** High
 
 ---

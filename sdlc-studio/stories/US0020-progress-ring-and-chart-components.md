@@ -152,7 +152,7 @@ const CHART_THEME = {
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

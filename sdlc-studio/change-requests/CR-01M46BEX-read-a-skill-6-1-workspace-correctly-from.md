@@ -1,6 +1,7 @@
 # CR-01M46BEX: Read a skill 6.1 workspace correctly, from one vocabulary source
 
-> **Status:** Proposed
+> **Status:** In Progress
+> **Decomposed-into:** EP-01M4APJP
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new

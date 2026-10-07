@@ -227,7 +227,7 @@ interface ProjectCreate {
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

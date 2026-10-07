@@ -143,7 +143,7 @@ The search results page displays results from the search API with document title
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

@@ -1,44 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 
-import { fetchDocuments } from "../api/client.ts";
+import { fetchDocuments, fetchVocab } from "../api/client.ts";
 import { StatusBadge } from "../components/StatusBadge.tsx";
 import { TypeBadge } from "../components/TypeBadge.tsx";
 import type { DocumentListItem, PaginatedDocuments } from "../types/index.ts";
-
-const TYPE_OPTIONS = [
-  { value: "", label: "All Types" },
-  { value: "epic", label: "Epic" },
-  { value: "story", label: "Story" },
-  { value: "bug", label: "Bug" },
-  { value: "plan", label: "Plan" },
-  { value: "test-spec", label: "Test Spec" },
-  { value: "prd", label: "PRD" },
-  { value: "trd", label: "TRD" },
-  { value: "tsd", label: "TSD" },
-  { value: "cr", label: "CR" },
-  { value: "rfc", label: "RFC" },
-  { value: "retro", label: "Retro" },
-  { value: "review", label: "Review" },
-  { value: "decision", label: "Decision" },
-  { value: "pvd", label: "PVD" },
-  { value: "persona", label: "Persona" },
-  { value: "workflow", label: "Workflow" },
-  { value: "other", label: "Other" },
-];
-
-const STATUS_OPTIONS = [
-  { value: "", label: "All Statuses" },
-  { value: "none", label: "No Status" },
-  { value: "Done", label: "Done" },
-  { value: "In Progress", label: "In Progress" },
-  { value: "Draft", label: "Draft" },
-  { value: "Blocked", label: "Blocked" },
-  { value: "Not Started", label: "Not Started" },
-  { value: "Review", label: "Review" },
-  { value: "Ready", label: "Ready" },
-  { value: "Planned", label: "Planned" },
-];
 
 export function DocumentList(): React.JSX.Element {
   const { slug } = useParams<{ slug: string }>();
@@ -47,6 +13,42 @@ export function DocumentList(): React.JSX.Element {
   const [data, setData] = useState<PaginatedDocuments | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [typeOptions, setTypeOptions] = useState<{ value: string; label: string }[]>([
+    { value: "", label: "All Types" },
+  ]);
+  const [statusOptions, setStatusOptions] = useState<{ value: string; label: string }[]>([
+    { value: "", label: "All Statuses" },
+    { value: "none", label: "No Status" },
+  ]);
+
+  useEffect(() => {
+    let live = true;
+    fetchVocab()
+      .then((vocab) => {
+        if (!live) return;
+        const types = vocab.types?.length ? vocab.types : Object.keys(vocab.statuses);
+        setTypeOptions([
+          { value: "", label: "All Types" },
+          ...types.map((type) => ({
+            value: type,
+            label: vocab.type_labels?.[type] ?? type,
+          })),
+          { value: "other", label: "Other" },
+        ]);
+        const statuses = [...new Set(Object.values(vocab.statuses).flat())];
+        setStatusOptions([
+          { value: "", label: "All Statuses" },
+          { value: "none", label: "No Status" },
+          ...statuses.map((status) => ({ value: status, label: status })),
+        ]);
+      })
+      .catch(() => {
+        /* filters stay at All until the vocabulary responds */
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const typeFilter = searchParams.get("type") ?? "";
   const statusFilter = searchParams.get("status") ?? "";
@@ -159,7 +161,7 @@ export function DocumentList(): React.JSX.Element {
             onChange={(e) => handleTypeChange(e.target.value)}
             className="rounded-md border border-border-default bg-bg-surface px-3 py-1.5 text-sm text-text-primary"
           >
-            {TYPE_OPTIONS.map((opt) => (
+            {typeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>
@@ -175,7 +177,7 @@ export function DocumentList(): React.JSX.Element {
             onChange={(e) => handleStatusChange(e.target.value)}
             className="rounded-md border border-border-default bg-bg-surface px-3 py-1.5 text-sm text-text-primary"
           >
-            {STATUS_OPTIONS.map((opt) => (
+            {statusOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>

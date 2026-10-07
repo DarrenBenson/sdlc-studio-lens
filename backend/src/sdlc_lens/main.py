@@ -16,6 +16,7 @@ from sdlc_lens.api.routes.projects import router as projects_router
 from sdlc_lens.api.routes.search import router as search_router
 from sdlc_lens.api.routes.stats import router as stats_router
 from sdlc_lens.api.routes.system import router as system_router
+from sdlc_lens.api.routes.vocab import router as vocab_router
 from sdlc_lens.config import settings
 from sdlc_lens.db.session import async_session_factory
 from sdlc_lens.version import get_version
@@ -176,6 +177,7 @@ def create_app() -> FastAPI:
     app.include_router(search_router, prefix="/api/v1")
     app.include_router(stats_router, prefix="/api/v1")
     app.include_router(system_router, prefix="/api/v1")
+    app.include_router(vocab_router, prefix="/api/v1")
 
     # Serve frontend static files when running in Docker (directory exists)
     if _STATIC_DIR.is_dir():

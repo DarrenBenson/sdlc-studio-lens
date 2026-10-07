@@ -156,7 +156,7 @@ The settings page is the primary UI for project management. It provides a form t
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

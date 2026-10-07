@@ -11,6 +11,7 @@ import type { HealthCheckResponse } from "../types/index.ts";
 import { HealthCheck } from "./HealthCheck.tsx";
 
 vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: { EP: "epic", US: "story" }, colours: { Done: "done" } })),
   fetchProjects: vi.fn(),
   fetchProject: vi.fn(),
   createProject: vi.fn(),

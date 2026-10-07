@@ -173,7 +173,7 @@ GET /api/v1/projects/{slug}/documents?type=story&status=Done&sort=title&order=as
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

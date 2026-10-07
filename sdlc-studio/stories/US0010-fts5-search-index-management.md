@@ -163,7 +163,7 @@ INSERT INTO documents_fts(documents_fts, rowid, title, content) VALUES('delete',
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

@@ -12,6 +12,7 @@ import { Sidebar } from "./Sidebar.tsx";
 
 // Mock the API client module
 vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: { EP: "epic", US: "story" }, colours: { Done: "done" } })),
   fetchProjects: vi.fn(),
 }));
 

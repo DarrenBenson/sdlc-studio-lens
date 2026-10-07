@@ -141,7 +141,7 @@ The project detail page expands on the dashboard card. It shows a larger progres
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

@@ -367,7 +367,7 @@ async def get_health_check(slug: str, db: DbDep) -> HealthCheckResponse | JSONRe
         )
 
     documents = await get_all_documents(db, project.id)
-    result = run_health_check(documents, project_slug=slug)
+    result = run_health_check(documents, project_slug=slug, source_path=project.sdlc_path)
 
     return HealthCheckResponse(
         project_slug=result.project_slug,

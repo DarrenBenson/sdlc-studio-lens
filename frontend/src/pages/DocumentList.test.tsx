@@ -13,6 +13,25 @@ import type { PaginatedDocuments } from "../types/index.ts";
 import { DocumentList } from "./DocumentList.tsx";
 
 vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({
+    statuses: { epic: ["Done", "Draft"], story: ["Done", "In Progress"] },
+    terminal: {},
+    prefixes: { EP: "epic", US: "story" },
+    colours: { Done: "done" },
+    types: ["epic", "story", "cr", "rfc", "retro", "review", "decision", "pvd", "persona", "workflow"],
+    type_labels: {
+      epic: "Epic",
+      story: "Story",
+      cr: "CR",
+      rfc: "RFC",
+      retro: "Retro",
+      review: "Review",
+      decision: "Decision",
+      pvd: "PVD",
+      persona: "Persona",
+      workflow: "Workflow",
+    },
+  })),
   fetchProjects: vi.fn(),
   fetchProject: vi.fn(),
   createProject: vi.fn(),
@@ -155,6 +174,7 @@ describe("TC0172: Type filter", () => {
     });
 
     const typeSelect = screen.getByLabelText("Type");
+    await screen.findByRole("option", { name: "Epic" });
     await user.selectOptions(typeSelect, "epic");
 
     await waitFor(() => {
@@ -176,6 +196,7 @@ describe("CR-01KX8YD6: v3 type filter options", () => {
     renderDocumentList();
 
     const typeSelect = await waitFor(() => screen.getByLabelText("Type"));
+    await within(typeSelect).findByRole("option", { name: "CR" });
     const labels = within(typeSelect)
       .getAllByRole("option")
       .map((o) => o.textContent);
@@ -209,6 +230,7 @@ describe("TC0173: Status filter", () => {
     });
 
     const statusSelect = screen.getByLabelText("Status");
+    await within(statusSelect).findByRole("option", { name: "Done" });
     await user.selectOptions(statusSelect, "Done");
 
     await waitFor(() => {

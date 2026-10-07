@@ -132,7 +132,7 @@ When sdlc-studio documents are deleted or moved, the sync service must detect th
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

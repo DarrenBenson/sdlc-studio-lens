@@ -175,10 +175,10 @@ class TestNullStatusInByStatus:
 # TC0195: Completion percentage calculated correctly
 class TestCompletionPercentage:
     async def test_completion_formula(self, client: AsyncClient, seed_project_a) -> None:
-        """Project A: 3 Done stories out of 4 total = 75.0%."""
+        """Project A: 3 Done stories and 2 Done epics, of 4 stories and 2 epics = 83.3%."""
         resp = await client.get("/api/v1/projects/project-alpha/stats")
         data = resp.json()
-        assert data["completion_percentage"] == 75.0
+        assert data["completion_percentage"] == round(5 / 6 * 100, 1)
 
 
 # TC0196: No stories means completion 0.0
@@ -189,7 +189,7 @@ class TestNoStoriesCompletion:
         session: AsyncSession,
         empty_project,
     ) -> None:
-        """Project with epics only, no stories."""
+        """Done epics count. Two Done epics and no stories is 100%."""
         docs = [
             _make_doc(empty_project.id, "epic", "EP0001", "Done"),
             _make_doc(empty_project.id, "epic", "EP0002", "Done"),
@@ -199,7 +199,7 @@ class TestNoStoriesCompletion:
 
         resp = await client.get("/api/v1/projects/empty-project/stats")
         data = resp.json()
-        assert data["completion_percentage"] == 0.0
+        assert data["completion_percentage"] == 100.0
 
 
 # TC0197: All stories Done means 100.0
@@ -304,11 +304,11 @@ class TestAggregateCompletion:
         seed_project_a,
         seed_project_b,
     ) -> None:
-        """Project A: 3/4 Done stories. Project B: 2/3 Done stories.
-        Overall: 5/7 = 71.4%."""
+        """Project A: 5/6 terminal (stories and epics). Project B: 2/3 stories.
+        Overall: 7/9 = 77.8%."""
         resp = await client.get("/api/v1/stats")
         data = resp.json()
-        expected = round(5 / 7 * 100, 1)
+        expected = round(7 / 9 * 100, 1)
         assert data["completion_percentage"] == expected
 
 

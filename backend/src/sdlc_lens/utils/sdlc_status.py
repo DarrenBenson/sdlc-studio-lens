@@ -13,7 +13,7 @@ import re
 
 # Per-type status vocabulary (verbatim from the skill's STATUS_VOCAB).
 STATUS_VOCAB: dict[str, list[str]] = {
-    "epic": ["Draft", "Ready", "Approved", "In Progress", "Done"],
+    "epic": ["Draft", "Ready", "Approved", "In Progress", "Done", "Superseded"],
     "story": [
         "Proposed",
         "Draft",
@@ -40,6 +40,8 @@ STATUS_VOCAB: dict[str, list[str]] = {
         "Blocked",
     ],
     "rfc": ["Draft", "In Review", "Accepted", "Superseded", "Withdrawn"],
+    "issue": ["Open", "Triaging", "Triaged", "Resolved", "Closed", "Won't Fix", "Superseded"],
+    "charter": ["Queued", "Spent", "Withdrawn", "Superseded"],
     "test-spec": ["Draft", "Ready", "In Progress", "Complete", "Superseded"],
     "workflow": [
         "Created",
@@ -61,7 +63,9 @@ INBOX_STATUS = "inbox"
 
 # Absorbing (terminal) statuses per type - a unit here is closed/complete.
 TERMINAL_STATUS: dict[str, set[str]] = {
-    "epic": {"Done"},
+    "epic": {"Done", "Superseded"},
+    "issue": {"Resolved", "Closed", "Won't Fix", "Superseded"},
+    "charter": {"Spent", "Withdrawn", "Superseded"},
     "story": {"Done", "Won't Implement", "Superseded"},
     "plan": {"Complete", "Superseded"},
     "bug": {"Fixed", "Verified", "Closed", "Won't Fix", "Superseded"},

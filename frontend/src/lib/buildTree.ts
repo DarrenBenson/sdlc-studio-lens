@@ -30,18 +30,13 @@ const TYPE_PRIORITY: Record<string, number> = {
 // Known artefact id prefixes (mirrors the backend PREFIX_TO_TYPE keys). An id head
 // is only recognised for these, so descriptive slugs and bare-number stems are
 // ignored rather than mis-read as ids.
-const ID_PREFIXES = new Set([
-  "EP",
-  "US",
-  "PL",
-  "TS",
-  "BG",
-  "CR",
-  "RFC",
-  "WF",
-  "RETRO",
-  "RV",
-]);
+// Filled from GET /api/v1/vocab. Empty until that load: any prefix-shaped head
+// is accepted so a render before the response is not a blank tree.
+let knownPrefixes = new Set<string>();
+
+export function setKnownPrefixes(prefixes: Iterable<string>): void {
+  knownPrefixes = new Set([...prefixes].map((prefix) => prefix.toUpperCase()));
+}
 
 // Leading artefact id: a 1-6 letter prefix then either a hyphenated Crockford
 // base32 ULID tail (8+ chars, excludes I/L/O/U) or an optional-hyphen 4+ digit
@@ -54,7 +49,7 @@ const ID_HEAD_RE =
 export function idHead(text: string): string | null {
   const match = ID_HEAD_RE.exec(text.trim());
   if (!match) return null;
-  if (!ID_PREFIXES.has(match[1].toUpperCase())) return null;
+  if (knownPrefixes.size > 0 && !knownPrefixes.has(match[1].toUpperCase())) return null;
   return match[0];
 }
 

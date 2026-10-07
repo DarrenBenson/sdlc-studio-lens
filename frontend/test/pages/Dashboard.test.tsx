@@ -10,6 +10,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { AggregateStats } from "../../src/types/index.ts";
 
 vi.mock("../../src/api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: {}, colours: { Done: "done" }, types: [], type_labels: {} })),
   fetchAggregateStats: vi.fn(),
   fetchProjects: vi.fn(),
   fetchProject: vi.fn(),

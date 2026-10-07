@@ -132,7 +132,7 @@ The search bar is a persistent element in the application header (or top navigat
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

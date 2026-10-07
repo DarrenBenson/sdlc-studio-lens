@@ -166,7 +166,7 @@ DELETE /api/v1/projects/{slug} → 204 | 404
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 3
 **Complexity:** Low
 
 ---

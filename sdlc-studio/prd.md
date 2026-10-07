@@ -1,9 +1,9 @@
 # Product Requirements Document
 
 **Project:** SDLC Studio Lens
-**Version:** 1.3.0
-**Last Updated:** 2026-02-19
-**Status:** Complete
+**Version:** 2.0.0
+**Last Updated:** 2026-10-07
+**Status:** Draft
 **TRD Reference:** [TRD](trd.md)
 
 ---
@@ -14,7 +14,7 @@
 SDLC Studio Lens
 
 ### Purpose
-A self-hosted, read-only web dashboard for browsing, searching, and visualising SDLC documents produced by sdlc-studio. Parses markdown artefacts (PRDs, TRDs, TSDs, epics, stories, bugs, plans, test specs) from registered project directories and presents them with statistics, status tracking, and cross-project search.
+A self-hosted web dashboard for anyone reviewing an sdlc-studio project, including a project manager with no harness and no repo-write access. It syncs a project's committed artefacts, shows their status and health, and is becoming the observability plane for sprint reports, cost, DORA, quality evidence, lessons and decisions, across a portfolio. The developer who runs the homelab remains a secondary user.
 
 ### Tech Stack
 - **Backend:** Python 3.12+, FastAPI, Uvicorn, Pydantic v2
@@ -153,6 +153,16 @@ sdlc-studio generates structured markdown documents (PRDs, TRDs, TSDs, epics, st
 | GitHub Source Type | Sync documents from a GitHub repository via REST API | Complete | P1 | EP0007 |
 | Repository Configuration | Configure repo URL, branch, subdirectory path, and access token | Complete | P1 | EP0007 |
 | Source Type Selection | Choose between local filesystem and GitHub when registering a project | Complete | P1 | EP0007 |
+| Stored GitHub connections | Register a GitHub credential once, then browse repos and orgs | Complete | P1 | EP0007 |
+| Incremental sync | Fetch only what changed, instead of re-downloading the whole repository | Complete | P1 | EP0007 |
+| Commit-sha poller | Poll the branch head and sync when it moves; auto-sync is opt-in | Complete | P1 | EP0007 |
+| Sprint reports | A timeline and a page per signed sprint report | Not Started | P1 | |
+| Cost and estimation | Forecast against actual for points, minutes and tokens, and money labelled an estimate | Not Started | P1 | |
+| DORA and flow | The four DORA keys beside the mapping the project used | Not Started | P2 | |
+| Quality evidence | Acceptance criteria verified or not, and whether the review was independent | Not Started | P1 | |
+| Lessons and decisions | Decision register, lesson classes, and retros linked to their sprint | Not Started | P2 | |
+| Portfolio | One view across projects: last sprint, cost, DORA, open issues, freshness | Not Started | P1 | |
+| Plain-language export | Glossary, print stylesheet, and CSV export for a non-technical reader | Not Started | P2 | |
 | Relationship Extraction | Parse parent references from frontmatter links, store clean IDs | Complete | P1 | EP0008 |
 | Breadcrumb Navigation | Show hierarchy path (Project → Epic → Story → Document) on document view | Complete | P1 | EP0008 |
 | Related Documents | Display parent and child documents on document view page | Complete | P1 | EP0008 |

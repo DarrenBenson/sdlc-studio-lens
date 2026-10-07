@@ -184,7 +184,7 @@ Content-Type: application/json
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

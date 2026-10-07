@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 
-import { fetchAllDocuments } from "../api/client.ts";
+import { fetchAllDocuments, fetchVocab } from "../api/client.ts";
 import { StatusBadge } from "../components/StatusBadge.tsx";
 import { TypeBadge } from "../components/TypeBadge.tsx";
 import type { TreeNode } from "../lib/buildTree.ts";
-import { buildTree } from "../lib/buildTree.ts";
+import { buildTree, setKnownPrefixes } from "../lib/buildTree.ts";
 
 // ---------------------------------------------------------------------------
 // Tree node component
@@ -107,7 +107,12 @@ export function DocumentTree(): React.JSX.Element {
     if (!slug) return;
     setLoading(true);
     setError(null);
-    fetchAllDocuments(slug)
+    fetchVocab()
+      .then((vocab) => setKnownPrefixes(Object.keys(vocab.prefixes)))
+      .catch(() => {
+        /* an unloaded vocabulary accepts any prefix-shaped id */
+      })
+      .then(() => fetchAllDocuments(slug))
       .then((items) => {
         const roots = buildTree(items);
         setTree(roots);

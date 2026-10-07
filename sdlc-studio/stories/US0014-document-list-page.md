@@ -150,7 +150,7 @@ The document list page is the main browsing interface. It shows all documents fo
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

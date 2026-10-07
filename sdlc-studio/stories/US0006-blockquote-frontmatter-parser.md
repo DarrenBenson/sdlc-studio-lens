@@ -180,7 +180,7 @@ def parse_document(content: str) -> ParseResult:
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

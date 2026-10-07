@@ -36,6 +36,10 @@ const PROMOTED_METADATA: readonly (readonly [string, string])[] = [
   ["triaged-by", "Triaged by"],
   ["consolidation", "Consolidation"],
   ["created-by", "Created by"],
+  ["size", "Size"],
+  ["affects", "Affects"],
+  ["estimated-by", "Estimated-by"],
+  ["delivered-by", "Delivered-by"],
 ];
 
 const PROMOTED_KEYS = new Set(PROMOTED_METADATA.map(([key]) => key));

@@ -168,7 +168,7 @@ never_synced ──► syncing ──► synced
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

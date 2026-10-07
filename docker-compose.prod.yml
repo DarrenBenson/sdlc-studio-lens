@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/darrenbenson/sdlc-studio-lens:0.1.0-alpha.1
+    image: ghcr.io/darrenbenson/sdlc-studio-lens:${SDLC_LENS_VERSION:-0.6.1}
     ports:
       - "80:8000"
     volumes:

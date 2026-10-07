@@ -7,12 +7,12 @@
 
 | Status | Count |
 |--------|-------|
-| Draft | 0 |
+| Draft | 3 |
 | Ready | 0 |
 | Approved | 0 |
 | In Progress | 0 |
 | Done | 12 |
-| **Total** | **12** |
+| **Total** | **15** |
 
 ## Epics
 
@@ -30,6 +30,9 @@
 | [EP-01KXCBC9](EP-01KXCBC9-ci-safety-net-run-the-tests-on-every.md) | CI safety net: run the tests on every change, and stop counting a suite that cannot run | Done | -- | -- | -- | -- |
 | [EP-01KXCCA4](EP-01KXCCA4-incremental-github-sync-fetch-only-what-changed-without.md) | Incremental GitHub sync: fetch only what changed, without regressing the empty-source guard | Done | -- | -- | -- | -- |
 | [EP-01KXDDG7](EP-01KXDDG7-keep-github-projects-fresh-poll-the-branch-head.md) | Keep GitHub projects fresh: poll the branch head, sync only when it moves | Done | -- | -- | -- | -- |
+| [EP-01M4APDA](EP-01M4APDA-re-baseline-the-lens-workspace-on-skill-6.md) | Re-baseline the lens workspace on skill 6.1 | Draft | -- | 0 | -- | -- |
+| [EP-01M4APGG](EP-01M4APGG-write-the-observability-plane-prd-and-the-project.md) | Write the observability-plane PRD and the project-manager persona | Draft | -- | 0 | -- | -- |
+| [EP-01M4APJP](EP-01M4APJP-read-a-skill-6-1-workspace-from-one.md) | Read a skill 6.1 workspace from one vocabulary | Draft | -- | 0 | -- | -- |
 
 ## By Phase
 

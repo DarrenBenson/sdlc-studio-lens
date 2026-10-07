@@ -32,6 +32,11 @@ PREFIX_TO_TYPE: dict[str, str] = {
     "WF": "workflow",
     "RETRO": "retro",
     "RV": "review",
+    "IS": "issue",
+    "SC": "charter",
+    "RPT": "report",
+    "HO": "handoff",
+    "D": "decision",
 }
 
 # Directory name -> canonical document type (fallback when a filename carries no id prefix).
@@ -46,6 +51,10 @@ DIR_TO_TYPE: dict[str, str] = {
     "workflows": "workflow",
     "retros": "retro",
     "reviews": "review",
+    "issues": "issue",
+    "charters": "charter",
+    "reports": "report",
+    "handoffs": "handoff",
     "decisions": "decision",
     "personas": "persona",
     "product": "pvd",

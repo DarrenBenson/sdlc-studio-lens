@@ -182,7 +182,7 @@ FROM python:3.12-slim
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

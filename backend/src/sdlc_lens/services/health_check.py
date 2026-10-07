@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from sdlc_lens.utils import sdlc_ids, sdlc_status
@@ -763,10 +764,86 @@ _SEVERITY_WEIGHTS = {
 }
 
 
+def _filesystem_findings(source_path: str | None) -> list[HealthFinding]:
+    """Rules that read the project directory, not the document rows.
+
+    ``_index.md`` is excluded from sync, and report JSON is not ingested, so
+    these three conditions are invisible to the document rules.
+    """
+    if not source_path:
+        return []
+    root = Path(source_path)
+    if not root.is_dir():
+        return []
+    findings: list[HealthFinding] = []
+    if not (root / "reviews" / "LATEST.md").is_file():
+        findings.append(
+            HealthFinding(
+                rule_id="MISSING_LATEST",
+                severity="medium",
+                category="completeness",
+                message="reviews/LATEST.md is missing.",
+                affected_documents=[],
+                suggested_fix="Add reviews/LATEST.md so a reviewer can see the current state.",
+            )
+        )
+    for index in root.rglob("_index.md"):
+        try:
+            text = index.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        stamped = re.search(r"\*\*Last Updated:\*\*\s*(\d{4}-\d{2}-\d{2})", text)
+        if not stamped:
+            continue
+        stamp = datetime.date.fromisoformat(stamped.group(1))
+        stale = False
+        for link in re.findall(r"\]\(([^)]+)\)", text):
+            target = (index.parent / link.split("#", 1)[0]).resolve()
+            if not target.is_file():
+                continue
+            modified = datetime.date.fromtimestamp(target.stat().st_mtime)
+            if modified > stamp:
+                stale = True
+                break
+        if stale:
+            findings.append(
+                HealthFinding(
+                    rule_id="STALE_INDEX_STAMP",
+                    severity="low",
+                    category="integrity",
+                    message=(
+                        f"{index.relative_to(root)} Last Updated is older than a file it lists."
+                    ),
+                    affected_documents=[],
+                    suggested_fix="Re-stamp the index after the listed file changed.",
+                )
+            )
+    reports = root / "reports"
+    if reports.is_dir():
+        for report in sorted(reports.glob("RPT*.md")) + sorted(reports.glob("RPT*.json")):
+            try:
+                text = report.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            if "signature" not in text.lower():
+                findings.append(
+                    HealthFinding(
+                        rule_id="UNSIGNED_REPORT",
+                        severity="medium",
+                        category="quality",
+                        message=f"{report.relative_to(root)} has no sign-off.",
+                        affected_documents=[],
+                        suggested_fix="Sign the report, or mark why it is unsigned.",
+                    )
+                )
+    return findings
+
+
 def run_health_check(
     documents: list[Document],
     project_slug: str,
     now: datetime.datetime | None = None,
+    source_path: str | None = None,
 ) -> HealthCheckResult:
     """Run all health check rules against a list of documents.
 
@@ -780,6 +857,7 @@ def run_health_check(
 
     # Stale document check needs timestamp
     findings.extend(_check_stale_document(documents, now=now))
+    findings.extend(_filesystem_findings(source_path))
 
     # Build severity summary
     summary = {"critical": 0, "high": 0, "medium": 0, "low": 0}

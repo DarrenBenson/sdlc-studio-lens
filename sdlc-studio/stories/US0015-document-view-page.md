@@ -150,7 +150,7 @@ The document view page renders the raw markdown content with proper formatting, 
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 5
 **Complexity:** Medium
 
 ---

@@ -225,7 +225,7 @@ if access_token:
 
 ## Estimation
 
-**Story Points:** {{TBD}}
+**Story Points:** 8
 **Complexity:** High
 
 ---

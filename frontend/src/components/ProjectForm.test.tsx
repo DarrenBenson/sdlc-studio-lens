@@ -19,6 +19,7 @@ import type {
 import { ProjectForm } from "./ProjectForm.tsx";
 
 vi.mock("../api/client.ts", () => ({
+  fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: { EP: "epic", US: "story" }, colours: { Done: "done" } })),
   fetchAllConnectionRepos: vi.fn(),
   fetchGitHubRepos: vi.fn(),
   checkRepoHasSdlcStudio: vi.fn(),
