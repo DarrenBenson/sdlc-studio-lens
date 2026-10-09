@@ -1,6 +1,6 @@
 # US-01M4FVNZ: Store criterion verdicts, evidence tables and retro links
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46B00
 > **Created:** 2026-10-09
 > **Created-by:** sdlc-studio new

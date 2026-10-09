@@ -1,6 +1,6 @@
 # US-01M4FVPM: Store allow-listed reports, run records and lessons on every sync path
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BKF
 > **Created:** 2026-10-09
 > **Created-by:** sdlc-studio new

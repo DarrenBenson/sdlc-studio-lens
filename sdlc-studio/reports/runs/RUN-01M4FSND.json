@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "run_id": "RUN-01M4FSND",
+  "started_at": "2026-10-09T07:39:15Z",
+  "ended_at": "2026-10-09T10:32:02Z",
+  "outcome": "goal-reached",
+  "goal": "done",
+  "batch": [
+    "US01M4FVPM",
+    "US01M4FVNZ",
+    "US01M4FVSQ"
+  ],
+  "plan": "sdlc-studio/.local/sprint-plan.json",
+  "handoff": null,
+  "session_token_baseline": null,
+  "session_token_stamps": [],
+  "delegated_tokens": [],
+  "reopened": [],
+  "batch_changes": [
+    {
+      "action": "drop",
+      "id": "CR01M46BKF",
+      "reason": "swap: The three requests are not delivery units. Their stories carry the acceptance criteria.",
+      "at": "2026-10-09T10:26:33Z"
+    },
+    {
+      "action": "drop",
+      "id": "CR01M46B00",
+      "reason": "swap: The three requests are not delivery units. Their stories carry the acceptance criteria.",
+      "at": "2026-10-09T10:26:33Z"
+    },
+    {
+      "action": "drop",
+      "id": "CR01M46B9P",
+      "reason": "swap: The three requests are not delivery units. Their stories carry the acceptance criteria.",
+      "at": "2026-10-09T10:26:33Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M4FVPM",
+      "at": "2026-10-09T10:26:33Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M4FVNZ",
+      "at": "2026-10-09T10:26:33Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M4FVSQ",
+      "at": "2026-10-09T10:26:33Z"
+    }
+  ],
+  "rulings": [],
+  "base_ref": "4dc95237558dad4e9c664708a3fba7c04a66cb55",
+  "preplan_reconcile": {
+    "drift": 0,
+    "kinds": [],
+    "at": "2026-10-09T10:26:51Z"
+  },
+  "appetite": {
+    "units": 8,
+    "minutes": 240.0,
+    "standing_units": 8,
+    "standing_minutes": 240.0,
+    "over_appetite": false
+  },
+  "sprint_goal": "Maya can open a project and read its last signed sprint report.",
+  "sprint_goal_review": {
+    "reviewed": false,
+    "status": "not read",
+    "skipped": null,
+    "seats": [],
+    "goal": "Maya can open a project and read its last signed sprint report.",
+    "shipped_seats": false,
+    "available_seats": [
+      "engineering",
+      "product",
+      "qa"
+    ],
+    "rounds": 0,
+    "objected": false,
+    "objections": [],
+    "reason": "no seat verdict is recorded for any goal - its seats are engineering, product, qa (`sprint.py goal-review record`)"
+  },
+  "reachable_end_state": {
+    "state": "Done",
+    "types": [
+      "story"
+    ],
+    "basis": "the `done` rung's own terminal for each type present is: Done"
+  },
+  "plan_snapshot": {
+    "units": {
+      "CR01M46BKF": {
+        "planned_points": null,
+        "forecast_tokens": null,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "CR01M46B00": {
+        "planned_points": null,
+        "forecast_tokens": null,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "CR01M46B9P": {
+        "planned_points": null,
+        "forecast_tokens": null,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M4FVPM": {
+        "planned_points": 8,
+        "forecast_tokens": 200000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M4FVNZ": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M4FVSQ": {
+        "planned_points": 8,
+        "forecast_tokens": 200000,
+        "forecast_minutes": null,
+        "added": true
+      }
+    },
+    "rates": {
+      "tokens_per_point": {
+        "value": 25000,
+        "source": "seed"
+      },
+      "minutes_per_point": {
+        "value": null,
+        "source": "not measured"
+      }
+    }
+  },
+  "goal_content_review": [
+    {
+      "phase": "plan",
+      "goal": "Maya can open a project and read its last signed sprint report.",
+      "answer": "yes",
+      "missing": "",
+      "shortfall": {},
+      "recorded_at": "2026-10-09T10:26:56Z"
+    },
+    {
+      "phase": "close",
+      "goal": "Maya can open a project and read its last signed sprint report.",
+      "answer": "yes",
+      "missing": "",
+      "shortfall": {
+        "undelivered": [
+          "US01M4FVPM (Review)",
+          "US01M4FVNZ (Review)",
+          "US01M4FVSQ (Review)"
+        ],
+        "defects": [
+          "BG-01M46XRK"
+        ]
+      },
+      "recorded_at": "2026-10-09T10:31:34Z"
+    }
+  ],
+  "unit_actuals": {
+    "CR01M46BKF": {
+      "minutes": 0.0,
+      "tokens": null,
+      "started_at": "2026-10-09T08:08:42Z",
+      "start_tokens": null,
+      "open": true,
+      "start_source": null
+    },
+    "CR01M46B00": {
+      "minutes": 0.0,
+      "tokens": null,
+      "started_at": "2026-10-09T08:08:57Z",
+      "start_tokens": null,
+      "open": true,
+      "start_source": null
+    },
+    "CR01M46B9P": {
+      "minutes": 0.0,
+      "tokens": null,
+      "started_at": "2026-10-09T08:09:10Z",
+      "start_tokens": null,
+      "open": true,
+      "start_source": null
+    }
+  },
+  "batch_swaps": [
+    {
+      "out": [
+        "CR01M46BKF",
+        "CR01M46B00",
+        "CR01M46B9P"
+      ],
+      "in": [
+        "US01M4FVPM",
+        "US01M4FVNZ",
+        "US01M4FVSQ"
+      ],
+      "reason": "The three requests are not delivery units. Their stories carry the acceptance criteria.",
+      "out_points": 0,
+      "in_points": 21,
+      "at": "2026-10-09T10:26:33Z"
+    }
+  ],
+  "review_base": {
+    "US01M4FVPM": 0,
+    "US01M4FVNZ": 0,
+    "US01M4FVSQ": 0
+  },
+  "sprint_goal_verdict": {
+    "verdict": "achieved",
+    "note": "Maya can open a project and read the latest signed report, with earlier reports kept as history."
+  },
+  "close_attempts": [
+    {
+      "at": "2026-10-09T10:31:24Z",
+      "outstanding": 1,
+      "stages": [
+        "checklist"
+      ]
+    }
+  ],
+  "close_not_measured": [
+    {
+      "id": "cost",
+      "title": "Cost, velocity and estimate accuracy",
+      "detail": "no per-unit telemetry, no measured run total and no supplied sprint total, so what this sprint cost is not attributable - which is not zero"
+    }
+  ],
+  "close_tree": "0df9095145c0964d0ae42a84616d7ac70a3751df",
+  "report_gate_clear": [
+    "US01M4FVNZ",
+    "US01M4FVPM",
+    "US01M4FVSQ"
+  ],
+  "verified_sha": "2587464c39bc135440ef378ea0868b4976f96ade",
+  "close_known_issues": [
+    {
+      "source": "checklist",
+      "stop_ship": true,
+      "detail": "BG01M46XRK is ruled STOP-SHIP in the retro's carried-issues table"
+    },
+    {
+      "source": "checklist",
+      "detail": "known-issues: Known issues carried, each with its stop-ship ruling - 1 unruled, 0 malformed row(s)"
+    }
+  ],
+  "ci_runs": {
+    "source": "gh run list",
+    "runs": []
+  },
+  "review_rows": {
+    "CR01M46BKF": [],
+    "CR01M46B00": [],
+    "CR01M46B9P": [],
+    "US01M4FVPM": [
+      "77a5c34c94d0eea1"
+    ],
+    "US01M4FVNZ": [
+      "6c13ed49d3a9e6cb"
+    ],
+    "US01M4FVSQ": [
+      "d88dc1290e9b178c"
+    ]
+  },
+  "report_discharged": [],
+  "report": "RPT0002",
+  "report_fingerprint": "6bd890d9f6633ca1",
+  "report_window_end": "2026-10-09T10:31:38Z",
+  "unanswered": [],
+  "unanswered_rulings_from": "RETRO0010",
+  "signature": {
+    "principal": "Darren Benson",
+    "signed_at": "2026-10-09T10:32:02Z",
+    "report": "RPT0002",
+    "fingerprint": "6bd890d9f6633ca1"
+  }
+}

@@ -1,6 +1,6 @@
 # Change Request Registry
 
-**Last Updated:** 2026-10-05
+**Last Updated:** 2026-10-09
 **PRD Reference:** [Product Requirements Document](../prd.md)
 
 ## Summary
@@ -9,12 +9,12 @@
 | --- | --- |
 | Proposed | 7 |
 | Approved | 0 |
-| In Progress | 3 |
-| Complete | 25 |
+| In Progress | 0 |
+| Complete | 28 |
 | Rejected | 0 |
 | Deferred | 0 |
-| inbox | 0 |
-| **Total** | **35** |
+| inbox | 1 |
+| **Total** | **36** |
 
 ## By Priority
 
@@ -50,9 +50,9 @@
 | [CR-01M46BAX](CR-01M46BAX-migrate-the-lens-workspace-to-skill-6-1.md) | Migrate the lens workspace to skill 6.1 and re-baseline it | High | Complete | Maintenance | -- | 2026-10-05 |
 | [CR-01M46BQ8](CR-01M46BQ8-prd-v2-0-the-lens-as-an-observability.md) | PRD v2.0: the lens as an observability plane, with a project-manager persona | High | Complete | Documentation | -- | 2026-10-05 |
 | [CR-01M46BEX](CR-01M46BEX-read-a-skill-6-1-workspace-correctly-from.md) | Read a skill 6.1 workspace correctly, from one vocabulary source | High | Complete | Feature | -- | 2026-10-05 |
-| [CR-01M46BKF](CR-01M46BKF-ingest-allow-listed-structured-records-alongside-the-markdown.md) | Ingest allow-listed structured records alongside the markdown | High | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46B00](CR-01M46B00-extract-structure-from-the-tracked-markdown-evidence.md) | Extract structure from the tracked markdown evidence | Medium | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46B9P](CR-01M46B9P-sprints-and-reports-view.md) | Sprints and reports view | High | In Progress | Feature | -- | 2026-10-05 |
+| [CR-01M46BKF](CR-01M46BKF-ingest-allow-listed-structured-records-alongside-the-markdown.md) | Ingest allow-listed structured records alongside the markdown | High | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46B00](CR-01M46B00-extract-structure-from-the-tracked-markdown-evidence.md) | Extract structure from the tracked markdown evidence | Medium | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46B9P](CR-01M46B9P-sprints-and-reports-view.md) | Sprints and reports view | High | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46BFX](CR-01M46BFX-cost-and-estimation-view.md) | Cost and estimation view | High | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46BPJ](CR-01M46BPJ-dora-and-flow-view.md) | DORA and flow view | Medium | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46B04](CR-01M46B04-quality-evidence-view.md) | Quality evidence view | Medium | Proposed | Feature | -- | 2026-10-05 |
@@ -60,6 +60,7 @@
 | [CR-01M46BZJ](CR-01M46BZJ-sign-in-with-github-and-scope-every-view.md) | Sign in with GitHub and scope every view to what the viewer can read | High | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46BC2](CR-01M46BC2-portfolio-roll-up-across-projects.md) | Portfolio roll-up across projects | Medium | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46B36](CR-01M46B36-plain-language-export-and-print-for-non-technical.md) | Plain language, export and print for non-technical readers | Medium | Proposed | Feature | -- | 2026-10-05 |
+| [CR-01M4G3V7](CR-01M4G3V7-prevent-or-retire-lesson-lc-003-mechanism-reaches.md) | Prevent or retire lesson LC-003 (mechanism reaches no caller) | Medium | inbox | Improvement | -- | 2026-10-09 |
 
 ## Dependencies
 

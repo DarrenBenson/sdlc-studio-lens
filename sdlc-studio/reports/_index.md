@@ -11,3 +11,4 @@ than edited when a figure moves.
 | ID | Run | Generated | Fingerprint | Signed |
 | --- | --- | --- | --- | --- |
 | [RPT0001](RPT0001-sprint-report-run-01m4b28q.md) | RUN-01M4B28Q | 2026-10-07T16:53:59Z | 7a54804c5c4fa857 | Darren Benson |
+| [RPT0002](RPT0002-sprint-report-run-01m4fsnd.md) | RUN-01M4FSND | 2026-10-09T10:31:38Z | 6bd890d9f6633ca1 | Darren Benson |

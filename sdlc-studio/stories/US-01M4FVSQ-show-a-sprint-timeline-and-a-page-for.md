@@ -1,6 +1,6 @@
 # US-01M4FVSQ: Show a sprint timeline and a page for each report
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46B9P
 > **Created:** 2026-10-09
 > **Created-by:** sdlc-studio new

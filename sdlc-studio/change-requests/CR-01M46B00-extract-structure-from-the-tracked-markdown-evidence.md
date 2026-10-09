@@ -1,6 +1,6 @@
 # CR-01M46B00: Extract structure from the tracked markdown evidence
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M4FVGC
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
