@@ -184,3 +184,37 @@ def parse_document(content: str) -> ParseResult:
     body = "\n".join(body_lines)
 
     return ParseResult(title=title, metadata=metadata, body=body)
+
+
+_VERIFIED_LINE = re.compile(
+    r"^\s*-?\s*\*\*Verified:\*\*\s*(?P<state>yes|no|stale|manual|none)"
+    r"(?:\s*\((?P<when>[^)]*)\))?",
+    re.IGNORECASE,
+)
+_AC_HEADING = re.compile(r"^###\s+AC(?P<n>\d+)\b", re.IGNORECASE)
+
+
+def criterion_verdicts(content: str) -> list[dict[str, str | None]]:
+    """Each acceptance criterion's recorded Verified state.
+
+    A criterion with no Verified line is ``none``. The date, when the line
+    carries one, is returned as written.
+    """
+    found: list[dict[str, str | None]] = []
+    current: dict[str, str | None] | None = None
+    for line in content.replace("\r\n", "\n").split("\n"):
+        heading = _AC_HEADING.match(line.strip())
+        if heading:
+            if current is not None:
+                found.append(current)
+            current = {"ac_id": f"AC{heading.group('n')}", "state": "none", "when": None}
+            continue
+        if current is None:
+            continue
+        match = _VERIFIED_LINE.match(line)
+        if match:
+            current["state"] = match.group("state").lower()
+            current["when"] = (match.group("when") or "").strip() or None
+    if current is not None:
+        found.append(current)
+    return found

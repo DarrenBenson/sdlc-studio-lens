@@ -7,12 +7,12 @@
 
 | Status | Count |
 |--------|-------|
-| Draft | 0 |
+| Draft | 3 |
 | Ready | 0 |
 | Approved | 0 |
 | In Progress | 0 |
 | Done | 15 |
-| **Total** | **15** |
+| **Total** | **18** |
 
 ## Epics
 
@@ -33,6 +33,9 @@
 | [EP-01M4APDA](EP-01M4APDA-re-baseline-the-lens-workspace-on-skill-6.md) | Re-baseline the lens workspace on skill 6.1 | Done | -- | 0 | -- | -- |
 | [EP-01M4APGG](EP-01M4APGG-write-the-observability-plane-prd-and-the-project.md) | Write the observability-plane PRD and the project-manager persona | Done | -- | 0 | -- | -- |
 | [EP-01M4APJP](EP-01M4APJP-read-a-skill-6-1-workspace-from-one.md) | Read a skill 6.1 workspace from one vocabulary | Done | -- | 0 | -- | -- |
+| [EP-01M4FV1A](EP-01M4FV1A-ingest-allow-listed-delivery-records.md) | Ingest allow-listed delivery records | Draft | -- | 0 | -- | -- |
+| [EP-01M4FVGC](EP-01M4FVGC-extract-tracked-markdown-evidence-into-rows.md) | Extract tracked markdown evidence into rows | Draft | -- | 0 | -- | -- |
+| [EP-01M4FV6R](EP-01M4FV6R-show-signed-sprint-reports.md) | Show signed sprint reports | Draft | -- | 0 | -- | -- |
 
 ## By Phase
 

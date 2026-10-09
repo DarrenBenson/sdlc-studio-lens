@@ -1,6 +1,7 @@
 # CR-01M46B9P: Sprints and reports view
 
-> **Status:** Proposed
+> **Status:** In Progress
+> **Decomposed-into:** EP-01M4FV6R
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new
@@ -9,6 +10,7 @@
 > **Priority:** High
 > **Type:** Feature
 > **Size:** L
+> **Depends on:** CR-01M46BKF, CR-01M46B00
 
 ## Summary
 

@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 
 import httpx
 
+from sdlc_lens.services.ingest import classify
 from sdlc_lens.utils.hashing import compute_hash
 
 logger = logging.getLogger(__name__)
@@ -177,7 +178,7 @@ async def fetch_github_files(
         AuthenticationError: If token is invalid.
         RateLimitError: If rate limit is exceeded.
     """
-    md_files, _config = await fetch_github_files_and_config(
+    md_files, _config, _records = await fetch_github_files_and_config(
         repo_url,
         branch=branch,
         repo_path=repo_path,
@@ -193,7 +194,7 @@ async def fetch_github_files_and_config(
     repo_path: str = "sdlc-studio",
     access_token: str | None = None,
     timeout: httpx.Timeout | None = None,
-) -> tuple[dict[str, tuple[str, bytes]], dict[str, bytes]]:
+) -> tuple[dict[str, tuple[str, bytes]], dict[str, bytes], dict[str, bytes]]:
     """Fetch .md files and the project config files in a single tarball download.
 
     Returns a tuple of ``(md_files, config_files)`` where ``md_files`` is the
@@ -247,7 +248,7 @@ async def fetch_github_files_and_config(
         # Extract .md and config files from the tarball. Gzip decompression and
         # the in-memory tarball walk are synchronous CPU/IO work, so offload
         # them to a worker thread to keep the event loop responsive during a sync.
-        md_files, config_files = await asyncio.to_thread(
+        md_files, config_files, record_files = await asyncio.to_thread(
             _extract_all_from_tarball, content, repo_path
         )
 
@@ -260,17 +261,18 @@ async def fetch_github_files_and_config(
             repo_path,
         )
 
-        return md_files, config_files
+        return md_files, config_files, record_files
 
 
 def _extract_all_from_tarball(
     tarball_bytes: bytes,
     repo_path: str,
-) -> tuple[dict[str, tuple[str, bytes]], dict[str, bytes]]:
-    """Extract both the .md tree and the root config files from one tarball."""
+) -> tuple[dict[str, tuple[str, bytes]], dict[str, bytes], dict[str, bytes]]:
+    """Extract the .md tree, the root config files and the allow-listed records."""
     md_files = _extract_md_from_tarball(tarball_bytes, repo_path)
     config_files = _extract_config_from_tarball(tarball_bytes, repo_path)
-    return md_files, config_files
+    record_files = _extract_records_from_tarball(tarball_bytes, repo_path)
+    return md_files, config_files, record_files
 
 
 def _extract_md_from_tarball(
@@ -338,6 +340,45 @@ def _extract_md_from_tarball(
             file_hash = compute_hash(raw)
             result[rel_path] = (file_hash, raw)
 
+    return result
+
+
+def _extract_records_from_tarball(
+    tarball_bytes: bytes,
+    repo_path: str,
+) -> dict[str, bytes]:
+    """Allow-listed record bytes from a tarball. Symlinks are not files, so they are absent."""
+    result: dict[str, bytes] = {}
+    total_decompressed = 0
+    with tarfile.open(fileobj=io.BytesIO(tarball_bytes), mode="r:gz") as tar:
+        for member in tar:
+            if not member.isfile():
+                continue
+            if member.size > _MAX_MEMBER_BYTES:
+                raise GitHubSourceError(
+                    f"Tarball member {member.name!r} too large: {member.size} bytes "
+                    f"exceeds the {_MAX_MEMBER_BYTES}-byte per-file limit"
+                )
+            total_decompressed += member.size
+            if total_decompressed > _MAX_DECOMPRESSED_BYTES:
+                raise GitHubSourceError(
+                    f"Decompressed tarball exceeds the {_MAX_DECOMPRESSED_BYTES}-byte "
+                    "budget - repository too large to sync"
+                )
+            parts = member.name.split("/", 1)
+            if len(parts) < 2:
+                continue
+            inner_path = parts[1]
+            prefix = f"{repo_path}/" if repo_path else ""
+            if prefix and not inner_path.startswith(prefix):
+                continue
+            rel_path = inner_path[len(prefix) :] if prefix else inner_path
+            if classify(rel_path) is None:
+                continue
+            file_obj = tar.extractfile(member)
+            if file_obj is None:
+                continue
+            result[rel_path] = file_obj.read()
     return result
 
 
@@ -470,6 +511,9 @@ class RepoTree:
     must fall back to the tarball rather than trust it. This flag exists to make that
     failure impossible to miss."""
 
+    record_blobs: dict[str, str] = field(default_factory=dict)
+    """Allow-listed record paths and their blob SHAs. Absent from ``md_blobs``."""
+
 
 async def fetch_github_tree(
     repo_url: str,
@@ -504,6 +548,7 @@ async def fetch_github_tree(
 
     md_blobs: dict[str, str] = {}
     config_blobs: dict[str, str] = {}
+    record_blobs: dict[str, str] = {}
 
     for node in payload.get("tree", []):
         # Only regular files. A directory is type "tree" and a submodule is type "commit"
@@ -534,11 +579,14 @@ async def fetch_github_tree(
             config_blobs[rel_path] = sha
         elif rel_path.endswith(".md"):
             md_blobs[rel_path] = sha
+        elif classify(rel_path) is not None:
+            record_blobs[rel_path] = sha
 
     return RepoTree(
         md_blobs=md_blobs,
         config_blobs=config_blobs,
         truncated=bool(payload.get("truncated", False)),
+        record_blobs=record_blobs,
     )
 
 

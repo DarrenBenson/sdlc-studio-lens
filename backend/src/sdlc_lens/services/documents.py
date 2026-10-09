@@ -302,3 +302,15 @@ async def _get_dependents(
     )
     result = await session.execute(stmt)
     return list(result.scalars().all())
+
+
+async def store_evidence(
+    session: AsyncSession,
+    project_id: int,
+    rel_path: str,
+    text: str,
+) -> None:
+    """Replace the evidence rows derived from one markdown file."""
+    from sdlc_lens.services.evidence import replace_evidence
+
+    await replace_evidence(session, project_id, rel_path, text)

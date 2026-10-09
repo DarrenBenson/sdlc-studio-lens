@@ -11,11 +11,11 @@
 | Ready | 0 |
 | Planned | 0 |
 | In Progress | 0 |
-| Review | 0 |
+| Review | 3 |
 | Done | 56 |
 | Not Started | 0 |
 | Superseded | 2 |
-| **Total** | **58** |
+| **Total** | **61** |
 
 ## Stories by Epic
 
@@ -152,6 +152,24 @@
 | [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | Done | 3 | -- |
 | [US-01M4APFQ](US-01M4APFQ-serve-one-vocabulary-at-get-api-v1-vocab.md) | Serve one vocabulary at GET /api/v1/vocab and count the new terminal statuses | Done | 5 | -- |
 
+### [EP-01M4FV1A: Ingest allow-listed delivery records](../epics/EP-01M4FV1A-ingest-allow-listed-delivery-records.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4FVPM](US-01M4FVPM-store-allow-listed-reports-run-records-and-lessons.md) | Store allow-listed reports, run records and lessons on every sync path | Review | 8 | -- |
+
+### [EP-01M4FV6R: Show signed sprint reports](../epics/EP-01M4FV6R-show-signed-sprint-reports.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4FVSQ](US-01M4FVSQ-show-a-sprint-timeline-and-a-page-for.md) | Show a sprint timeline and a page for each report | Review | 8 | -- |
+
+### [EP-01M4FVGC: Extract tracked markdown evidence into rows](../epics/EP-01M4FVGC-extract-tracked-markdown-evidence-into-rows.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4FVNZ](US-01M4FVNZ-store-criterion-verdicts-evidence-tables-and-retro-links.md) | Store criterion verdicts, evidence tables and retro links | Review | 5 | -- |
+
 ## All Stories
 
 | ID | Title | Epic | Status | Points | Persona |
@@ -214,6 +232,9 @@
 | [US-01M4APC2](US-01M4APC2-store-the-6-1-header-fields-show-them.md) | Store the 6.1 header fields, show them, and bump the parser epoch | EP-01M4APJP | Done | 5 | -- |
 | [US-01M4APE2](US-01M4APE2-report-a-missing-latest-review-a-stale-index.md) | Report a missing LATEST review, a stale index stamp, and an unsigned report | EP-01M4APJP | Done | 3 | -- |
 | [US-01M4APDJ](US-01M4APDJ-take-badge-list-detail-and-tree-vocabulary-from.md) | Take badge, list, detail and tree vocabulary from GET /api/v1/vocab | EP-01M4APJP | Done | 5 | -- |
+| [US-01M4FVPM](US-01M4FVPM-store-allow-listed-reports-run-records-and-lessons.md) | Store allow-listed reports, run records and lessons on every sync path | EP-01M4FV1A | Review | 8 | -- |
+| [US-01M4FVNZ](US-01M4FVNZ-store-criterion-verdicts-evidence-tables-and-retro-links.md) | Store criterion verdicts, evidence tables and retro links | EP-01M4FVGC | Review | 5 | -- |
+| [US-01M4FVSQ](US-01M4FVSQ-show-a-sprint-timeline-and-a-page-for.md) | Show a sprint timeline and a page for each report | EP-01M4FV6R | Review | 8 | -- |
 
 ## Notes
 

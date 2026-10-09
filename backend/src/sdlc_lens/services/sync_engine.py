@@ -7,7 +7,7 @@ import datetime
 import json
 import logging
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
 
@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import async_object_session
 from sdlc_lens.config import settings
 from sdlc_lens.db.models.document import Document
 from sdlc_lens.db.models.project import Project
+from sdlc_lens.db.models.record import Record
 from sdlc_lens.services.parser import parse_document
 from sdlc_lens.services.project_config import (
     ProjectConfig,
@@ -326,6 +327,7 @@ class FetchInfo:
     reason: str = ""
     blobs_fetched: int = 0
     config_blob_shas: dict[str, str] | None = None
+    records: dict[str, FileEntry] = field(default_factory=dict)
 
 
 def _full_sync_reason(existing_docs: dict[str, Document], project: Project) -> str | None:
@@ -363,6 +365,7 @@ def _full_sync_reason(existing_docs: dict[str, Document], project: Project) -> s
 async def collect_github_files(
     project: Project,
     existing_docs: dict[str, Document] | None = None,
+    existing_records: dict | None = None,
 ) -> tuple[dict[str, FileEntry], ProjectConfig, FetchInfo]:
     """Collect .md files and project config from a GitHub repository.
 
@@ -390,17 +393,20 @@ async def collect_github_files(
     )
 
     existing_docs = existing_docs or {}
+    existing_records = existing_records or {}
     # The real PAT for the API call: the connection's token when one is attached, else
     # the project's own - decrypted either way.
     token = await resolve_sync_token(project)
 
     async def _tarball(reason: str) -> tuple[dict[str, FileEntry], ProjectConfig, FetchInfo]:
-        raw_files, config_files = await fetch_github_files_and_config(
+        fetched = await fetch_github_files_and_config(
             repo_url=project.repo_url,
             branch=project.repo_branch,
             repo_path=project.repo_path,
             access_token=token,
         )
+        raw_files, config_files, *rest = fetched
+        record_files = rest[0] if rest else {}
         manifest = {
             rel_path: FileEntry(
                 file_hash=file_hash,
@@ -409,13 +415,26 @@ async def collect_github_files(
             )
             for rel_path, (file_hash, raw) in raw_files.items()
         }
+        record_manifest = {
+            rel_path: FileEntry(
+                file_hash=compute_hash(raw),
+                raw=raw,
+                blob_sha=compute_blob_sha(raw),
+            )
+            for rel_path, raw in record_files.items()
+        }
         # Record the config SHAs we just read, so the NEXT sync can detect a config edit
         # from the Trees response alone - at zero API cost.
         config_shas = {name: compute_blob_sha(raw) for name, raw in config_files.items()}
         return (
             manifest,
             _parse_github_config(config_files),
-            FetchInfo(path="tarball", reason=reason, config_blob_shas=config_shas),
+            FetchInfo(
+                path="tarball",
+                reason=reason,
+                config_blob_shas=config_shas,
+                records=record_manifest,
+            ),
         )
 
     forced = _full_sync_reason(existing_docs, project)
@@ -466,6 +485,19 @@ async def collect_github_files(
             for rel_path, sha in live.items()
             if rel_path not in existing_docs or existing_docs[rel_path].blob_sha != sha
         }
+        from sdlc_lens.services.ingest import RECORD_EPOCH
+
+        record_download: dict[str, str] = {}
+        record_held: dict[str, str] = {}
+        for rel_path, sha in tree.record_blobs.items():
+            stored = existing_records.get(rel_path)
+            stale = stored is not None and (stored.parser_epoch or 0) < RECORD_EPOCH
+            if stored is None or stored.blob_sha != sha or not stored.raw_text:
+                record_download[rel_path] = sha
+            elif stale:
+                record_held[rel_path] = sha
+            else:
+                record_held[rel_path] = sha
         if len(changed) > MAX_INCREMENTAL_BLOBS:
             # Past the cap, one-request-per-blob costs more than a single tarball. Falling
             # back BOUNDS the worst case at today's cost instead of degrading past it. And
@@ -481,6 +513,7 @@ async def collect_github_files(
         config_changed = tree.config_blobs != stored_config_shas
 
         blobs_to_fetch: dict[str, str] = dict(changed)
+        blobs_to_fetch.update(record_download)
         config_keys = set()
         if config_changed:
             for name, sha in tree.config_blobs.items():
@@ -540,9 +573,21 @@ async def collect_github_files(
             blob_sha=sha,
         )
 
+    records: dict[str, FileEntry] = {}
+    for rel_path, sha in {**record_download, **record_held}.items():
+        raw = fetched.get(rel_path)
+        stored = existing_records.get(rel_path)
+        if raw is not None:
+            file_hash = compute_hash(raw)
+        elif stored is not None:
+            file_hash = stored.content_hash
+        else:
+            file_hash = ""
+        records[rel_path] = FileEntry(file_hash=file_hash, raw=raw, blob_sha=sha)
+
     reason = (
         f"{len(changed)} file(s) changed"
-        if changed or config_changed
+        if changed or config_changed or record_download
         else "nothing changed upstream"
     )
     return (
@@ -553,6 +598,7 @@ async def collect_github_files(
             reason=reason,
             blobs_fetched=len(blobs_to_fetch),
             config_blob_shas=tree.config_blobs,
+            records=records,
         ),
     )
 
@@ -712,6 +758,10 @@ async def sync_project(
             select(Document).where(Document.project_id == project_id)
         )
         existing_docs = {doc.file_path: doc for doc in db_result.scalars().all()}
+        record_result = await session.execute(
+            select(Record).where(Record.project_id == project_id)
+        )
+        existing_records = {row.file_path: row for row in record_result.scalars().all()}
 
         # Step 2: Collect files from the configured source.
         #
@@ -724,6 +774,17 @@ async def sync_project(
         if project.source_type == "local":
             fs_files, collect_errors = await collect_local_files(project.sdlc_path)
             result.errors += collect_errors
+            from sdlc_lens.services.ingest import walk_records
+
+            record_bytes = await asyncio.to_thread(walk_records, Path(project.sdlc_path))
+            fetch_info.records = {
+                rel_path: FileEntry(
+                    file_hash=compute_hash(raw),
+                    raw=raw,
+                    blob_sha=compute_blob_sha(raw),
+                )
+                for rel_path, raw in record_bytes.items()
+            }
             # Best-effort: read .config.yaml / .version alongside the collected tree.
             # A missing or malformed config must not fail the sync.
             config = await asyncio.to_thread(read_local_project_config, project.sdlc_path)
@@ -731,7 +792,9 @@ async def sync_project(
             # Reads .config.yaml / .version alongside the .md tree. Best-effort, exactly
             # like the local branch: a missing or malformed config yields an empty
             # ProjectConfig. Chooses tarball vs incremental internally.
-            fs_files, config, fetch_info = await collect_github_files(project, existing_docs)
+            fs_files, config, fetch_info = await collect_github_files(
+                project, existing_docs, existing_records
+            )
         else:
             project.sync_status = "error"
             project.sync_error = f"Unknown source_type: {project.source_type}"
@@ -781,6 +844,7 @@ async def sync_project(
         # ever be re-keyed to "the files we fetched": on a no-op incremental sync that set
         # is empty, which would read as an empty source (BG-01KX8BFP) or delete every
         # document. See FileEntry's docstring.
+        parsed_texts: list[tuple[str, str]] = []
         for rel_path, entry in fs_files.items():
             file_hash = entry.file_hash
             raw = entry.raw
@@ -886,6 +950,7 @@ async def sync_project(
                 result.errors += 1
                 continue
 
+            parsed_texts.append((rel_path, text))
             parsed = parse_document(text)
             filename = Path(rel_path).name
             inference = infer_type_and_id(filename, rel_path)
@@ -930,6 +995,17 @@ async def sync_project(
             if rel_path not in fs_files:
                 await session.delete(doc)
                 result.deleted += 1
+
+        from sdlc_lens.services.documents import store_evidence
+        from sdlc_lens.services.records import apply_records
+
+        await apply_records(
+            session,
+            project,
+            {path: (entry.raw, entry.blob_sha) for path, entry in fetch_info.records.items()},
+        )
+        for rel_path, text in parsed_texts:
+            await store_evidence(session, project_id, rel_path, text)
 
         # Step 5: Update project status.
         #

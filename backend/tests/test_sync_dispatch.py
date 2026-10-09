@@ -274,7 +274,7 @@ class TestSyncDispatchGitHub:
             result = await sync_project(project, session)
             # The collector is handed what we already hold: it cannot decide between the
             # tarball and an incremental fetch without it (US-01KXCCTV).
-            mock_collect.assert_called_once_with(project, {})
+            mock_collect.assert_called_once_with(project, {}, {})
 
         assert result.added == 1
         assert project.sync_status == "synced"

@@ -172,6 +172,12 @@ export function ProjectDetail() {
             >
               Health Check
             </Link>
+            <Link
+              to={`/projects/${slug}/reports`}
+              className="text-sm text-accent hover:text-accent-hover"
+            >
+              Sprints
+            </Link>
           </div>
         </div>
       </div>

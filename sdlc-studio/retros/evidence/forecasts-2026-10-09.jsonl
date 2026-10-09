@@ -1,0 +1,3 @@
+{"id": "US01M4FVPM", "tokens": 200000, "points": 8, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-09T10:26:52Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4FVNZ", "tokens": 125000, "points": 5, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-09T10:26:52Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4FVSQ", "tokens": 200000, "points": 8, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-09T10:26:52Z", "project": "sdlc-studio-lens"}

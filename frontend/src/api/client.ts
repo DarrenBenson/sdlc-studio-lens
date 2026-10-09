@@ -361,6 +361,56 @@ export async function fetchVocab(): Promise<VocabResponse> {
   return res.json() as Promise<VocabResponse>;
 }
 
+export interface ReportFigure {
+  key: string | null;
+  value: unknown;
+  source: string | null;
+  label?: string;
+}
+
+export interface ReportSection {
+  key: string | null;
+  title: string;
+  generic: boolean;
+  figures: ReportFigure[];
+  rows: ReportFigure[][];
+}
+
+export interface ReportPage {
+  schema: number | null;
+  badge: string | null;
+  report_id: string | null;
+  run_id: string | null;
+  generated_at: string | null;
+  goal: string;
+  verdict: string;
+  signoff: { principal: string; signed_at: string | null; fingerprint: string };
+  sections: ReportSection[];
+}
+
+export interface ReportList {
+  reports: ReportPage[];
+  history: ReportPage[];
+}
+
+/** Latest signed report per run, with earlier reports kept as history. */
+export async function fetchReports(slug: string): Promise<ReportList> {
+  const res = await fetch(`${BASE}/projects/${slug}/reports`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<ReportList>;
+}
+
+/** One sprint report page. */
+export async function fetchReport(slug: string, reportId: string): Promise<ReportPage> {
+  const res = await fetch(`${BASE}/projects/${slug}/reports/${reportId}`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<ReportPage>;
+}
+
 /** Search documents by query. */
 export async function fetchSearchResults(
   params: Record<string, string>,

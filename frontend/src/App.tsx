@@ -7,6 +7,7 @@ import { DocumentTree } from "./pages/DocumentTree.tsx";
 import { DocumentView } from "./pages/DocumentView.tsx";
 import { HealthCheck } from "./pages/HealthCheck.tsx";
 import { ProjectDetail } from "./pages/ProjectDetail.tsx";
+import { Reports } from "./pages/Reports.tsx";
 import { SearchResults } from "./pages/SearchResults.tsx";
 import { Settings } from "./pages/Settings.tsx";
 
@@ -28,6 +29,8 @@ export function App() {
         <Route index element={<Dashboard />} />
         <Route path="projects/:slug" element={<ProjectDetail />} />
         <Route path="projects/:slug/health-check" element={<HealthCheck />} />
+        <Route path="projects/:slug/reports" element={<Reports />} />
+        <Route path="projects/:slug/reports/:reportId" element={<Reports />} />
         <Route path="projects/:slug/tree" element={<DocumentTree />} />
         <Route
           path="projects/:slug/documents"
