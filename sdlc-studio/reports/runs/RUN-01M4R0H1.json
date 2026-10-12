@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "run_id": "RUN-01M4R0H1",
+  "started_at": "2026-10-12T12:20:23Z",
+  "ended_at": null,
+  "outcome": "running",
+  "goal": "done",
+  "batch": [
+    "BG01M46XRK",
+    "US01M4R0XW",
+    "US01M4R0TZ",
+    "US01M4R0HM",
+    "US01M4R0JW",
+    "US01M4R0Z3"
+  ],
+  "plan": "sdlc-studio/.local/sprint-plan.json",
+  "handoff": null,
+  "session_token_baseline": null,
+  "session_token_stamps": [],
+  "delegated_tokens": [],
+  "reopened": [],
+  "batch_changes": [],
+  "rulings": [],
+  "base_ref": "3949ed793391f73e2128c7b097dd89d7b333b966",
+  "preplan_reconcile": {
+    "drift": 0,
+    "kinds": [],
+    "at": "2026-10-12T13:13:25Z"
+  },
+  "appetite": {
+    "units": 8,
+    "minutes": 240.0,
+    "standing_units": 8,
+    "standing_minutes": 240.0,
+    "over_appetite": false
+  },
+  "sprint_goal": "Maya can read a sprint's cost, flow, quality and what was learned.",
+  "sprint_goal_review": {
+    "reviewed": false,
+    "status": "not read",
+    "skipped": null,
+    "seats": [],
+    "goal": "Maya can read a sprint's cost, flow, quality and what was learned.",
+    "shipped_seats": false,
+    "available_seats": [
+      "engineering",
+      "product",
+      "qa"
+    ],
+    "rounds": 0,
+    "objected": false,
+    "objections": [],
+    "reason": "no seat verdict is recorded for any goal - its seats are engineering, product, qa (`sprint.py goal-review record`)"
+  },
+  "reachable_end_state": {
+    "state": "Fixed (bug), Done (story)",
+    "types": [
+      "bug",
+      "story"
+    ],
+    "basis": "the `done` rung's own terminal for each type present is: Fixed (bug), Done (story)"
+  },
+  "plan_snapshot": {
+    "units": {
+      "BG01M46XRK": {
+        "planned_points": 1,
+        "forecast_tokens": 25000,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M4R0XW": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M4R0TZ": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M4R0HM": {
+        "planned_points": 8,
+        "forecast_tokens": 200000,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M4R0JW": {
+        "planned_points": 8,
+        "forecast_tokens": 200000,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M4R0Z3": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": false
+      }
+    },
+    "rates": {
+      "tokens_per_point": {
+        "value": 25000,
+        "source": "seed"
+      },
+      "minutes_per_point": {
+        "value": null,
+        "source": "not measured"
+      }
+    }
+  },
+  "token_forecast": 800000,
+  "goal_content_review": [
+    {
+      "phase": "plan",
+      "goal": "Maya can read a sprint's cost, flow, quality and what was learned.",
+      "answer": "yes",
+      "missing": "",
+      "shortfall": {},
+      "recorded_at": "2026-10-12T13:13:58Z"
+    },
+    {
+      "phase": "close",
+      "goal": "Maya can read a sprint's cost, flow, quality and what was learned.",
+      "answer": "yes",
+      "missing": "",
+      "shortfall": {
+        "undelivered": [
+          "BG01M46XRK (In Progress)",
+          "US01M4R0XW (Review)",
+          "US01M4R0TZ (Review)",
+          "US01M4R0HM (Review)",
+          "US01M4R0JW (Review)",
+          "US01M4R0Z3 (Review)"
+        ],
+        "defects": [
+          "BG-01M46XRK"
+        ]
+      },
+      "recorded_at": "2026-10-12T14:35:28Z"
+    }
+  ],
+  "unit_actuals": {
+    "BG01M46XRK": {
+      "minutes": 9.03,
+      "tokens": null,
+      "started_at": "2026-10-12T14:26:16Z",
+      "start_tokens": null,
+      "open": false,
+      "start_source": null
+    }
+  },
+  "review_base": {
+    "BG01M46XRK": 0,
+    "US01M4R0Z3": 0,
+    "US01M4R0XW": 0,
+    "US01M4R0TZ": 0,
+    "US01M4R0HM": 0,
+    "US01M4R0JW": 0
+  },
+  "scaffolded_retro": "RETRO0011",
+  "sprint_goal_verdict": {
+    "verdict": "achieved",
+    "note": "Maya can read cost, flow, quality and lessons from the signed report."
+  },
+  "close_attempts": [
+    {
+      "at": "2026-10-12T14:35:18Z",
+      "outstanding": 1,
+      "stages": [
+        "checklist"
+      ]
+    }
+  ],
+  "close_not_measured": [
+    {
+      "id": "cost",
+      "title": "Cost, velocity and estimate accuracy",
+      "detail": "no per-unit telemetry, no measured run total and no supplied sprint total, so what this sprint cost is not attributable - which is not zero"
+    }
+  ],
+  "close_tree": "6c1d92ee7bec60a7ec041eebe9a24deb89cd14d2",
+  "report_gate_clear": [
+    "BG01M46XRK",
+    "US01M4R0HM",
+    "US01M4R0JW",
+    "US01M4R0TZ",
+    "US01M4R0XW",
+    "US01M4R0Z3"
+  ],
+  "verified_sha": "cc7265e29418dd6a9b7911c6640bd12ef3526e82",
+  "close_known_issues": [
+    {
+      "source": "checklist",
+      "detail": "tick-verification: Ticked criteria the tree supports - 1 ticked criterion/criteria unsupported"
+    }
+  ],
+  "ci_runs": {
+    "source": "gh run list",
+    "runs": []
+  },
+  "review_rows": {
+    "BG01M46XRK": [
+      "869ebb4bb74bb6ac"
+    ],
+    "US01M4R0XW": [
+      "b88efa15ff505630",
+      "59a943e372688fec"
+    ],
+    "US01M4R0TZ": [
+      "7b5773990d017990",
+      "9bb55213b0bda954"
+    ],
+    "US01M4R0HM": [
+      "97368fa1d1dcb587",
+      "7eb76bd8205de853"
+    ],
+    "US01M4R0JW": [
+      "0fc713f825a45ad6",
+      "fa5e75794d159c18"
+    ],
+    "US01M4R0Z3": [
+      "b977beff7538c412"
+    ]
+  },
+  "report_discharged": [],
+  "report": "RPT0003",
+  "report_fingerprint": "b9db9e4a115440a1",
+  "report_window_end": "2026-10-12T14:35:33Z"
+}
