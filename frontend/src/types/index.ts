@@ -129,6 +129,8 @@ export interface DocumentListItem {
   epic: string | null;
   story: string | null;
   updated_at: string;
+  unverified?: boolean;
+  same_person_review?: boolean;
 }
 
 /** Paginated documents response. */
@@ -186,6 +188,8 @@ export interface DocumentDetail {
   file_path: string;
   file_hash: string;
   synced_at: string;
+  unverified?: boolean;
+  same_person_review?: boolean;
 }
 
 /** A related document item (parent or child). */

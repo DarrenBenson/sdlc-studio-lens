@@ -11,11 +11,11 @@
 | Ready | 0 |
 | Planned | 0 |
 | In Progress | 0 |
-| Review | 0 |
+| Review | 5 |
 | Done | 59 |
 | Not Started | 0 |
 | Superseded | 2 |
-| **Total** | **61** |
+| **Total** | **66** |
 
 ## Stories by Epic
 
@@ -170,6 +170,31 @@
 | --- | --- | --- | --- | --- |
 | [US-01M4FVNZ](US-01M4FVNZ-store-criterion-verdicts-evidence-tables-and-retro-links.md) | Store criterion verdicts, evidence tables and retro links | Done | 5 | -- |
 
+### [EP-01M4R09A: Show DORA beside the mapping used](../epics/EP-01M4R09A-show-dora-beside-the-mapping-used.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4R0Z3](US-01M4R0Z3-show-each-dora-figure-with-its-band-and.md) | Show each DORA figure with its band and mapping | Review | 5 | -- |
+
+### [EP-01M4R0AV: Show whether Done was checked](../epics/EP-01M4R0AV-show-whether-done-was-checked.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4R0HM](US-01M4R0HM-flag-a-done-unit-whose-check-or-review.md) | Flag a Done unit whose check or review does not support it | Review | 8 | -- |
+
+### [EP-01M4R0DC: Show what a sprint cost](../epics/EP-01M4R0DC-show-what-a-sprint-cost.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4R0TZ](US-01M4R0TZ-price-tokens-as-a-labelled-estimate.md) | Price tokens as a labelled estimate | Review | 5 | -- |
+| [US-01M4R0XW](US-01M4R0XW-show-forecast-against-actual-from-the-report-of.md) | Show forecast against actual from the report of record | Review | 5 | -- |
+
+### [EP-01M4R0Q7: Show lessons, decisions and retros](../epics/EP-01M4R0Q7-show-lessons-decisions-and-retros.md)
+
+| ID | Title | Status | Points | Owner |
+| --- | --- | --- | --- | --- |
+| [US-01M4R0JW](US-01M4R0JW-list-decisions-lesson-classes-and-retros-linked-to.md) | List decisions, lesson classes and retros linked to their sprint | Review | 8 | -- |
+
 ## All Stories
 
 | ID | Title | Epic | Status | Points | Persona |
@@ -235,6 +260,11 @@
 | [US-01M4FVPM](US-01M4FVPM-store-allow-listed-reports-run-records-and-lessons.md) | Store allow-listed reports, run records and lessons on every sync path | EP-01M4FV1A | Done | 8 | -- |
 | [US-01M4FVNZ](US-01M4FVNZ-store-criterion-verdicts-evidence-tables-and-retro-links.md) | Store criterion verdicts, evidence tables and retro links | EP-01M4FVGC | Done | 5 | -- |
 | [US-01M4FVSQ](US-01M4FVSQ-show-a-sprint-timeline-and-a-page-for.md) | Show a sprint timeline and a page for each report | EP-01M4FV6R | Done | 8 | -- |
+| [US-01M4R0XW](US-01M4R0XW-show-forecast-against-actual-from-the-report-of.md) | Show forecast against actual from the report of record | EP-01M4R0DC | Review | 5 | -- |
+| [US-01M4R0TZ](US-01M4R0TZ-price-tokens-as-a-labelled-estimate.md) | Price tokens as a labelled estimate | EP-01M4R0DC | Review | 5 | -- |
+| [US-01M4R0Z3](US-01M4R0Z3-show-each-dora-figure-with-its-band-and.md) | Show each DORA figure with its band and mapping | EP-01M4R09A | Review | 5 | -- |
+| [US-01M4R0HM](US-01M4R0HM-flag-a-done-unit-whose-check-or-review.md) | Flag a Done unit whose check or review does not support it | EP-01M4R0AV | Review | 8 | -- |
+| [US-01M4R0JW](US-01M4R0JW-list-decisions-lesson-classes-and-retros-linked-to.md) | List decisions, lesson classes and retros linked to their sprint | EP-01M4R0Q7 | Review | 8 | -- |
 
 ## Notes
 

@@ -52,6 +52,7 @@ export function DocumentList(): React.JSX.Element {
 
   const typeFilter = searchParams.get("type") ?? "";
   const statusFilter = searchParams.get("status") ?? "";
+  const qualityFilter = searchParams.get("quality") ?? "";
   const page = searchParams.get("page") ?? "1";
 
   const load = useCallback(async () => {
@@ -62,6 +63,7 @@ export function DocumentList(): React.JSX.Element {
       const params: Record<string, string> = {};
       if (typeFilter) params.type = typeFilter;
       if (statusFilter) params.status = statusFilter;
+      if (qualityFilter) params.quality = qualityFilter;
       if (page !== "1") params.page = page;
       const result = await fetchDocuments(slug, params);
       setData(result);
@@ -70,7 +72,7 @@ export function DocumentList(): React.JSX.Element {
     } finally {
       setLoading(false);
     }
-  }, [slug, typeFilter, statusFilter, page]);
+  }, [slug, typeFilter, statusFilter, qualityFilter, page]);
 
   useEffect(() => {
     void load();
@@ -170,6 +172,27 @@ export function DocumentList(): React.JSX.Element {
         </label>
 
         <label className="flex flex-col gap-1">
+          <span className="text-xs text-text-tertiary">Quality</span>
+          <select
+            aria-label="Quality"
+            value={qualityFilter}
+            onChange={(e) => {
+              setSearchParams((prev) => {
+                const next = new URLSearchParams(prev);
+                if (e.target.value) next.set("quality", e.target.value);
+                else next.delete("quality");
+                next.delete("page");
+                return next;
+              });
+            }}
+            className="rounded-md border border-border-default bg-bg-surface px-3 py-1.5 text-sm text-text-primary"
+          >
+            <option value="">All</option>
+            <option value="unverified">Done but not verified</option>
+          </select>
+        </label>
+
+        <label className="flex flex-col gap-1">
           <span className="text-xs text-text-tertiary">Status</span>
           <select
             aria-label="Status"
@@ -263,6 +286,9 @@ function DocumentRow({
         >
           {doc.title}
         </Link>
+        {doc.unverified && (
+          <span className="ml-2 text-xs text-status-blocked">criterion not checked</span>
+        )}
       </td>
       <td className="py-2 pr-4">
         <TypeBadge type={doc.type} />

@@ -10,6 +10,9 @@ const fetchReport = vi.fn();
 vi.mock("../api/client.ts", () => ({
   fetchReports: (...args: unknown[]) => fetchReports(...args),
   fetchReport: (...args: unknown[]) => fetchReport(...args),
+  fetchCost: vi.fn(async () => ({ sprints: [] })),
+  fetchDora: vi.fn(async () => ({ comparative_scale: null, projects: [] })),
+  fetchQuality: vi.fn(async () => ({ units: [] })),
 }));
 
 const page = {

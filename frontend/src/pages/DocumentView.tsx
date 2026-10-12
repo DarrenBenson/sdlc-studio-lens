@@ -265,6 +265,12 @@ export function DocumentView(): React.JSX.Element {
           ))}
         </nav>
 
+        {(doc.unverified || doc.same_person_review) && (
+          <p className="mb-3 text-sm text-status-blocked">
+            {doc.unverified ? "A criterion was not checked. " : ""}
+            {doc.same_person_review ? "The reviewer is the author." : ""}
+          </p>
+        )}
         <h1 className="font-display text-2xl font-bold text-text-primary">
           {doc.title}
         </h1>

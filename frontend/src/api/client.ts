@@ -402,6 +402,104 @@ export async function fetchReports(slug: string): Promise<ReportList> {
   return res.json() as Promise<ReportList>;
 }
 
+export interface CostSprint {
+  report_id: string;
+  generated_at: string | null;
+  estimates: { measure: string; forecast: unknown; actual: unknown; ratio: unknown }[];
+  money: { label: string; source: string; as_of: string | null; lines: { model: string; amount: number | null; unpriced: boolean }[] };
+}
+
+export interface CostView {
+  sprints: CostSprint[];
+}
+
+export interface DoraFigure {
+  key: string;
+  display: unknown;
+  band: string | null;
+  mapping: string | null;
+  not_measured: boolean;
+}
+
+export interface DoraView {
+  comparative_scale: string | null;
+  projects: { slug: string; sprints: { report_id: string; figures: DoraFigure[] }[] }[];
+}
+
+export interface QualityView {
+  units: { doc_id: string; type: string; unverified: boolean; same_person_review: boolean }[];
+}
+
+export interface PriceTable {
+  as_of: string;
+  models: Record<string, number>;
+  label: string;
+}
+
+export interface LessonsView {
+  decisions: { id: string; status: string | null }[];
+  lessons: { id: string; state: string | null; hits: { run: string; report_id: string | null }[] }[];
+  retros: { doc_id: string; try_links: { code: string; lesson_id: string }[] }[];
+}
+
+/** Forecast, calibration and labelled money copied from signed reports. */
+export async function fetchCost(slug: string): Promise<CostView> {
+  const res = await fetch(`${BASE}/projects/${slug}/cost`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<CostView>;
+}
+
+/** DORA figures for one project, each with its band and mapping. */
+export async function fetchDora(slug: string): Promise<DoraView> {
+  const res = await fetch(`${BASE}/projects/${slug}/dora`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<DoraView>;
+}
+
+/** Done units whose evidence does not support the finish. */
+export async function fetchQuality(slug: string): Promise<QualityView> {
+  const res = await fetch(`${BASE}/projects/${slug}/quality`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<QualityView>;
+}
+
+/** Decisions, lesson classes and retro links. */
+export async function fetchLessons(slug: string): Promise<LessonsView> {
+  const res = await fetch(`${BASE}/projects/${slug}/lessons`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<LessonsView>;
+}
+
+/** The admin token price table. */
+export async function fetchPriceTable(): Promise<PriceTable> {
+  const res = await fetch(`${BASE}/price-table`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<PriceTable>;
+}
+
+/** Replace the admin token price table. */
+export async function savePriceTable(body: { as_of: string; models: Record<string, number> }): Promise<PriceTable> {
+  const res = await fetch(`${BASE}/price-table`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<PriceTable>;
+}
+
 /** One sprint report page. */
 export async function fetchReport(slug: string, reportId: string): Promise<ReportPage> {
   const res = await fetch(`${BASE}/projects/${slug}/reports/${reportId}`);

@@ -6,8 +6,8 @@
 
 | Status | Count |
 | -------- | ------- |
-| Open | 1 |
-| In Progress | 0 |
+| Open | 0 |
+| In Progress | 1 |
 | Fixed | 17 |
 | Verified | 0 |
 | Closed | 0 |
@@ -41,7 +41,7 @@
 | [BG-01KXDFGD](BG-01KXDFGD-a-project-interrupted-mid-sync-is-stuck-in.md) | A project interrupted mid-sync is stuck in syncing for ever and can never sync again | High | Medium | Fixed | -- | -- | 2026-07-13 |
 | [BG-01KXDGA1](BG-01KXDGA1-no-application-log-line-ever-reaches-stdout-every.md) | No application log line ever reaches stdout: every logger call in the app is silently discarded | High | Medium | Fixed | -- | -- | 2026-07-13 |
 | [BG-01M46B27](BG-01M46B27-production-compose-file-pins-a-stale-image-tag.md) | Production compose file pins a stale image tag | Medium | Medium | Fixed | -- | -- | 2026-10-05 |
-| [BG01M46XRK](BG-01M46XRK-backend-cannot-start-on-a-fresh-install-sqlalchemy.md) | BG-01M46XRK | High | Medium | Open | -- | -- | 2026-10-05 |
+| [BG01M46XRK](BG-01M46XRK-backend-cannot-start-on-a-fresh-install-sqlalchemy.md) | BG-01M46XRK | High | Medium | In Progress | -- | -- | 2026-10-05 |
 
 ## Notes
 

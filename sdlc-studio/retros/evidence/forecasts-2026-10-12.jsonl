@@ -1,0 +1,6 @@
+{"id": "BG01M46XRK", "tokens": 25000, "points": 1, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-12T13:13:34Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4R0XW", "tokens": 125000, "points": 5, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-12T13:13:34Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4R0TZ", "tokens": 125000, "points": 5, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-12T13:13:34Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4R0HM", "tokens": 200000, "points": 8, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-12T13:13:34Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4R0JW", "tokens": 200000, "points": 8, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-12T13:13:34Z", "project": "sdlc-studio-lens"}
+{"id": "US01M4R0Z3", "tokens": 125000, "points": 5, "estimator": "unattributed", "size_gate": "compulsory", "constants": {"TOKENS_PER_POINT": 25000}, "planned_at": "2026-10-12T13:13:34Z", "project": "sdlc-studio-lens"}

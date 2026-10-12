@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
+  fetchPriceTable,
+  savePriceTable,
   createConnection,
   createProject,
   deleteConnection,
@@ -24,6 +26,74 @@ import type {
 } from "../types/index.ts";
 
 const POLL_INTERVAL = 2000;
+
+function PriceTable() {
+  const [asOf, setAsOf] = useState("");
+  const [models, setModels] = useState("");
+  const [saved, setSaved] = useState<string | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetchPriceTable()
+      .then((table) => {
+        if (!live) return;
+        setAsOf(table.as_of);
+        setModels(
+          Object.entries(table.models)
+            .map(([name, price]) => `${name} ${price}`)
+            .join("\n"),
+        );
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  async function onSave() {
+    const parsed: Record<string, number> = {};
+    for (const line of models.split("\n")) {
+      const [name, price] = line.trim().split(/\s+/);
+      if (name && price) parsed[name] = Number(price);
+    }
+    const table = await savePriceTable({ as_of: asOf, models: parsed });
+    setSaved(`Estimate. Price table date ${table.as_of || "unset"}.`);
+  }
+
+  return (
+    <div className="mt-6 rounded-lg border border-border-default bg-bg-surface p-4">
+      <h3 className="text-sm font-medium text-text-secondary">Token price table</h3>
+      <p className="mt-1 text-xs text-text-tertiary">
+        Money is always an estimate. One model and its price per token on each line.
+        The table is kept for this server process. Set SDLC_LENS_PRICE_TABLE_JSON to keep it across a restart.
+      </p>
+      <label className="mt-3 flex flex-col gap-1 text-xs text-text-tertiary">
+        Table date
+        <input
+          aria-label="Price table date"
+          value={asOf}
+          onChange={(event) => setAsOf(event.target.value)}
+          className={inputClass}
+        />
+      </label>
+      <textarea
+        aria-label="Price table models"
+        value={models}
+        onChange={(event) => setModels(event.target.value)}
+        className={`${inputClass} mt-3`}
+        rows={4}
+      />
+      <button
+        type="button"
+        onClick={() => void onSave()}
+        className="mt-3 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-bg-base"
+      >
+        Save price table
+      </button>
+      {saved && <p className="mt-2 text-sm text-text-secondary">{saved}</p>}
+    </div>
+  );
+}
 
 const inputClass =
   "w-full rounded-md border border-border-default bg-bg-elevated px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-border-strong focus:outline-none";
@@ -269,6 +339,7 @@ export function Settings() {
       <p className="mt-1 text-sm text-text-secondary">
         Manage your registered projects.
       </p>
+      <PriceTable />
 
       {/* Notification */}
       {notification && (

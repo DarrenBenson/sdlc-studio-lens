@@ -91,6 +91,17 @@ async def _replace_children(session: AsyncSession, record: Record, raw_text: str
             session.add(LessonRow(record_id=record.id, line_no=number, body=line))
 
 
+async def lesson_lines(session: AsyncSession, project_id: int) -> list[str]:
+    """Lesson-class lines in file order. The body is the ingested JSONL line."""
+    result = await session.execute(
+        select(LessonRow.body)
+        .join(Record, LessonRow.record_id == Record.id)
+        .where(Record.project_id == project_id, Record.kind == "lessons")
+        .order_by(LessonRow.line_no)
+    )
+    return list(result.scalars().all())
+
+
 async def apply_records(
     session: AsyncSession,
     project: Project,

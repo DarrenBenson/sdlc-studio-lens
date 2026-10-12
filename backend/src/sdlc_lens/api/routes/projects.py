@@ -294,6 +294,104 @@ async def get_project_stats_endpoint(slug: str, db: DbDep) -> ProjectStats | JSO
     return ProjectStats(**stats)
 
 
+@router.get("/{slug}/quality", response_model=None)
+async def project_quality(slug: str, db: DbDep) -> dict | JSONResponse:
+    """Done units whose check or review does not support the finish. The sprint view."""
+    from sdlc_lens.services.evidence import quality_index
+
+    try:
+        project = await get_project_by_slug(db, slug)
+    except ProjectNotFoundError as exc:
+        return JSONResponse(
+            status_code=404,
+            content={"error": {"code": "NOT_FOUND", "message": exc.message}},
+        )
+    units = [
+        row
+        for row in (await quality_index(db, project.id)).values()
+        if row["unverified"] or row["same_person_review"]
+    ]
+    return {"units": units}
+
+
+@router.get("/{slug}/lessons", response_model=None)
+async def project_lessons(slug: str, db: DbDep) -> dict | JSONResponse:
+    """Decisions, lesson classes and retro Try links, each hit pointed at its sprint."""
+    from sdlc_lens.db.models.document import Document
+    from sdlc_lens.db.models.record import EvidenceRow, ReportRow
+    from sdlc_lens.services.evidence import decision_entries, lesson_entry, try_lesson_codes
+    from sdlc_lens.services.records import lesson_lines
+
+    try:
+        project = await get_project_by_slug(db, slug)
+    except ProjectNotFoundError as exc:
+        return JSONResponse(
+            status_code=404,
+            content={"error": {"code": "NOT_FOUND", "message": exc.message}},
+        )
+    from sqlalchemy import select as sa_select
+
+    from sdlc_lens.db.models.record import Record
+
+    stored_reports = list(
+        (
+            await db.execute(
+                sa_select(ReportRow)
+                .join(Record, ReportRow.record_id == Record.id)
+                .where(Record.project_id == project.id)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    reports_by_run = {
+        row.run_id: row.report_id for row in stored_reports if row.run_id and row.report_id
+    }
+    lessons = []
+    for line in await lesson_lines(db, project.id):
+        entry = lesson_entry(line, reports_by_run)
+        if entry is not None:
+            lessons.append(entry)
+    payloads = list(
+        (
+            await db.execute(
+                sa_select(EvidenceRow.payload).where(
+                    EvidenceRow.project_id == project.id,
+                    EvidenceRow.kind == "decision",
+                    EvidenceRow.retired.is_(False),
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    retros = []
+    documents = list(
+        (
+            await db.execute(
+                sa_select(Document).where(
+                    Document.project_id == project.id,
+                    Document.file_path.like("retros/%"),
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    known = {entry["id"] for entry in lessons}
+    for doc in documents:
+        codes = [code for code in try_lesson_codes(doc.content) if code in known]
+        if codes:
+            retros.append(
+                {
+                    "doc_id": doc.doc_id,
+                    "file_path": doc.file_path,
+                    "try_links": [{"code": code, "lesson_id": code} for code in codes],
+                }
+            )
+    return {"decisions": decision_entries(payloads), "lessons": lessons, "retros": retros}
+
+
 @router.get("/{slug}/documents", response_model=PaginatedDocuments)
 async def list_project_documents(
     slug: str,
@@ -304,6 +402,7 @@ async def list_project_documents(
     order: str = Query("desc", pattern="^(asc|desc)$"),
     page: int = Query(1, ge=1),
     per_page: int = Query(50, ge=1),
+    quality: str | None = Query(None),
 ) -> PaginatedDocuments | JSONResponse:
     """List documents for a project with filtering, sorting, and pagination."""
     try:
@@ -317,6 +416,13 @@ async def list_project_documents(
     # Cap per_page at 100
     actual_per_page = min(per_page, 100)
 
+    from sdlc_lens.services.evidence import quality_index
+
+    flags = await quality_index(db, project.id)
+    file_paths = None
+    if quality == "unverified":
+        file_paths = [row["file_path"] for row in flags.values() if row["unverified"]]
+
     docs, total = await list_documents(
         db,
         project.id,
@@ -326,25 +432,32 @@ async def list_project_documents(
         order=order,
         page=page,
         per_page=actual_per_page,
+        file_paths=file_paths,
     )
 
     pages = math.ceil(total / actual_per_page) if total > 0 else 0
 
-    items = [
-        DocumentListItem(
-            doc_id=doc.doc_id,
-            type=doc.doc_type,
-            title=doc.title,
-            status=doc.status,
-            owner=doc.owner,
-            priority=doc.priority,
-            story_points=doc.story_points,
-            epic=doc.epic,
-            story=doc.story,
-            updated_at=doc.synced_at,
+    from sdlc_lens.utils.sdlc_ids import norm_id
+
+    items = []
+    for doc in docs:
+        flag = flags.get(norm_id(doc.doc_id)) or {}
+        items.append(
+            DocumentListItem(
+                doc_id=doc.doc_id,
+                type=doc.doc_type,
+                title=doc.title,
+                status=doc.status,
+                owner=doc.owner,
+                priority=doc.priority,
+                story_points=doc.story_points,
+                epic=doc.epic,
+                story=doc.story,
+                updated_at=doc.synced_at,
+                unverified=bool(flag.get("unverified")),
+                same_person_review=bool(flag.get("same_person_review")),
+            )
         )
-        for doc in docs
-    ]
 
     return PaginatedDocuments(
         items=items,
@@ -473,6 +586,10 @@ async def get_document_detail(
     if doc.metadata_json:
         metadata = json_mod.loads(doc.metadata_json)
 
+    from sdlc_lens.services.evidence import quality_index
+    from sdlc_lens.utils.sdlc_ids import norm_id
+
+    flag = (await quality_index(db, project.id)).get(norm_id(doc.doc_id)) or {}
     return DocumentDetail(
         doc_id=doc.doc_id,
         type=doc.doc_type,
@@ -488,6 +605,8 @@ async def get_document_detail(
         file_path=doc.file_path,
         file_hash=doc.file_hash,
         synced_at=doc.synced_at,
+        unverified=bool(flag.get("unverified")),
+        same_person_review=bool(flag.get("same_person_review")),
     )
 
 

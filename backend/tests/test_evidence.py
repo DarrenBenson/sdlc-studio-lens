@@ -1,8 +1,10 @@
 """Criterion verdicts, evidence tables and retro links."""
 
+import json
 from pathlib import Path
 
 import pytest
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -92,3 +94,167 @@ async def test_story_criteria_and_tables_and_retro_links(
     assert ("report", "RPT0001") in rels
     assert ("batch", "US0001") in rels
     assert ("batch", "BG0001") in rels
+
+
+@pytest.fixture
+async def client(app):
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as http:
+        yield http
+
+
+async def _project(
+    session: AsyncSession, tmp_path: Path, slug: str, files: dict[str, str]
+) -> None:
+    root = tmp_path / slug / "sdlc-studio"
+    for rel, text in files.items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    project = Project(slug=slug, name=slug, source_type="local", sdlc_path=str(root))
+    session.add(project)
+    await session.commit()
+    await session.refresh(project)
+    await sync_project(project, session)
+
+
+class TestQuality:
+    @pytest.mark.asyncio
+    async def test_unverified_done_story_is_flagged(
+        self, client: AsyncClient, session: AsyncSession, tmp_path: Path
+    ) -> None:
+        story = """# US0001: Checked
+
+> **Status:** Done
+
+## Acceptance Criteria
+
+### AC1: open
+
+- **Then** it holds
+- **Verified:** no
+"""
+        await _project(
+            session,
+            tmp_path,
+            "quality",
+            {"stories/US0001-checked.md": story},
+        )
+        listed = await client.get("/api/v1/projects/quality/documents?quality=unverified")
+        assert listed.status_code == 200
+        items = listed.json()["items"]
+        assert len(items) == 1
+        assert items[0]["unverified"] is True
+        item = items[0]
+        detail = await client.get(
+            f"/api/v1/projects/quality/documents/{item['type']}/{item['doc_id']}"
+        )
+        assert detail.status_code == 200
+        assert detail.json()["unverified"] is True
+        sprint = await client.get("/api/v1/projects/quality/quality")
+        assert sprint.status_code == 200
+        assert sprint.json()["units"][0]["unverified"] is True
+
+    @pytest.mark.asyncio
+    async def test_same_person_review_is_flagged(
+        self, client: AsyncClient, session: AsyncSession, tmp_path: Path
+    ) -> None:
+        story = """# US0002: Reviewed
+
+> **Status:** Done
+
+## Acceptance Criteria
+
+### AC1: closed
+
+- **Then** it holds
+- **Verified:** yes
+"""
+        verdicts = """# Critic Verdicts
+
+| Unit | Verdict | Reviewer | Author | Date |
+| --- | --- | --- | --- | --- |
+| US0002 | APPROVE | Ada; persona; v1 | Ada; persona; v1 | 2026-10-01 |
+"""
+        await _project(
+            session,
+            tmp_path,
+            "review",
+            {
+                "stories/US0002-reviewed.md": story,
+                "reviews/critic-verdicts.md": verdicts,
+            },
+        )
+        listed = await client.get("/api/v1/projects/review/documents")
+        item = next(row for row in listed.json()["items"] if row["doc_id"].startswith("US"))
+        detail = await client.get(
+            f"/api/v1/projects/review/documents/{item['type']}/{item['doc_id']}"
+        )
+        assert detail.status_code == 200
+        assert detail.json()["same_person_review"] is True
+        sprint = await client.get("/api/v1/projects/review/quality")
+        units = sprint.json()["units"]
+        assert any(row["same_person_review"] for row in units)
+
+
+class TestLessons:
+    @pytest.mark.asyncio
+    async def test_decisions_and_lesson_classes_are_listed(
+        self, client: AsyncClient, session: AsyncSession, tmp_path: Path
+    ) -> None:
+        await _seed_lessons(session, tmp_path)
+        body = (await client.get("/api/v1/projects/learn/lessons")).json()
+        assert {"id": "D0001", "status": "accepted"} in body["decisions"]
+        assert body["lessons"][0]["id"] == "LC-003"
+        assert body["lessons"][0]["state"] == "active"
+
+    @pytest.mark.asyncio
+    async def test_lesson_class_links_hitting_runs_to_sprint_pages(
+        self, client: AsyncClient, session: AsyncSession, tmp_path: Path
+    ) -> None:
+        await _seed_lessons(session, tmp_path)
+        hit = (await client.get("/api/v1/projects/learn/lessons")).json()["lessons"][0]["hits"][0]
+        assert hit["run"] == "RUN-1"
+        assert hit["report_id"] == "RPT0001"
+
+    @pytest.mark.asyncio
+    async def test_retro_try_item_links_to_its_lesson_class(
+        self, client: AsyncClient, session: AsyncSession, tmp_path: Path
+    ) -> None:
+        await _seed_lessons(session, tmp_path)
+        body = (await client.get("/api/v1/projects/learn/lessons")).json()
+        links = body["retros"][0]["try_links"]
+        assert links == [{"code": "LC-003", "lesson_id": "LC-003"}]
+
+
+async def _seed_lessons(session: AsyncSession, tmp_path: Path) -> None:
+    decisions = (
+        "# Decisions\n\n"
+        "| ID | Decision | Rationale | Status | Supersedes | Date |\n"
+        "| --- | --- | --- | --- | --- | --- |\n"
+        "| D0001 | keep | because | accepted | -- | 2026-10-01 |\n"
+    )
+    lesson = json.dumps({"id": "LC-003", "state": "active", "hits": [{"run": "RUN-1"}]})
+    retro = "# RETRO0001: Learn\n\n## Keep\n\n- fine\n\n## Try\n\n- [LC-003] call the command\n"
+    report = json.dumps(
+        {
+            "schema": 2,
+            "report_id": "RPT0001",
+            "run_id": "RUN-1",
+            "generated_at": "2026-10-01T00:00:00Z",
+            "fingerprint": "abc",
+            "signature": {"fingerprint": "abc", "principal": "Ada"},
+            "sections": [],
+        }
+    )
+    await _project(
+        session,
+        tmp_path,
+        "learn",
+        {
+            "decisions.md": decisions,
+            "lessons.jsonl": lesson + "\n",
+            "retros/RETRO0001-learn.md": retro,
+            "reports/RPT0001.json": report,
+        },
+    )

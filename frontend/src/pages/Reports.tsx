@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 
-import { fetchReport, fetchReports } from "../api/client.ts";
-import type { ReportList, ReportPage } from "../api/client.ts";
+import { fetchCost, fetchDora, fetchQuality, fetchReport, fetchReports } from "../api/client.ts";
+import type { CostView, DoraView, QualityView, ReportList, ReportPage } from "../api/client.ts";
 
 function FigureList({ page }: { page: ReportPage }) {
   return (
@@ -36,6 +36,72 @@ function FigureList({ page }: { page: ReportPage }) {
           </ul>
         </section>
       ))}
+    </div>
+  );
+}
+
+function Analytics({ slug }: { slug: string }) {
+  const [cost, setCost] = useState<CostView | null>(null);
+  const [dora, setDora] = useState<DoraView | null>(null);
+  const [quality, setQuality] = useState<QualityView | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetchCost(slug).then((data) => {
+      if (live) setCost(data);
+    }).catch(() => {});
+    fetchDora(slug).then((data) => {
+      if (live) setDora(data);
+    }).catch(() => {});
+    fetchQuality(slug).then((data) => {
+      if (live) setQuality(data);
+    }).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [slug]);
+
+  return (
+    <div className="mt-8 space-y-6">
+      <section>
+        <h3 className="font-display text-lg text-text-primary">Cost</h3>
+        {(cost?.sprints ?? []).map((sprint) => (
+          <div key={sprint.report_id} className="mt-2 text-sm text-text-secondary">
+            <p className="text-text-primary">{sprint.report_id}</p>
+            {sprint.estimates.map((row) => (
+              <p key={row.measure}>
+                {row.measure}: {String(row.forecast)} forecast, {String(row.actual)} actual, {String(row.ratio)}
+              </p>
+            ))}
+            <p>
+              Money is an {sprint.money.label}
+              {sprint.money.as_of ? ` as of ${sprint.money.as_of}` : ""}.
+            </p>
+          </div>
+        ))}
+      </section>
+      <section>
+        <h3 className="font-display text-lg text-text-primary">DORA</h3>
+        {(dora?.projects ?? []).flatMap((project) =>
+          project.sprints.flatMap((sprint) =>
+            sprint.figures.map((figure) => (
+              <p key={`${sprint.report_id}-${figure.key}`} className="mt-1 text-sm text-text-secondary">
+                {figure.key}: {String(figure.display)}. Band {figure.band}. {figure.mapping}
+              </p>
+            )),
+          ),
+        )}
+      </section>
+      <section>
+        <h3 className="font-display text-lg text-text-primary">Quality</h3>
+        {(quality?.units ?? []).map((unit) => (
+          <p key={unit.doc_id} className="mt-1 text-sm text-status-blocked">
+            <Link to={`/projects/${slug}/documents/${unit.type}/${unit.doc_id}`}>{unit.doc_id}</Link>
+            {unit.unverified ? " criterion not checked" : ""}
+            {unit.same_person_review ? " reviewer is the author" : ""}
+          </p>
+        ))}
+      </section>
     </div>
   );
 }
@@ -98,6 +164,7 @@ export function Reports() {
           </li>
         ))}
       </ul>
+      {slug && <Analytics slug={slug} />}
       {list.history.length > 0 && (
         <section className="mt-8">
           <h3 className="font-display text-lg text-text-primary">Earlier reports</h3>

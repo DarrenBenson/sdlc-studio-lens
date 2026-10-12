@@ -26,6 +26,8 @@ vi.mock("../api/client.ts", () => ({
   fetchAllConnectionRepos: vi.fn(),
   fetchGitHubRepos: vi.fn(),
   checkRepoHasSdlcStudio: vi.fn(),
+  fetchPriceTable: vi.fn(async () => ({ as_of: "", models: {}, label: "estimate" })),
+  savePriceTable: vi.fn(),
 }));
 
 const {

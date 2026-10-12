@@ -1,5 +1,7 @@
 """Application configuration via environment variables."""
 
+import json
+
 from pydantic_settings import BaseSettings
 
 
@@ -26,6 +28,40 @@ class Settings(BaseSettings):
     # Ceiling on the exponential backoff applied to a project that keeps failing its poll,
     # so an expired token cannot have us hammering GitHub every tick for ever.
     sync_poll_max_backoff_seconds: int = 3600
+    # Admin price table for token money. JSON object of model name to price per
+    # token. Empty until an admin sets it. Env: SDLC_LENS_PRICE_TABLE_JSON and
+    # SDLC_LENS_PRICE_TABLE_AS_OF.
+    price_table_as_of: str = ""
+    price_table_json: str = "{}"
 
 
 settings = Settings()
+
+# A table saved from the settings page overrides the environment until reset.
+_price_override: dict | None = None
+
+
+def price_table() -> dict:
+    """The admin price table: ``as_of`` and ``models``. The override wins when set."""
+    if _price_override is not None:
+        return _price_override
+    try:
+        models = json.loads(settings.price_table_json or "{}")
+    except json.JSONDecodeError:
+        models = {}
+    if not isinstance(models, dict):
+        models = {}
+    return {"as_of": settings.price_table_as_of, "models": models}
+
+
+def set_price_table(as_of: str, models: dict) -> dict:
+    """Replace the in-process admin price table."""
+    global _price_override
+    _price_override = {"as_of": as_of, "models": dict(models)}
+    return _price_override
+
+
+def reset_price_table() -> None:
+    """Drop the in-process override so the environment table is read again."""
+    global _price_override
+    _price_override = None

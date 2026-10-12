@@ -24,6 +24,8 @@ class DocumentListItem(BaseModel):
     epic: str | None
     story: str | None
     updated_at: datetime.datetime
+    unverified: bool = False
+    same_person_review: bool = False
 
     model_config = {"from_attributes": True}
 
@@ -51,6 +53,8 @@ class DocumentDetail(BaseModel):
     file_path: str
     file_hash: str
     synced_at: datetime.datetime
+    unverified: bool = False
+    same_person_review: bool = False
 
     model_config = {"from_attributes": True}
 

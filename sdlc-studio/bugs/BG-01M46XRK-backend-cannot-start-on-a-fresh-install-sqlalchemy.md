@@ -1,6 +1,6 @@
 # BG-01M46XRK: Backend cannot start on a fresh install: SQLAlchemy 2.1 no longer installs greenlet
 
-> **Status:** Open
+> **Status:** In Progress
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new
@@ -24,7 +24,8 @@ Depend on `sqlalchemy[asyncio]>=2.0.0`, so the asyncio extra (greenlet) is alway
 ## Acceptance Criteria
 
 - [ ] **AC1** A fresh install of the backend from `pyproject.toml` includes greenlet, and the backend test suite passes on it
-  - **Verify:** shell: cd backend && .venv/bin/python -c "import greenlet" && PYTHONPATH=src .venv/bin/python -m pytest -q
+  - **Verify:** shell cd backend && .venv/bin/python -c "import greenlet" && PYTHONPATH=src .venv/bin/python -m pytest -q
+  - **Verified:** yes (2026-10-12)
 - [ ] **AC2** CI's backend and e2e jobs pass on a clean runner
   - **Verify:** manual: CI backend and e2e jobs green on the fix PR
 

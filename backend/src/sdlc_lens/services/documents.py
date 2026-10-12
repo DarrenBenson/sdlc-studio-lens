@@ -17,6 +17,7 @@ async def list_documents(
     order: str = "desc",
     page: int = 1,
     per_page: int = 50,
+    file_paths: list[str] | None = None,
 ) -> tuple[list[Document], int]:
     """List documents for a project with filtering, sorting, and pagination.
 
@@ -39,6 +40,10 @@ async def list_documents(
             base = base.where(Document.status.is_(None))
         else:
             base = base.where(Document.status == status)
+    if file_paths is not None:
+        if not file_paths:
+            return [], 0
+        base = base.where(Document.file_path.in_(file_paths))
 
     # Count query
     count_stmt = select(func.count()).select_from(base.subquery())

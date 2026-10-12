@@ -21,6 +21,7 @@ vi.mock("../../src/api/client.ts", () => ({
   fetchDocuments: vi.fn(),
   fetchDocument: vi.fn(),
   fetchProjectStats: vi.fn(),
+  fetchLessons: vi.fn(async () => ({ decisions: [], lessons: [], retros: [] })),
 }));
 
 // Mock recharts to avoid canvas/SVG rendering issues in jsdom
