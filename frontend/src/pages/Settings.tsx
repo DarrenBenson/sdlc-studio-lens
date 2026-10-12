@@ -65,7 +65,7 @@ function PriceTable() {
       <h3 className="text-sm font-medium text-text-secondary">Token price table</h3>
       <p className="mt-1 text-xs text-text-tertiary">
         Money is always an estimate. One model and its price per token on each line.
-        The table is kept for this server process. Set SDLC_LENS_PRICE_TABLE_JSON to keep it across a restart.
+        The saved table is a file beside the database, read by every worker, including after a restart.
       </p>
       <label className="mt-3 flex flex-col gap-1 text-xs text-text-tertiary">
         Table date

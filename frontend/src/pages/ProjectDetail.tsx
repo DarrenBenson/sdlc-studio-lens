@@ -45,7 +45,7 @@ function Lessons({ slug }: { slug: string }) {
         </p>
       ))}
       {lessons.lessons.map((row) => (
-        <div key={row.id}>
+        <div key={row.id} id={`lesson-${row.id}`}>
           <p>
             {row.id} ({row.state})
           </p>
@@ -62,8 +62,13 @@ function Lessons({ slug }: { slug: string }) {
       ))}
       {lessons.retros.map((retro) => (
         <p key={retro.doc_id}>
+          <Link to={`/projects/${slug}/documents/retro/${retro.doc_id}`} className="text-accent">
+            {retro.doc_id}
+          </Link>
           {retro.try_links.map((link) => (
-            <span key={link.code}>{link.code} </span>
+            <Link key={link.code} to={`/projects/${slug}#lesson-${link.lesson_id}`} className="ml-2 text-accent">
+              {link.code}
+            </Link>
           ))}
         </p>
       ))}

@@ -73,10 +73,25 @@ function Analytics({ slug }: { slug: string }) {
                 {row.measure}: {String(row.forecast)} forecast, {String(row.actual)} actual, {String(row.ratio)}
               </p>
             ))}
+            {sprint.tokens_by_model.map((row) => (
+              <p key={row.model}>
+                {row.model}: {String(row.tokens)} tokens
+              </p>
+            ))}
             <p>
-              Money is an {sprint.money.label}
-              {sprint.money.as_of ? ` as of ${sprint.money.as_of}` : ""}.
+              Calibration: {String(sprint.calibration.tokens_per_point)} tokens per point,{" "}
+              {String(sprint.calibration.minutes_per_point)} minutes per point
             </p>
+            <p>Velocity: {String(sprint.velocity.points)} points delivered</p>
+            <p>
+              {sprint.money.source === "snapshot" ? "Pricing snapshot" : "Price table"}
+              {sprint.money.as_of ? ` as of ${sprint.money.as_of}` : ""}. Money is an {sprint.money.label}.
+            </p>
+            {sprint.money.lines.map((line) => (
+              <p key={line.model}>
+                {line.model}: {line.unpriced ? "unpriced" : String(line.amount)}
+              </p>
+            ))}
           </div>
         ))}
       </section>

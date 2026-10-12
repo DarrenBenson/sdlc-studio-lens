@@ -129,7 +129,7 @@ def _cost_report(report_id: str, run_id: str, generated_at: str, *, signed: bool
                         "est_measure": {"value": "Points"},
                         "est_forecast": {"value": 5},
                         "est_actual": {"value": 5},
-                        "est_ratio": {"value": "1.0x"},
+                        "est_ratio": {"value": "kept-as-written"},
                     },
                     {
                         "est_measure": {"value": "Tokens"},
@@ -146,6 +146,10 @@ def _cost_report(report_id: str, run_id: str, generated_at: str, *, signed: bool
                     {"model_name": {"value": "opus"}, "model_tokens": {"value": 80}},
                     {"model_name": {"value": "haiku"}, "model_tokens": {"value": 20}},
                 ],
+            },
+            {
+                "key": "delivered",
+                "figures": {"points_delivered": {"value": 21}},
             },
             {
                 "key": "calibration",
@@ -184,6 +188,28 @@ async def _sync_reports(
     await sync_project(project, session)
 
 
+@pytest.fixture(autouse=True)
+def _isolate_price_table(tmp_path, monkeypatch):
+    """Keep a saved price table out of the developer's data directory."""
+    from sdlc_lens.config import reset_price_table, settings
+
+    monkeypatch.setattr(settings, "price_table_path", str(tmp_path / "price-table.json"))
+    reset_price_table()
+    yield
+    reset_price_table()
+
+
+def test_price_table_is_read_from_the_file() -> None:
+    from sdlc_lens.config import price_table, stored_price_table_path
+
+    path = stored_price_table_path()
+    path.write_text(
+        json.dumps({"as_of": "2026-02-02", "models": {"opus": 4}}),
+        encoding="utf-8",
+    )
+    assert price_table() == {"as_of": "2026-02-02", "models": {"opus": 4}}
+
+
 class TestCost:
     @pytest.mark.asyncio
     async def test_figures_equal_the_report_of_record(
@@ -195,7 +221,7 @@ class TestCost:
         assert response.status_code == 200
         sprint = response.json()["sprints"][0]
         assert sprint["estimates"] == [
-            {"measure": "Points", "forecast": 5, "actual": 5, "ratio": "1.0x"},
+            {"measure": "Points", "forecast": 5, "actual": 5, "ratio": "kept-as-written"},
             {"measure": "Tokens", "forecast": 100, "actual": 80, "ratio": "0.8x"},
         ]
         assert sprint["tokens_by_model"] == [
@@ -204,7 +230,8 @@ class TestCost:
         ]
         assert sprint["tokens_total"] == 100
         assert sprint["calibration"] == {"tokens_per_point": 20, "minutes_per_point": 1.5}
-        assert sprint["velocity"] == sprint["calibration"]
+        assert sprint["velocity"] == {"points": 21}
+        assert sprint["velocity"] != sprint["calibration"]
 
     @pytest.mark.asyncio
     async def test_trend_covers_every_signed_sprint_in_order(

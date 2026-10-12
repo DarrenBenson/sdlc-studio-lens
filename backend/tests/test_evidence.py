@@ -123,7 +123,7 @@ class TestQuality:
     async def test_unverified_done_story_is_flagged(
         self, client: AsyncClient, session: AsyncSession, tmp_path: Path
     ) -> None:
-        story = """# US0001: Checked
+        unverified = """# US0001: Checked
 
 > **Status:** Done
 
@@ -134,16 +134,32 @@ class TestQuality:
 - **Then** it holds
 - **Verified:** no
 """
+        verified = """# US0003: Supported
+
+> **Status:** Done
+
+## Acceptance Criteria
+
+### AC1: closed
+
+- **Then** it holds
+- **Verified:** yes
+"""
         await _project(
             session,
             tmp_path,
             "quality",
-            {"stories/US0001-checked.md": story},
+            {
+                "stories/US0001-checked.md": unverified,
+                "stories/US0003-supported.md": verified,
+            },
         )
+        everything = await client.get("/api/v1/projects/quality/documents")
+        assert len(everything.json()["items"]) == 2
         listed = await client.get("/api/v1/projects/quality/documents?quality=unverified")
         assert listed.status_code == 200
         items = listed.json()["items"]
-        assert len(items) == 1
+        assert [item["doc_id"] for item in items] == ["US0001-checked"]
         assert items[0]["unverified"] is True
         item = items[0]
         detail = await client.get(
@@ -191,7 +207,9 @@ class TestQuality:
             f"/api/v1/projects/review/documents/{item['type']}/{item['doc_id']}"
         )
         assert detail.status_code == 200
-        assert detail.json()["same_person_review"] is True
+        body = detail.json()
+        assert body["same_person_review"] is True
+        assert body["unverified"] is False
         sprint = await client.get("/api/v1/projects/review/quality")
         units = sprint.json()["units"]
         assert any(row["same_person_review"] for row in units)

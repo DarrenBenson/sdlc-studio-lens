@@ -170,8 +170,7 @@ def cost_view(payload: dict) -> dict:
             )
     figures = cost.get("figures") or {}
     cal = calibration.get("figures") or {}
-    tokens_per_point = _cell(cal.get("cal_tokens_per_point"))
-    minutes_per_point = _cell(cal.get("cal_minutes_per_point"))
+    delivered = (_named_section(payload, "delivered").get("figures") or {})
     return {
         "report_id": payload.get("report_id"),
         "run_id": payload.get("run_id"),
@@ -181,13 +180,12 @@ def cost_view(payload: dict) -> dict:
         "tokens_total": _cell(figures.get("tokens_total")),
         "tokens_delegated": _cell(figures.get("tokens_delegated")),
         "calibration": {
-            "tokens_per_point": tokens_per_point,
-            "minutes_per_point": minutes_per_point,
+            "tokens_per_point": _cell(cal.get("cal_tokens_per_point")),
+            "minutes_per_point": _cell(cal.get("cal_minutes_per_point")),
         },
-        "velocity": {
-            "tokens_per_point": tokens_per_point,
-            "minutes_per_point": minutes_per_point,
-        },
+        # Velocity is the points the report recorded as delivered, not the
+        # calibration rate derived from them.
+        "velocity": {"points": _cell(delivered.get("points_delivered"))},
     }
 
 

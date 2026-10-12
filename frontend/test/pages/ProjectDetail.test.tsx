@@ -44,8 +44,9 @@ vi.mock("recharts", () => ({
   Cell: () => <div data-testid="cell" />,
 }));
 
-const { fetchProjectStats } = await import("../../src/api/client.ts");
+const { fetchProjectStats, fetchLessons } = await import("../../src/api/client.ts");
 const mockFetchStats = vi.mocked(fetchProjectStats);
+const mockFetchLessons = vi.mocked(fetchLessons);
 
 const sampleStats: ProjectStats = {
   slug: "project-alpha",
@@ -201,5 +202,27 @@ describe("ProjectDetail not found", () => {
     await waitFor(() => {
       expect(screen.getByText(/failed to load/i)).toBeInTheDocument();
     });
+  });
+});
+
+describe("ProjectDetail lessons", () => {
+  it("links a retro Try item to its lesson class and to the retro", async () => {
+    mockFetchStats.mockResolvedValue(sampleStats);
+    mockFetchLessons.mockResolvedValue({
+      decisions: [{ id: "D0001", status: "accepted" }],
+      lessons: [{ id: "LC-003", state: "active", hits: [{ run: "RUN-1", report_id: "RPT0001" }] }],
+      retros: [{ doc_id: "RETRO0001", try_links: [{ code: "LC-003", lesson_id: "LC-003" }] }],
+    });
+    await renderProjectDetail();
+    await waitFor(() => {
+      expect(screen.getByRole("link", { name: "LC-003" })).toHaveAttribute(
+        "href",
+        "/projects/project-alpha#lesson-LC-003",
+      );
+    });
+    expect(screen.getByRole("link", { name: "RETRO0001" })).toHaveAttribute(
+      "href",
+      "/projects/project-alpha/documents/retro/RETRO0001",
+    );
   });
 });

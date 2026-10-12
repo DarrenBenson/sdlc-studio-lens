@@ -60,3 +60,13 @@
 | US01M4FVPM | APPROVE | Tomas Reinholt; persona; qa | Grok 4.7; agent; v1 | 2026-10-09 | - | full | - |
 | US01M4FVNZ | APPROVE | Tomas Reinholt; persona; qa | Grok 4.7; agent; v1 | 2026-10-09 | - | full | - |
 | US01M4FVSQ | APPROVE | Tomas Reinholt; persona; qa | Grok 4.7; agent; v1 | 2026-10-09 | - | full | - |
+| BG01M46XRK | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
+| US01M4R0Z3 | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
+| US01M4R0XW | REJECT | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | [new] The cost UI renders only forecast, actual and ratio, not tokens by model, calibration or velocity; [new] velocity is a second copy of the calibration figures and the test asserts they are equal; [new] the fixture ratios equal a recomputed ratio, so a recompute still passes |
+| US01M4R0TZ | REJECT | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | [new] The cost UI does not show per-model amounts or the unpriced flag; [new] the admin price table is process memory and is lost on restart; [new] the UI shows a date on snapshot-priced sprints with no source label |
+| US01M4R0HM | REJECT | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | [new] the unverified filter test has only one document, so removing the filter still passes; [new] the same-person test never asserts a verified Done story is not flagged unverified |
+| US01M4R0JW | REJECT | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | [new] a retro Try item is rendered as text, not a link to its lesson class; [new] the retro row does not link to the retro document; [new] no frontend test covers the lessons section |
+| US01M4R0XW | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
+| US01M4R0TZ | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
+| US01M4R0HM | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
+| US01M4R0JW | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |

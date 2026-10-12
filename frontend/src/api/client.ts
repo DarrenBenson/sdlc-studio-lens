@@ -406,7 +406,15 @@ export interface CostSprint {
   report_id: string;
   generated_at: string | null;
   estimates: { measure: string; forecast: unknown; actual: unknown; ratio: unknown }[];
-  money: { label: string; source: string; as_of: string | null; lines: { model: string; amount: number | null; unpriced: boolean }[] };
+  tokens_by_model: { model: string; tokens: unknown }[];
+  calibration: { tokens_per_point: unknown; minutes_per_point: unknown };
+  velocity: { points: unknown };
+  money: {
+    label: string;
+    source: string;
+    as_of: string | null;
+    lines: { model: string; amount: number | null; unpriced: boolean }[];
+  };
 }
 
 export interface CostView {

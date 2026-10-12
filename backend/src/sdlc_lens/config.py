@@ -1,6 +1,7 @@
 """Application configuration via environment variables."""
 
 import json
+from pathlib import Path
 
 from pydantic_settings import BaseSettings
 
@@ -33,18 +34,29 @@ class Settings(BaseSettings):
     # SDLC_LENS_PRICE_TABLE_AS_OF.
     price_table_as_of: str = ""
     price_table_json: str = "{}"
+    # Where a saved table is stored so every worker reads the same file after a
+    # restart. Empty uses a file beside the sqlite database. Env:
+    # SDLC_LENS_PRICE_TABLE_PATH.
+    price_table_path: str = ""
 
 
 settings = Settings()
 
-# A table saved from the settings page overrides the environment until reset.
-_price_override: dict | None = None
+
+def stored_price_table_path() -> Path:
+    """The file every worker reads. A set path wins; otherwise beside the database."""
+    if settings.price_table_path.strip():
+        return Path(settings.price_table_path)
+    url = settings.database_url
+    marker = ":///"
+    if "sqlite" in url and marker in url:
+        raw = url.split(marker, 1)[1].split("?", 1)[0]
+        if raw and not raw.startswith(":memory:"):
+            return Path(raw).parent / "price-table.json"
+    return Path("data/db/price-table.json")
 
 
-def price_table() -> dict:
-    """The admin price table: ``as_of`` and ``models``. The override wins when set."""
-    if _price_override is not None:
-        return _price_override
+def _env_table() -> dict:
     try:
         models = json.loads(settings.price_table_json or "{}")
     except json.JSONDecodeError:
@@ -54,14 +66,30 @@ def price_table() -> dict:
     return {"as_of": settings.price_table_as_of, "models": models}
 
 
+def price_table() -> dict:
+    """The admin price table. A file on disk wins over the environment, and is re-read."""
+    path = stored_price_table_path()
+    if path.is_file():
+        try:
+            stored = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            stored = None
+        if isinstance(stored, dict) and isinstance(stored.get("models"), dict):
+            return {"as_of": str(stored.get("as_of") or ""), "models": stored["models"]}
+    return _env_table()
+
+
 def set_price_table(as_of: str, models: dict) -> dict:
-    """Replace the in-process admin price table."""
-    global _price_override
-    _price_override = {"as_of": as_of, "models": dict(models)}
-    return _price_override
+    """Write the admin price table where every worker will read it."""
+    table = {"as_of": as_of, "models": dict(models)}
+    path = stored_price_table_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(table), encoding="utf-8")
+    return table
 
 
 def reset_price_table() -> None:
-    """Drop the in-process override so the environment table is read again."""
-    global _price_override
-    _price_override = None
+    """Remove the stored table so the environment table is read again."""
+    path = stored_price_table_path()
+    if path.is_file():
+        path.unlink()
