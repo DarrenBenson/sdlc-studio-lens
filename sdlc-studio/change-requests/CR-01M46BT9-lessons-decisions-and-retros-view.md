@@ -1,6 +1,6 @@
 # CR-01M46BT9: Lessons, decisions and retros view
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M4R0Q7
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05

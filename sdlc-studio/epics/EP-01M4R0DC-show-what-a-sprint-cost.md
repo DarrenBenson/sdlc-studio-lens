@@ -1,6 +1,6 @@
 # EP-01M4R0DC: Show what a sprint cost
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 10
 > **Parent:** CR-01M46BFX
 > **Created:** 2026-10-12
@@ -14,8 +14,8 @@ Decomposed from CR-01M46BFX. Delivers the work CR-01M46BFX requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M4R0XW: Show forecast against actual from the report of record](../stories/US-01M4R0XW-show-forecast-against-actual-from-the-report-of.md)
-- [ ] [US-01M4R0TZ: Price tokens as a labelled estimate](../stories/US-01M4R0TZ-price-tokens-as-a-labelled-estimate.md)
+- [x] [US-01M4R0XW: Show forecast against actual from the report of record](../stories/US-01M4R0XW-show-forecast-against-actual-from-the-report-of.md)
+- [x] [US-01M4R0TZ: Price tokens as a labelled estimate](../stories/US-01M4R0TZ-price-tokens-as-a-labelled-estimate.md)
 
 ## Acceptance Criteria (Epic Level)
 

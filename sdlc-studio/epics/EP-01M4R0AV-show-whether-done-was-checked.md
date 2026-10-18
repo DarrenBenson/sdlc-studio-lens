@@ -1,6 +1,6 @@
 # EP-01M4R0AV: Show whether Done was checked
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 8
 > **Parent:** CR-01M46B04
 > **Created:** 2026-10-12
@@ -14,7 +14,7 @@ Decomposed from CR-01M46B04. Delivers the work CR-01M46B04 requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M4R0HM: Flag a Done unit whose check or review does not support it](../stories/US-01M4R0HM-flag-a-done-unit-whose-check-or-review.md)
+- [x] [US-01M4R0HM: Flag a Done unit whose check or review does not support it](../stories/US-01M4R0HM-flag-a-done-unit-whose-check-or-review.md)
 
 ## Revision History
 

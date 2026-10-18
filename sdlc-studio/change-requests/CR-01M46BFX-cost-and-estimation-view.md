@@ -1,6 +1,6 @@
 # CR-01M46BFX: Cost and estimation view
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M4R0DC
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05

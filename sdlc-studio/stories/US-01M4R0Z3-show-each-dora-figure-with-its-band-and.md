@@ -1,6 +1,6 @@
 # US-01M4R0Z3: Show each DORA figure with its band and mapping
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BPJ
 > **Created:** 2026-10-12
 > **Created-by:** sdlc-studio new

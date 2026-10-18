@@ -1,6 +1,6 @@
 # BG-01M46XRK: Backend cannot start on a fresh install: SQLAlchemy 2.1 no longer installs greenlet
 
-> **Status:** In Progress
+> **Status:** Fixed
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new

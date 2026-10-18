@@ -1,6 +1,6 @@
 # US-01M4R0XW: Show forecast against actual from the report of record
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BFX
 > **Created:** 2026-10-12
 > **Created-by:** sdlc-studio new

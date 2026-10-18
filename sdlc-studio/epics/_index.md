@@ -7,11 +7,11 @@
 
 | Status | Count |
 |--------|-------|
-| Draft | 4 |
+| Draft | 0 |
 | Ready | 0 |
 | Approved | 0 |
 | In Progress | 0 |
-| Done | 18 |
+| Done | 22 |
 | **Total** | **22** |
 
 ## Epics
@@ -36,10 +36,10 @@
 | [EP-01M4FV1A](EP-01M4FV1A-ingest-allow-listed-delivery-records.md) | Ingest allow-listed delivery records | Done | -- | 0 | -- | -- |
 | [EP-01M4FVGC](EP-01M4FVGC-extract-tracked-markdown-evidence-into-rows.md) | Extract tracked markdown evidence into rows | Done | -- | 0 | -- | -- |
 | [EP-01M4FV6R](EP-01M4FV6R-show-signed-sprint-reports.md) | Show signed sprint reports | Done | -- | 0 | -- | -- |
-| [EP-01M4R0DC](EP-01M4R0DC-show-what-a-sprint-cost.md) | Show what a sprint cost | Draft | -- | 0 | -- | -- |
-| [EP-01M4R09A](EP-01M4R09A-show-dora-beside-the-mapping-used.md) | Show DORA beside the mapping used | Draft | -- | 0 | -- | -- |
-| [EP-01M4R0AV](EP-01M4R0AV-show-whether-done-was-checked.md) | Show whether Done was checked | Draft | -- | 0 | -- | -- |
-| [EP-01M4R0Q7](EP-01M4R0Q7-show-lessons-decisions-and-retros.md) | Show lessons, decisions and retros | Draft | -- | 0 | -- | -- |
+| [EP-01M4R0DC](EP-01M4R0DC-show-what-a-sprint-cost.md) | Show what a sprint cost | Done | -- | 0 | -- | -- |
+| [EP-01M4R09A](EP-01M4R09A-show-dora-beside-the-mapping-used.md) | Show DORA beside the mapping used | Done | -- | 0 | -- | -- |
+| [EP-01M4R0AV](EP-01M4R0AV-show-whether-done-was-checked.md) | Show whether Done was checked | Done | -- | 0 | -- | -- |
+| [EP-01M4R0Q7](EP-01M4R0Q7-show-lessons-decisions-and-retros.md) | Show lessons, decisions and retros | Done | -- | 0 | -- | -- |
 
 ## By Phase
 

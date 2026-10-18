@@ -1,6 +1,6 @@
 # US-01M4R0HM: Flag a Done unit whose check or review does not support it
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46B04
 > **Created:** 2026-10-12
 > **Created-by:** sdlc-studio new

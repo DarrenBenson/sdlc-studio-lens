@@ -1,6 +1,6 @@
 # US-01M4R0JW: List decisions, lesson classes and retros linked to their sprint
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BT9
 > **Created:** 2026-10-12
 > **Created-by:** sdlc-studio new

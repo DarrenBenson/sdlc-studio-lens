@@ -9,8 +9,8 @@
 | --- | --- |
 | Proposed | 3 |
 | Approved | 0 |
-| In Progress | 4 |
-| Complete | 28 |
+| In Progress | 0 |
+| Complete | 32 |
 | Rejected | 0 |
 | Deferred | 0 |
 | inbox | 1 |
@@ -53,10 +53,10 @@
 | [CR-01M46BKF](CR-01M46BKF-ingest-allow-listed-structured-records-alongside-the-markdown.md) | Ingest allow-listed structured records alongside the markdown | High | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46B00](CR-01M46B00-extract-structure-from-the-tracked-markdown-evidence.md) | Extract structure from the tracked markdown evidence | Medium | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46B9P](CR-01M46B9P-sprints-and-reports-view.md) | Sprints and reports view | High | Complete | Feature | -- | 2026-10-05 |
-| [CR-01M46BFX](CR-01M46BFX-cost-and-estimation-view.md) | Cost and estimation view | High | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46BPJ](CR-01M46BPJ-dora-and-flow-view.md) | DORA and flow view | Medium | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46B04](CR-01M46B04-quality-evidence-view.md) | Quality evidence view | Medium | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46BT9](CR-01M46BT9-lessons-decisions-and-retros-view.md) | Lessons, decisions and retros view | Medium | In Progress | Feature | -- | 2026-10-05 |
+| [CR-01M46BFX](CR-01M46BFX-cost-and-estimation-view.md) | Cost and estimation view | High | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46BPJ](CR-01M46BPJ-dora-and-flow-view.md) | DORA and flow view | Medium | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46B04](CR-01M46B04-quality-evidence-view.md) | Quality evidence view | Medium | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46BT9](CR-01M46BT9-lessons-decisions-and-retros-view.md) | Lessons, decisions and retros view | Medium | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46BZJ](CR-01M46BZJ-sign-in-with-github-and-scope-every-view.md) | Sign in with GitHub and scope every view to what the viewer can read | High | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46BC2](CR-01M46BC2-portfolio-roll-up-across-projects.md) | Portfolio roll-up across projects | Medium | Proposed | Feature | -- | 2026-10-05 |
 | [CR-01M46B36](CR-01M46B36-plain-language-export-and-print-for-non-technical.md) | Plain language, export and print for non-technical readers | Medium | Proposed | Feature | -- | 2026-10-05 |
