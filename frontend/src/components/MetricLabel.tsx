@@ -1,8 +1,8 @@
-import { glossary } from "../lib/glossary.ts";
+import { glossaryEntry } from "../lib/glossary.ts";
 
-/** A metric name that opens its glossary entry. */
+/** A metric name that opens its glossary entry. Lookup ignores case. */
 export function MetricLabel({ name }: { name: string }) {
-  const entry = glossary[name];
+  const entry = glossaryEntry(name);
   if (!entry) {
     return <span>{name}</span>;
   }

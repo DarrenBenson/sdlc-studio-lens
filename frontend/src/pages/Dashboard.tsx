@@ -80,7 +80,7 @@ export function Dashboard() {
           <Link
             key={tile.slug}
             to={`/projects/${tile.slug}`}
-            className="rounded-lg bg-bg-surface border border-border-default p-5 hover:border-accent transition-colors block"
+            className="print-tile rounded-lg bg-bg-surface border border-border-default p-5 hover:border-accent transition-colors block"
           >
             <h3 className="font-display text-lg text-text-primary">{tile.name}</h3>
             {tile.tile === "no sprint records" ? (

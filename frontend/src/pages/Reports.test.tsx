@@ -100,7 +100,7 @@ describe("Reports", () => {
       sprints: [
         {
           report_id: "RPT0002",
-          estimates: [{ measure: "points", forecast: "5", actual: "5", ratio: "1" }],
+          estimates: [{ measure: "Points", forecast: "5", actual: "8", ratio: "1.6" }],
           tokens_by_model: [{ model: "test", tokens: "10" }],
           calibration: { tokens_per_point: "25000", minutes_per_point: "12" },
           velocity: { points: "5" },
@@ -118,7 +118,7 @@ describe("Reports", () => {
               report_id: "RPT0002",
               figures: [
                 {
-                  key: "deployment frequency",
+                  key: "Deployment frequency",
                   display: "2",
                   band: "elite",
                   mapping: "a push to main",
@@ -141,7 +141,7 @@ describe("Reports", () => {
       </MemoryRouter>,
     );
     const labels = [
-      "points",
+      "Points",
       "forecast",
       "actual",
       "tokens",
@@ -149,7 +149,7 @@ describe("Reports", () => {
       "minutes per point",
       "points delivered",
       "Money",
-      "deployment frequency",
+      "Deployment frequency",
       "Band",
       "mapping",
       "criterion not checked",

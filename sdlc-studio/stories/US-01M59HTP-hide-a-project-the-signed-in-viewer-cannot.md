@@ -5,7 +5,7 @@
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new
 > **Raised-by:** sdlc-studio; agent; v1
-> **Affects:** backend/src/sdlc_lens/services/access.py, backend/src/sdlc_lens/api/routes/projects.py, backend/src/sdlc_lens/api/routes/search.py, backend/src/sdlc_lens/api/routes/stats.py, backend/tests/test_access.py
+> **Affects:** backend/src/sdlc_lens/services/access.py, backend/src/sdlc_lens/api/auth.py, backend/src/sdlc_lens/api/routes/projects.py, backend/src/sdlc_lens/api/routes/search.py, backend/src/sdlc_lens/api/routes/stats.py, backend/src/sdlc_lens/api/routes/reports.py, backend/tests/test_access.py
 > **Epic:** EP-01M59HDG
 > **Depends on:** US-01M59HPS
 > **Priority:** High

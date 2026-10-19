@@ -63,16 +63,34 @@ function Analytics({ slug }: { slug: string }) {
     };
   }, [slug]);
 
-  const estimates = (cost?.sprints ?? []).flatMap((sprint) => sprint.estimates);
+  const sprints = cost?.sprints ?? [];
   const doraFigures = (dora?.projects ?? []).flatMap((project) =>
     project.sprints.flatMap((sprint) => sprint.figures),
   );
   const csv = reportTableCsv({
-    estimates: estimates.map((row) => ({
-      measure: row.measure,
-      forecast: String(row.forecast),
-      actual: String(row.actual),
-    })),
+    estimates: sprints.flatMap((sprint) =>
+      sprint.estimates.map((row) => ({
+        measure: row.measure,
+        forecast: String(row.forecast),
+        actual: String(row.actual),
+        ratio: String(row.ratio),
+      })),
+    ),
+    tokensByModel: sprints.flatMap((sprint) =>
+      sprint.tokens_by_model.map((row) => ({ model: row.model, tokens: String(row.tokens) })),
+    ),
+    tokensPerPoint: sprints.map((sprint) => String(sprint.calibration.tokens_per_point)).join("; "),
+    minutesPerPoint: sprints
+      .map((sprint) => String(sprint.calibration.minutes_per_point))
+      .join("; "),
+    pointsDelivered: sprints.map((sprint) => String(sprint.velocity.points)).join("; "),
+    moneyLabel: sprints.map((sprint) => sprint.money.label).join("; "),
+    moneyLines: sprints.flatMap((sprint) =>
+      sprint.money.lines.map((line) => ({
+        model: line.model,
+        amount: line.unpriced ? "unpriced" : String(line.amount),
+      })),
+    ),
     dora: doraFigures.map((figure) => ({
       key: figure.key,
       display: String(figure.display),

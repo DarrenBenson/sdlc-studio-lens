@@ -135,3 +135,9 @@ class TestViewerScope:
         direct = await client.get("/api/v1/projects/hidden")
         assert direct.status_code == 404
         assert (await client.get("/api/v1/projects/visible")).status_code == 200
+
+        dora = await client.get("/api/v1/dora?slugs=hidden")
+        assert dora.status_code == 404
+        assert "Hidden" not in dora.text
+        connections = await client.get("/api/v1/connections/repos")
+        assert connections.status_code == 403

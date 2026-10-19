@@ -3,7 +3,7 @@
 import json
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -159,12 +159,19 @@ async def project_dora(slug: str, db: DbDep) -> dict | JSONResponse:
 
 
 @router.get("/dora", response_model=None)
-async def compare_dora(slugs: str, db: DbDep) -> dict | JSONResponse:
-    """Several projects. Differing mappings are not placed on one scale."""
+async def compare_dora(request: Request, slugs: str, db: DbDep) -> dict | JSONResponse:
+    """Several projects the viewer may read. Differing mappings are not on one scale."""
+    from sdlc_lens.services.access import viewer_can_see
+
     projects = []
     for slug in [part.strip() for part in slugs.split(",") if part.strip()]:
         project = await _project(slug, db)
         if isinstance(project, JSONResponse):
             return project
+        if not await viewer_can_see(request.state.viewer, project):
+            return JSONResponse(
+                status_code=404,
+                content={"error": {"code": "NOT_FOUND", "message": f"Project not found: {slug}"}},
+            )
         projects.append({"slug": slug, "payloads": await _payloads(db, project.id)})
     return dora_portfolio(projects)

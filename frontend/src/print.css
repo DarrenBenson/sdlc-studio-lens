@@ -4,8 +4,25 @@
     margin: 12mm;
   }
 
-  table,
+  html,
+  body,
+  #root,
+  .h-screen,
+  .overflow-hidden,
+  .overflow-y-auto {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
   .print-table {
+    break-inside: auto;
+    overflow: visible;
+    max-width: 100%;
+  }
+
+  .print-tile,
+  table {
     break-inside: avoid;
     overflow: visible;
     max-width: 100%;

@@ -97,6 +97,8 @@ def install_auth(app) -> None:
         request.state.viewer = viewer
         if request.method in _MUTATIONS and not viewer.admin:
             return _error(403, "FORBIDDEN", "This action is limited to an admin.")
+        if path.startswith("/api/v1/connections") and not viewer.admin:
+            return _error(403, "FORBIDDEN", "Connection management is limited to an admin.")
         slug = _slug(path)
         if slug and not viewer.admin:
             factory = request.app.state.session_factory
