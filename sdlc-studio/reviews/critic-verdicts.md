@@ -70,3 +70,15 @@
 | US01M4R0TZ | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
 | US01M4R0HM | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
 | US01M4R0JW | APPROVE | Claude Sonnet; agent; review-93a88c10 | Grok 4.7; agent; sprint-2-build | 2026-10-12 | - | full (explicit) | - |
+| US01M59HPS | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59HTP | REJECT | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | [new] GET /api/v1/dora?slugs={slug} returns that project DORA figures to any signed-in viewer. The session middleware only applies the read check on paths under /api/v1/projects/{slug} (auth.py \_slug), and compare\_dora in reports.py loads the project with no viewer\_can\_see check; [new] GET /api/v1/connections/repos lists every repository a stored PAT can see, for any signed-in user, so a viewer whose own token cannot read a repository still sees it |
+| US01M59HFV | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59H3J | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59K0E | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59KZE | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59KE1 | REJECT | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | [new] Metric labels taken from a real report do not open a glossary entry. Cost measures are Points, Minutes, Wall-clock span and Tokens, and DORA keys are Deployment frequency, Lead time for changes, Change failure rate and Time to restore (RPT0003). glossary.ts only defines lowercase points, tokens and deployment frequency, and MetricLabel looks the name up case-sensitively, so those labels render as plain text. The glossary test supplies the glossary keys themselves |
+| US01M59K7A | REJECT | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | [new] Printing still clips the report and portfolio. print.css sets A4 and overflow:visible only on table and .print-table, while Layout keeps h-screen, overflow-hidden and overflow-y-auto on the ancestors, and a child overflow:visible does not escape that. break-inside:avoid on the whole portfolio block also clips a block taller than one A4 page; [new] The CSV is not the figures on the page. The report export drops the estimate ratio, tokens by model, tokens per point, minutes per point, points delivered and money lines. The portfolio export drops the DORA headline, mapping, open known issues, unsigned reports, skill version, schema version and sync time |
+| US01M59K6W | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59HTP | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59KE1 | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
+| US01M59K7A | APPROVE | independent-reviewer; agent | Grok; agent | 2026-10-19 | - | - | - |
