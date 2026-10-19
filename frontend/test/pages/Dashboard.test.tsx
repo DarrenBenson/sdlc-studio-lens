@@ -1,16 +1,17 @@
 /**
  * Dashboard page component tests.
- * Test cases: TC0210-TC0217 from TS0018.
+ * The portfolio replaced the aggregate project cards (CR-01M46BC2).
  */
 
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
-import type { AggregateStats } from "../../src/types/index.ts";
+import type { PortfolioTile } from "../../src/api/client.ts";
 
 vi.mock("../../src/api/client.ts", () => ({
   fetchVocab: vi.fn(async () => ({ statuses: {}, terminal: {}, prefixes: {}, colours: { Done: "done" }, types: [], type_labels: {} })),
+  fetchPortfolio: vi.fn(),
   fetchAggregateStats: vi.fn(),
   fetchProjects: vi.fn(),
   fetchProject: vi.fn(),
@@ -23,34 +24,30 @@ vi.mock("../../src/api/client.ts", () => ({
   fetchProjectStats: vi.fn(),
 }));
 
-const { fetchAggregateStats } = await import("../../src/api/client.ts");
-const mockFetchStats = vi.mocked(fetchAggregateStats);
+const { fetchPortfolio } = await import("../../src/api/client.ts");
+const mockFetchPortfolio = vi.mocked(fetchPortfolio);
 
-const sampleStats: AggregateStats = {
-  total_projects: 2,
-  total_documents: 182,
-  by_type: { story: 140, epic: 22, plan: 10, prd: 2 },
-  by_status: { Done: 160, Draft: 12, "In Progress": 10 },
-  completion_percentage: 90.0,
-  projects: [
-    {
-      slug: "project-alpha",
-      name: "Project Alpha",
-      total_documents: 152,
-      completion_percentage: 95.8,
-      last_synced_at: "2026-02-17T10:30:00Z",
-    },
-    {
-      slug: "project-beta",
-      name: "Project Beta",
-      total_documents: 30,
-      completion_percentage: 66.7,
-      last_synced_at: "2026-02-17T12:00:00Z",
-    },
-  ],
-};
+const sampleTiles: PortfolioTile[] = [
+  {
+    slug: "project-alpha",
+    name: "Project Alpha",
+    tile: "sprint",
+    last_run_id: "RUN-1",
+    goal_verdict: "achieved",
+    open_known_issues: 1,
+    unsigned_reports: 0,
+    skill_version: "6.1",
+    schema_version: "3",
+    last_synced_at: "2026-02-17T10:30:00Z",
+  },
+  {
+    slug: "project-beta",
+    name: "Project Beta",
+    tile: "no sprint records",
+    last_synced_at: null,
+  },
+];
 
-// Helper to import and render Dashboard
 async function renderDashboard() {
   const { Dashboard } = await import("../../src/pages/Dashboard.tsx");
   return render(
@@ -60,10 +57,9 @@ async function renderDashboard() {
   );
 }
 
-// TC0210: Dashboard renders project cards
 describe("Dashboard project cards", () => {
   it("renders project names", async () => {
-    mockFetchStats.mockResolvedValue(sampleStats);
+    mockFetchPortfolio.mockResolvedValue({ projects: sampleTiles });
     await renderDashboard();
     await waitFor(() => {
       expect(screen.getByText("Project Alpha")).toBeInTheDocument();
@@ -72,33 +68,21 @@ describe("Dashboard project cards", () => {
   });
 });
 
-// TC0211: Project card shows document count and completion
 describe("Dashboard card details", () => {
-  it("shows document count", async () => {
-    mockFetchStats.mockResolvedValue(sampleStats);
+  it("shows the last sprint and a no-sprint-records tile", async () => {
+    mockFetchPortfolio.mockResolvedValue({ projects: sampleTiles });
     await renderDashboard();
     await waitFor(() => {
-      expect(screen.getByText("152")).toBeInTheDocument();
+      expect(screen.getByText(/RUN-1/)).toBeInTheDocument();
     });
+    expect(screen.getByText("achieved")).toBeInTheDocument();
+    expect(screen.getByText("no sprint records")).toBeInTheDocument();
   });
 });
 
-// TC0212: Progress ring on cards
-describe("Dashboard progress ring", () => {
-  it("renders percentage text", async () => {
-    mockFetchStats.mockResolvedValue(sampleStats);
-    await renderDashboard();
-    await waitFor(() => {
-      expect(screen.getByText("95.8%")).toBeInTheDocument();
-    });
-    expect(screen.getByText("66.7%")).toBeInTheDocument();
-  });
-});
-
-// TC0213: Click card navigates to project detail
 describe("Dashboard card navigation", () => {
   it("card links to project detail", async () => {
-    mockFetchStats.mockResolvedValue(sampleStats);
+    mockFetchPortfolio.mockResolvedValue({ projects: sampleTiles });
     await renderDashboard();
     await waitFor(() => {
       expect(screen.getByText("Project Alpha")).toBeInTheDocument();
@@ -108,17 +92,9 @@ describe("Dashboard card navigation", () => {
   });
 });
 
-// TC0214: Empty state when no projects
 describe("Dashboard empty state", () => {
   it("shows empty message and settings link", async () => {
-    mockFetchStats.mockResolvedValue({
-      total_projects: 0,
-      total_documents: 0,
-      by_type: {},
-      by_status: {},
-      completion_percentage: 0.0,
-      projects: [],
-    });
+    mockFetchPortfolio.mockResolvedValue({ projects: [] });
     await renderDashboard();
     await waitFor(() => {
       expect(screen.getByText(/no projects registered/i)).toBeInTheDocument();
@@ -128,33 +104,17 @@ describe("Dashboard empty state", () => {
   });
 });
 
-// TC0215: Aggregate stats header
-describe("Dashboard aggregate stats", () => {
-  it("shows totals in header", async () => {
-    mockFetchStats.mockResolvedValue(sampleStats);
-    await renderDashboard();
-    await waitFor(() => {
-      expect(screen.getByText("182")).toBeInTheDocument();
-    });
-    expect(screen.getByText("Projects")).toBeInTheDocument();
-    expect(screen.getByText("Documents")).toBeInTheDocument();
-    expect(screen.getAllByText("90%").length).toBeGreaterThan(0);
-  });
-});
-
-// TC0216: Loading state
 describe("Dashboard loading", () => {
   it("shows loading indicator", async () => {
-    mockFetchStats.mockReturnValue(new Promise(() => {})); // never resolves
+    mockFetchPortfolio.mockReturnValue(new Promise(() => {}));
     await renderDashboard();
     expect(screen.getByText(/loading/i)).toBeInTheDocument();
   });
 });
 
-// TC0217: Error state
 describe("Dashboard error", () => {
   it("shows error with retry button", async () => {
-    mockFetchStats.mockRejectedValue(new Error("Network error"));
+    mockFetchPortfolio.mockRejectedValue(new Error("Network error"));
     await renderDashboard();
     await waitFor(() => {
       expect(screen.getByText(/failed to load/i)).toBeInTheDocument();

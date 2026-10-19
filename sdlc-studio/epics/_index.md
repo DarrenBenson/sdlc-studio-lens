@@ -7,12 +7,12 @@
 
 | Status | Count |
 |--------|-------|
-| Draft | 0 |
+| Draft | 3 |
 | Ready | 0 |
 | Approved | 0 |
 | In Progress | 0 |
 | Done | 22 |
-| **Total** | **22** |
+| **Total** | **25** |
 
 ## Epics
 
@@ -40,6 +40,9 @@
 | [EP-01M4R09A](EP-01M4R09A-show-dora-beside-the-mapping-used.md) | Show DORA beside the mapping used | Done | -- | 0 | -- | -- |
 | [EP-01M4R0AV](EP-01M4R0AV-show-whether-done-was-checked.md) | Show whether Done was checked | Done | -- | 0 | -- | -- |
 | [EP-01M4R0Q7](EP-01M4R0Q7-show-lessons-decisions-and-retros.md) | Show lessons, decisions and retros | Done | -- | 0 | -- | -- |
+| [EP-01M59HDG](EP-01M59HDG-sign-in-with-github-and-scope-every-view.md) | Sign in with GitHub and scope every view | Draft | -- | 0 | -- | -- |
+| [EP-01M59KWA](EP-01M59KWA-show-a-portfolio-across-the-projects-a-viewer.md) | Show a portfolio across the projects a viewer may read | Draft | -- | 0 | -- | -- |
+| [EP-01M59KQ4](EP-01M59KQ4-explain-the-figures-and-let-a-reader-print.md) | Explain the figures and let a reader print or export them | Draft | -- | 0 | -- | -- |
 
 ## By Phase
 

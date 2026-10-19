@@ -30,7 +30,7 @@ Ingest the committed record. One `IngestPolicy` shared by the local, tarball and
 | D1 | Ingest `retros/evidence/*.jsonl` at all, given the run records and reports already carry per-unit actuals and forecasts? Proposed: optional per-project toggle, off by default | Resolved: Optional per project, off by default; this sprint does not ingest retros/evidence jsonl |
 | D2 | When a run has more than one report (RPT0004 was superseded the same day by RPT0005), show the latest per run with the others as history? | Resolved: Show the latest report per run and keep earlier reports for that run as history |
 | D3 | Keep the lens price table once reports carry a pricing snapshot, or use the snapshot alone for reports that have one? | Resolved: A report that carries a pricing snapshot uses that snapshot; otherwise the admin price table. Money is always labelled an estimate. |
-| D4 | Admins by login list only, or also by GitHub org team membership? | Open |
+| D4 | Admins by login list only, or also by GitHub org team membership? | Resolved: Admins are named by login list only. Org team membership does not grant admin. |
 
 ## Acceptance Criteria
 
@@ -46,3 +46,4 @@ Ingest the committed record. One `IngestPolicy` shared by the local, tarball and
 | 2026-10-09 | rfc resolve (operator decision) | resolve: D1 - Optional per project, off by default; this sprint does not ingest retros/evidence jsonl |
 | 2026-10-09 | rfc resolve (operator decision) | resolve: D2 - Show the latest report per run and keep earlier reports for that run as history |
 | 2026-10-12 | rfc resolve (operator decision) | resolve: D3 - A report that carries a pricing snapshot uses that snapshot; otherwise the admin price table. Money is always labelled an estimate. |
+| 2026-10-18 | rfc resolve (operator decision) | resolve: D4 - Admins are named by login list only. Org team membership does not grant admin. |

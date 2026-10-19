@@ -4,6 +4,8 @@ import { Link, useParams } from "react-router";
 
 import { fetchCost, fetchDora, fetchQuality, fetchReport, fetchReports } from "../api/client.ts";
 import type { CostView, DoraView, QualityView, ReportList, ReportPage } from "../api/client.ts";
+import { MetricLabel } from "../components/MetricLabel.tsx";
+import { reportTableCsv } from "../lib/csv.ts";
 
 function FigureList({ page }: { page: ReportPage }) {
   return (
@@ -61,32 +63,81 @@ function Analytics({ slug }: { slug: string }) {
     };
   }, [slug]);
 
+  const estimates = (cost?.sprints ?? []).flatMap((sprint) => sprint.estimates);
+  const doraFigures = (dora?.projects ?? []).flatMap((project) =>
+    project.sprints.flatMap((sprint) => sprint.figures),
+  );
+  const csv = reportTableCsv({
+    estimates: estimates.map((row) => ({
+      measure: row.measure,
+      forecast: String(row.forecast),
+      actual: String(row.actual),
+    })),
+    dora: doraFigures.map((figure) => ({
+      key: figure.key,
+      display: String(figure.display),
+      band: figure.band ?? "",
+      mapping: figure.mapping ?? "",
+    })),
+    quality: (quality?.units ?? []).map((unit) => ({
+      doc_id: unit.doc_id,
+      note: [
+        unit.unverified ? "criterion not checked" : "",
+        unit.same_person_review ? "reviewer is the author" : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    })),
+  });
+
   return (
-    <div className="mt-8 space-y-6">
+    <div className="print-table mt-8 space-y-6">
+      <button
+        type="button"
+        className="text-sm text-accent"
+        onClick={() => {
+          const blob = new Blob([csv], { type: "text/csv" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "sprint-figures.csv";
+          link.click();
+          URL.revokeObjectURL(url);
+        }}
+      >
+        Export CSV
+      </button>
       <section>
         <h3 className="font-display text-lg text-text-primary">Cost</h3>
         {(cost?.sprints ?? []).map((sprint) => (
           <div key={sprint.report_id} className="mt-2 text-sm text-text-secondary">
             <p className="text-text-primary">{sprint.report_id}</p>
             {sprint.estimates.map((row) => (
-              <p key={row.measure}>
-                {row.measure}: {String(row.forecast)} forecast, {String(row.actual)} actual, {String(row.ratio)}
-              </p>
+              <div key={row.measure}>
+                <MetricLabel name={row.measure} />: {String(row.forecast)}{" "}
+                <MetricLabel name="forecast" />, {String(row.actual)} <MetricLabel name="actual" />
+                , {String(row.ratio)}
+              </div>
             ))}
             {sprint.tokens_by_model.map((row) => (
-              <p key={row.model}>
-                {row.model}: {String(row.tokens)} tokens
-              </p>
+              <div key={row.model}>
+                {row.model}: {String(row.tokens)} <MetricLabel name="tokens" />
+              </div>
             ))}
-            <p>
-              Calibration: {String(sprint.calibration.tokens_per_point)} tokens per point,{" "}
-              {String(sprint.calibration.minutes_per_point)} minutes per point
-            </p>
-            <p>Velocity: {String(sprint.velocity.points)} points delivered</p>
-            <p>
+            <div>
+              Calibration: {String(sprint.calibration.tokens_per_point)}{" "}
+              <MetricLabel name="tokens per point" />,{" "}
+              {String(sprint.calibration.minutes_per_point)}{" "}
+              <MetricLabel name="minutes per point" />
+            </div>
+            <div>
+              Velocity: {String(sprint.velocity.points)} <MetricLabel name="points delivered" />
+            </div>
+            <div>
               {sprint.money.source === "snapshot" ? "Pricing snapshot" : "Price table"}
-              {sprint.money.as_of ? ` as of ${sprint.money.as_of}` : ""}. Money is an {sprint.money.label}.
-            </p>
+              {sprint.money.as_of ? ` as of ${sprint.money.as_of}` : ""}.{" "}
+              <MetricLabel name="Money" /> is an {sprint.money.label}.
+            </div>
             {sprint.money.lines.map((line) => (
               <p key={line.model}>
                 {line.model}: {line.unpriced ? "unpriced" : String(line.amount)}
@@ -100,9 +151,11 @@ function Analytics({ slug }: { slug: string }) {
         {(dora?.projects ?? []).flatMap((project) =>
           project.sprints.flatMap((sprint) =>
             sprint.figures.map((figure) => (
-              <p key={`${sprint.report_id}-${figure.key}`} className="mt-1 text-sm text-text-secondary">
-                {figure.key}: {String(figure.display)}. Band {figure.band}. {figure.mapping}
-              </p>
+              <div key={`${sprint.report_id}-${figure.key}`} className="mt-1 text-sm text-text-secondary">
+                <MetricLabel name={figure.key} />: {String(figure.display)}.{" "}
+                <MetricLabel name="Band" /> {figure.band}. <MetricLabel name="mapping" />{" "}
+                {figure.mapping}
+              </div>
             )),
           ),
         )}
@@ -110,11 +163,11 @@ function Analytics({ slug }: { slug: string }) {
       <section>
         <h3 className="font-display text-lg text-text-primary">Quality</h3>
         {(quality?.units ?? []).map((unit) => (
-          <p key={unit.doc_id} className="mt-1 text-sm text-status-blocked">
+          <div key={unit.doc_id} className="mt-1 text-sm text-status-blocked">
             <Link to={`/projects/${slug}/documents/${unit.type}/${unit.doc_id}`}>{unit.doc_id}</Link>
-            {unit.unverified ? " criterion not checked" : ""}
-            {unit.same_person_review ? " reviewer is the author" : ""}
-          </p>
+            {unit.unverified ? <MetricLabel name="criterion not checked" /> : null}
+            {unit.same_person_review ? <MetricLabel name="reviewer is the author" /> : null}
+          </div>
         ))}
       </section>
     </div>

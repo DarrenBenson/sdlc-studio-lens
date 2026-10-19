@@ -38,6 +38,21 @@ class Settings(BaseSettings):
     # restart. Empty uses a file beside the sqlite database. Env:
     # SDLC_LENS_PRICE_TABLE_PATH.
     price_table_path: str = ""
+    # Session cookie signing is separate from token encryption. A deployment
+    # that leaves the default secret is still able to sign in, and should set
+    # SDLC_LENS_SESSION_SECRET before it is reachable beyond one operator.
+    session_secret: str = "lens-dev-session"
+    # Comma-separated GitHub logins. D4: org team membership does not grant admin.
+    admin_logins: str = ""
+    # Comma-separated login:slug pairs. A local project is visible to a
+    # non-admin only when their login is granted that slug.
+    local_grants: str = ""
+    github_oauth_client_id: str = ""
+    github_oauth_client_secret: str = ""
+    github_app_id: str = ""
+    # PEM, with newlines escaped as \n when set from the environment.
+    github_app_private_key: str = ""
+    public_base_url: str = "http://localhost:8000"
 
 
 settings = Settings()

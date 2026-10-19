@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 import sdlc_lens.main as main_module
 from sdlc_lens.main import _safe_static_file, create_app
+from sdlc_lens.services.access import Viewer
 
 
 @pytest.fixture
@@ -65,15 +66,25 @@ class TestSpaFallback:
         assert response.status_code == 200
         assert "<!doctype html>" in response.text.lower()
 
-    def test_unknown_api_path_returns_json_404(self, client: TestClient) -> None:
+    def test_unknown_api_path_without_a_session_is_refused(self, client: TestClient) -> None:
         response = client.get("/api/v1/does-not-exist")
-        assert response.status_code == 404
+        assert response.status_code == 401
         assert response.headers["content-type"].startswith("application/json")
+        assert response.json()["error"]["code"] == "UNAUTHENTICATED"
+        assert "doctype" not in response.text.lower()
+
+    def test_unknown_api_path_with_a_session_returns_json_404(
+        self, static_root: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(main_module, "_STATIC_DIR", static_root)
+        app = create_app()
+        app.state.test_viewer = Viewer(login="test-admin", admin=True)
+        response = TestClient(app).get("/api/v1/does-not-exist")
+        assert response.status_code == 404
         assert response.json()["error"]["code"] == "NOT_FOUND"
 
-    def test_bare_api_path_returns_json_404(self, client: TestClient) -> None:
-        # A bare `/api` (no trailing slash) must not fall through to the SPA shell.
+    def test_bare_api_path_is_not_the_spa_shell(self, client: TestClient) -> None:
         response = client.get("/api")
-        assert response.status_code == 404
+        assert response.status_code == 401
         assert response.headers["content-type"].startswith("application/json")
-        assert response.json()["error"]["code"] == "NOT_FOUND"
+        assert "doctype" not in response.text.lower()

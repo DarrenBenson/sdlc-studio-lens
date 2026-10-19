@@ -1,6 +1,7 @@
 # CR-01M46BZJ: Sign in with GitHub and scope every view to what the viewer can read
 
-> **Status:** Proposed
+> **Status:** In Progress
+> **Decomposed-into:** EP-01M59HDG
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new
@@ -9,6 +10,7 @@
 > **Priority:** High
 > **Type:** Feature
 > **Size:** L
+> **Depends on:** RFC-01M46B5Y
 
 ## Summary
 

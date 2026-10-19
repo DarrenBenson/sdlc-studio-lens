@@ -1,18 +1,23 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Reports } from "./Reports.tsx";
 
-const fetchReports = vi.fn();
-const fetchReport = vi.fn();
+const { fetchReports, fetchReport, fetchCost, fetchDora, fetchQuality } = vi.hoisted(() => ({
+  fetchReports: vi.fn(),
+  fetchReport: vi.fn(),
+  fetchCost: vi.fn(),
+  fetchDora: vi.fn(),
+  fetchQuality: vi.fn(),
+}));
 
 vi.mock("../api/client.ts", () => ({
-  fetchReports: (...args: unknown[]) => fetchReports(...args),
-  fetchReport: (...args: unknown[]) => fetchReport(...args),
-  fetchCost: vi.fn(async () => ({ sprints: [] })),
-  fetchDora: vi.fn(async () => ({ comparative_scale: null, projects: [] })),
-  fetchQuality: vi.fn(async () => ({ units: [] })),
+  fetchReports,
+  fetchReport,
+  fetchCost,
+  fetchDora,
+  fetchQuality,
 }));
 
 const page = {
@@ -50,6 +55,12 @@ describe("Reports", () => {
   beforeEach(() => {
     fetchReports.mockReset();
     fetchReport.mockReset();
+    fetchCost.mockReset();
+    fetchDora.mockReset();
+    fetchQuality.mockReset();
+    fetchCost.mockResolvedValue({ sprints: [] });
+    fetchDora.mockResolvedValue({ comparative_scale: null, projects: [] });
+    fetchQuality.mockResolvedValue({ units: [] });
   });
 
   it("lists the latest sprint and keeps an earlier report as history", async () => {
@@ -81,5 +92,76 @@ describe("Reports", () => {
     expect(await screen.findByText(/content matches the signed fingerprint/)).toBeInTheDocument();
     expect(screen.getByText("private run state, not reviewable")).toBeInTheDocument();
     expect(screen.queryByText(/authentic/i)).not.toBeInTheDocument();
+  });
+
+  it("opens a glossary entry from each metric label", async () => {
+    fetchReports.mockResolvedValue({ reports: [page], history: [] });
+    fetchCost.mockResolvedValue({
+      sprints: [
+        {
+          report_id: "RPT0002",
+          estimates: [{ measure: "points", forecast: "5", actual: "5", ratio: "1" }],
+          tokens_by_model: [{ model: "test", tokens: "10" }],
+          calibration: { tokens_per_point: "25000", minutes_per_point: "12" },
+          velocity: { points: "5" },
+          money: { source: "table", as_of: null, label: "estimate", lines: [] },
+        },
+      ],
+    });
+    fetchDora.mockResolvedValue({
+      comparative_scale: null,
+      projects: [
+        {
+          slug: "lens",
+          sprints: [
+            {
+              report_id: "RPT0002",
+              figures: [
+                {
+                  key: "deployment frequency",
+                  display: "2",
+                  band: "elite",
+                  mapping: "a push to main",
+                  not_measured: false,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    fetchQuality.mockResolvedValue({
+      units: [{ doc_id: "US1", type: "story", unverified: true, same_person_review: true }],
+    });
+    render(
+      <MemoryRouter initialEntries={["/projects/lens/reports"]}>
+        <Routes>
+          <Route path="projects/:slug/reports" element={<Reports />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const labels = [
+      "points",
+      "forecast",
+      "actual",
+      "tokens",
+      "tokens per point",
+      "minutes per point",
+      "points delivered",
+      "Money",
+      "deployment frequency",
+      "Band",
+      "mapping",
+      "criterion not checked",
+      "reviewer is the author",
+    ];
+    for (const label of labels) {
+      const summary = await screen.findByText(label);
+      fireEvent.click(summary);
+    }
+    expect(await screen.findByText(/not a count of hours/)).toBeInTheDocument();
+    expect(screen.getByText(/Always an estimate/)).toBeInTheDocument();
+    expect(screen.getByText(/Two mappings are not one scale/)).toBeInTheDocument();
+    expect(screen.getByText(/does not support that/)).toBeInTheDocument();
   });
 });

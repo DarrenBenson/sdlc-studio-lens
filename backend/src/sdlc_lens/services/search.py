@@ -29,6 +29,7 @@ async def search_documents(
     doc_type: str | None = None,
     page: int = 1,
     per_page: int = 20,
+    allowed_slugs: set[str] | None = None,
 ) -> dict[str, Any]:
     """Search documents using FTS5 full-text index.
 
@@ -52,6 +53,9 @@ async def search_documents(
     dict
         Dictionary with items, total, query, page, and per_page.
     """
+    if allowed_slugs is not None and not allowed_slugs:
+        return {"items": [], "total": 0, "query": query, "page": page, "per_page": per_page}
+
     fts_query = _escape_fts_query(query)
     offset = (page - 1) * per_page
 
@@ -66,6 +70,14 @@ async def search_documents(
     if doc_type is not None:
         where_clauses.append("d.doc_type = :doc_type")
         params["doc_type"] = doc_type
+
+    if allowed_slugs is not None:
+        names = []
+        for index, slug in enumerate(sorted(allowed_slugs)):
+            key = f"allowed_{index}"
+            names.append(f":{key}")
+            params[key] = slug
+        where_clauses.append(f"p.slug IN ({', '.join(names)})")
 
     where_sql = " AND ".join(where_clauses)
 

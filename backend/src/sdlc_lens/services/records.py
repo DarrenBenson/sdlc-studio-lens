@@ -172,4 +172,8 @@ async def apply_records(
         await session.delete(stored)
 
     project.sync_notices = "\n".join(notices) or None
+    await session.flush()
+    from sdlc_lens.services.portfolio import refresh_portfolio_summary
+
+    await refresh_portfolio_summary(session, project)
     return notices

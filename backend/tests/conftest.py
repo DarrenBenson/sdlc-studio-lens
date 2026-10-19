@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from sdlc_lens.db.models import Base
 from sdlc_lens.main import create_app
+from sdlc_lens.services.access import Viewer
 
 
 @pytest.fixture
@@ -48,4 +49,7 @@ def app(engine):
 
     application.dependency_overrides[get_db] = override_get_db
     application.state.session_factory = session_factory
+    # Existing tests call the API as the operator who registered the projects.
+    # Routes that prove a missing session build their own app without this.
+    application.state.test_viewer = Viewer(login="test-admin", admin=True, token=None)
     return application

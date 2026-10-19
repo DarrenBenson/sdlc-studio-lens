@@ -299,6 +299,11 @@ async def resolve_sync_token(project: Project) -> str | None:
     )
     from sdlc_lens.utils.crypto import decrypt_token
 
+    if project.installation_id is not None:
+        from sdlc_lens.services.github_app import mint_installation_token
+
+        return await mint_installation_token(project.installation_id)
+
     if project.connection_id is None:
         return decrypt_token(project.access_token)
 

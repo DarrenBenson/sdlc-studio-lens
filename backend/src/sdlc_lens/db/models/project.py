@@ -26,6 +26,9 @@ class Project(Base):
         String(500), nullable=False, server_default="sdlc-studio"
     )
     access_token: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # GitHub App installation. When set, sync mints an installation token and
+    # does not need the stored PAT. Null keeps the legacy PAT path.
+    installation_id: Mapped[int | None] = mapped_column(nullable=True, default=None)
     # Optional stored credential (CR-01KXAZX9). When set, its token is used for
     # the sync in preference to the per-project access_token above, so an
     # existing project with its own token keeps working with no migration.

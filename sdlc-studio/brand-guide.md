@@ -1,7 +1,7 @@
 # SDLC Studio Lens: Brand Identity & Design System
 
-**Version:** 1.0.0
-**Status:** Draft
+**Version:** 1.1.0
+**Status:** Approved
 **Date:** February 2026
 
 ---
@@ -1241,8 +1241,17 @@ This brand guide supersedes colour references in other documents:
 
 ---
 
+## 12. Glossary, print and export
+
+A metric label opens a glossary entry in plain language. Points are the agreed size of a piece of work, not hours. Money is always labelled an estimate.
+
+The sprint report and the portfolio print to A4. Tables and `.print-table` blocks are not clipped: they avoid a break inside the block and stay `overflow: visible`.
+
+Each of those pages exports CSV of the same figures the page is showing.
+
 ## Changelog
 
 | Date | Version | Changes |
 |------|---------|---------|
 | 2026-02-17 | 1.0.0 | Initial brand guide created from reference design |
+| 2026-10-19 | 1.1.0 | Approved. Glossary, A4 print and CSV export |

@@ -84,7 +84,10 @@ async def get_project_stats(
     }
 
 
-async def get_aggregate_stats(session: AsyncSession) -> dict:
+async def get_aggregate_stats(
+    session: AsyncSession,
+    project_ids: set[int] | None = None,
+) -> dict:
     """Compute aggregate statistics across all projects.
 
     Returns a dict with: total_projects, total_documents, by_type,
@@ -93,6 +96,9 @@ async def get_aggregate_stats(session: AsyncSession) -> dict:
     # Get all projects
     result = await session.execute(select(Project))
     projects = list(result.scalars().all())
+    if project_ids is not None:
+        projects = [project for project in projects if project.id in project_ids]
+    allowed = {project.id for project in projects} if project_ids is not None else None
 
     if not projects:
         return {
@@ -119,6 +125,8 @@ async def get_aggregate_stats(session: AsyncSession) -> dict:
     by_type: dict[str, int] = {}
     project_totals: dict[int, int] = {}
     for project_id, doc_type, count in type_rows:
+        if allowed is not None and project_id not in allowed:
+            continue
         total_documents += count
         by_type[doc_type] = by_type.get(doc_type, 0) + count
         project_totals[project_id] = project_totals.get(project_id, 0) + count
@@ -130,7 +138,9 @@ async def get_aggregate_stats(session: AsyncSession) -> dict:
         )
     )
     by_status: dict[str, int] = {}
-    for _project_id, status_val, count in status_rows:
+    for project_id, status_val, count in status_rows:
+        if allowed is not None and project_id not in allowed:
+            continue
         key = status_val if status_val is not None else "null"
         by_status[key] = by_status.get(key, 0) + count
 
@@ -147,6 +157,8 @@ async def get_aggregate_stats(session: AsyncSession) -> dict:
     total_stories = 0
     total_done_stories = 0
     for project_id, doc_type, status_val, count in story_rows:
+        if allowed is not None and project_id not in allowed:
+            continue
         project_total_stories[project_id] = project_total_stories.get(project_id, 0) + count
         total_stories += count
         # A counted artefact is done when it is terminal for its type,

@@ -11,7 +11,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from sdlc_lens.api.auth import install_auth
+from sdlc_lens.api.auth import router as auth_router
 from sdlc_lens.api.routes.connections import router as connections_router
+from sdlc_lens.api.routes.portfolio import router as portfolio_router
 from sdlc_lens.api.routes.projects import router as projects_router
 from sdlc_lens.api.routes.reports import router as reports_router
 from sdlc_lens.api.routes.search import router as search_router
@@ -173,7 +176,10 @@ def create_app() -> FastAPI:
             },
         )
 
+    install_auth(app)
+    app.include_router(auth_router, prefix="/api/v1")
     app.include_router(connections_router, prefix="/api/v1")
+    app.include_router(portfolio_router, prefix="/api/v1")
     app.include_router(projects_router, prefix="/api/v1")
     app.include_router(reports_router, prefix="/api/v1")
     app.include_router(search_router, prefix="/api/v1")

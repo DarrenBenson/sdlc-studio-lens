@@ -2,11 +2,12 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from sdlc_lens.api.deps import get_db
 from sdlc_lens.api.schemas.search import SearchResponse
+from sdlc_lens.services.access import visible_slugs
 from sdlc_lens.services.search import search_documents
 
 router = APIRouter(prefix="/search", tags=["search"])
@@ -16,6 +17,7 @@ DbDep = Annotated[AsyncSession, Depends(get_db)]
 
 @router.get("", response_model=SearchResponse)
 async def search(
+    request: Request,
     db: DbDep,
     q: Annotated[str, Query(min_length=1, max_length=500)],
     project: str | None = None,
@@ -35,5 +37,6 @@ async def search(
         doc_type=type,
         page=page,
         per_page=per_page,
+        allowed_slugs=await visible_slugs(db, request.state.viewer),
     )
     return SearchResponse(**result)

@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router";
 
 import { Layout } from "./components/Layout.tsx";
 import { Dashboard } from "./pages/Dashboard.tsx";
+import { Login } from "./pages/Login.tsx";
 import { DocumentList } from "./pages/DocumentList.tsx";
 import { DocumentTree } from "./pages/DocumentTree.tsx";
 import { DocumentView } from "./pages/DocumentView.tsx";
@@ -27,6 +28,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Dashboard />} />
+        <Route path="login" element={<Login />} />
         <Route path="projects/:slug" element={<ProjectDetail />} />
         <Route path="projects/:slug/health-check" element={<HealthCheck />} />
         <Route path="projects/:slug/reports" element={<Reports />} />

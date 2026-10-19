@@ -1,0 +1,13 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  table,
+  .print-table {
+    break-inside: avoid;
+    overflow: visible;
+    max-width: 100%;
+  }
+}

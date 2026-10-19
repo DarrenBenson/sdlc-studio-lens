@@ -10,6 +10,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from sdlc_lens.main import create_app
+from sdlc_lens.services.access import Viewer
 
 
 class TestValidationErrorHandler:
@@ -37,6 +38,7 @@ class TestCatchAllExceptionHandler:
 
     def test_unexpected_error_returns_canonical_500(self) -> None:
         app = create_app()
+        app.state.test_viewer = Viewer(login="test-admin", admin=True)
 
         # Throwaway route lives only on this test app, not production main.py.
         @app.get("/api/v1/_boom")
@@ -56,6 +58,7 @@ class TestCatchAllExceptionHandler:
 
     def test_http_exception_is_not_swallowed_as_500(self) -> None:
         app = create_app()
+        app.state.test_viewer = Viewer(login="test-admin", admin=True)
 
         @app.get("/api/v1/_notfound")
         async def _notfound() -> None:

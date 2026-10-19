@@ -65,7 +65,6 @@ from sdlc_lens.services.project import (
     delete_project,
     get_document_count,
     get_project_by_slug,
-    list_projects,
     update_project,
 )
 from sdlc_lens.services.stats import get_project_stats
@@ -261,9 +260,11 @@ async def check_repo_has_sdlc_studio(
 
 
 @router.get("", response_model=list[ProjectResponse])
-async def list_all_projects(db: DbDep) -> list[ProjectResponse]:
-    """List all registered projects."""
-    projects = await list_projects(db)
+async def list_all_projects(request: Request, db: DbDep) -> list[ProjectResponse]:
+    """List the projects this viewer may read."""
+    from sdlc_lens.services.access import visible_projects
+
+    projects = await visible_projects(db, request.state.viewer)
     return [await _project_response(db, p) for p in projects]
 
 

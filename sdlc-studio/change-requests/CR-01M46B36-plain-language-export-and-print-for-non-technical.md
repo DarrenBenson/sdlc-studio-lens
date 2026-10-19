@@ -1,6 +1,7 @@
 # CR-01M46B36: Plain language, export and print for non-technical readers
 
-> **Status:** Proposed
+> **Status:** In Progress
+> **Decomposed-into:** EP-01M59KQ4
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05
 > **Created-by:** sdlc-studio new
@@ -9,6 +10,7 @@
 > **Priority:** Medium
 > **Type:** Feature
 > **Size:** M
+> **Depends on:** CR-01M46B9P, CR-01M46BFX, CR-01M46BPJ, CR-01M46B04, CR-01M46BT9, CR-01M46BC2
 
 ## Summary
 

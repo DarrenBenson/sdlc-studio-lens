@@ -421,6 +421,21 @@ export interface CostView {
   sprints: CostSprint[];
 }
 
+export interface PortfolioTile {
+  slug: string;
+  name: string;
+  tile: string;
+  last_run_id?: string;
+  goal_verdict?: string;
+  dora_headline?: string;
+  dora_mapping?: string;
+  open_known_issues?: number;
+  unsigned_reports?: number;
+  skill_version?: string | null;
+  schema_version?: string | null;
+  last_synced_at?: string | null;
+}
+
 export interface DoraFigure {
   key: string;
   display: unknown;
@@ -448,6 +463,15 @@ export interface LessonsView {
   decisions: { id: string; status: string | null }[];
   lessons: { id: string; state: string | null; hits: { run: string; report_id: string | null }[] }[];
   retros: { doc_id: string; try_links: { code: string; lesson_id: string }[] }[];
+}
+
+/** Portfolio tiles copied from summary rows, scoped to the signed-in viewer. */
+export async function fetchPortfolio(): Promise<{ projects: PortfolioTile[] }> {
+  const res = await fetch(`${BASE}/portfolio`);
+  if (!res.ok) {
+    throw new Error(await extractErrorMessage(res));
+  }
+  return res.json() as Promise<{ projects: PortfolioTile[] }>;
 }
 
 /** Forecast, calibration and labelled money copied from signed reports. */
