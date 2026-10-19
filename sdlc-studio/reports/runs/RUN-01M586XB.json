@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "run_id": "RUN-01M586XB",
+  "started_at": "2026-10-18T18:57:44Z",
+  "ended_at": null,
+  "outcome": "running",
+  "goal": "done",
+  "batch": [
+    "US01M59H3J",
+    "US01M59HPS",
+    "US01M59HFV",
+    "US01M59HTP",
+    "US01M59K0E",
+    "US01M59KZE",
+    "US01M59K7A",
+    "US01M59KE1",
+    "US01M59K6W"
+  ],
+  "plan": "sdlc-studio/.local/sprint-plan.json",
+  "handoff": null,
+  "session_token_baseline": null,
+  "session_token_stamps": [],
+  "delegated_tokens": [],
+  "reopened": [],
+  "batch_changes": [
+    {
+      "action": "drop",
+      "id": "CR01M46BZJ",
+      "reason": "Decomposed into the stories that carry the checks",
+      "at": "2026-10-19T09:30:10Z"
+    },
+    {
+      "action": "drop",
+      "id": "CR01M46BC2",
+      "reason": "Decomposed into the stories that carry the checks",
+      "at": "2026-10-19T09:30:11Z"
+    },
+    {
+      "action": "drop",
+      "id": "CR01M46B36",
+      "reason": "Decomposed into the stories that carry the checks",
+      "at": "2026-10-19T09:30:11Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59H3J",
+      "at": "2026-10-19T09:30:13Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59HPS",
+      "at": "2026-10-19T09:30:13Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59HFV",
+      "at": "2026-10-19T09:30:13Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59HTP",
+      "at": "2026-10-19T09:30:13Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59K0E",
+      "at": "2026-10-19T09:30:15Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59KZE",
+      "at": "2026-10-19T09:30:15Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59K7A",
+      "at": "2026-10-19T09:30:16Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59KE1",
+      "at": "2026-10-19T09:30:16Z"
+    },
+    {
+      "action": "add",
+      "id": "US01M59K6W",
+      "at": "2026-10-19T09:30:16Z"
+    }
+  ],
+  "rulings": [],
+  "base_ref": "1003b473bbcfe29c7146e9cea4effd087889f2df",
+  "preplan_reconcile": {
+    "drift": 0,
+    "kinds": [],
+    "at": "2026-10-19T09:30:33Z"
+  },
+  "appetite": {
+    "units": 9,
+    "minutes": 1200.0,
+    "standing_units": 8,
+    "standing_minutes": 240.0,
+    "over_appetite": true
+  },
+  "sprint_goal": "A viewer signs in with GitHub and sees only repositories they can read.",
+  "sprint_goal_review": {
+    "reviewed": false,
+    "status": "not read",
+    "skipped": null,
+    "seats": [],
+    "goal": "A viewer signs in with GitHub and sees only repositories they can read.",
+    "shipped_seats": false,
+    "available_seats": [
+      "engineering",
+      "product",
+      "qa"
+    ],
+    "rounds": 0,
+    "objected": false,
+    "objections": [],
+    "reason": "no seat verdict is recorded for any goal - its seats are engineering, product, qa (`sprint.py goal-review record`)"
+  },
+  "reachable_end_state": {
+    "state": "Done",
+    "types": [
+      "story"
+    ],
+    "basis": "the `done` rung's own terminal for each type present is: Done"
+  },
+  "plan_snapshot": {
+    "units": {
+      "CR01M46BZJ": {
+        "planned_points": null,
+        "forecast_tokens": null,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "CR01M46BC2": {
+        "planned_points": null,
+        "forecast_tokens": null,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "CR01M46B36": {
+        "planned_points": null,
+        "forecast_tokens": null,
+        "forecast_minutes": null,
+        "added": false
+      },
+      "US01M59H3J": {
+        "planned_points": 8,
+        "forecast_tokens": 200000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59HPS": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59HFV": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59HTP": {
+        "planned_points": 8,
+        "forecast_tokens": 200000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59K0E": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59KZE": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59K7A": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59KE1": {
+        "planned_points": 5,
+        "forecast_tokens": 125000,
+        "forecast_minutes": null,
+        "added": true
+      },
+      "US01M59K6W": {
+        "planned_points": 2,
+        "forecast_tokens": 50000,
+        "forecast_minutes": null,
+        "added": true
+      }
+    },
+    "rates": {
+      "tokens_per_point": {
+        "value": 25000,
+        "source": "seed"
+      },
+      "minutes_per_point": {
+        "value": null,
+        "source": "not measured"
+      }
+    }
+  },
+  "goal_content_review": [
+    {
+      "phase": "plan",
+      "goal": "A viewer signs in with GitHub and sees only repositories they can read.",
+      "answer": "partial",
+      "missing": "Portfolio roll-up (CR-01M46BC2) and plain-language export (CR-01M46B36) are in the batch. This goal judges sign-in only.",
+      "shortfall": {},
+      "recorded_at": "2026-10-19T09:30:45Z"
+    }
+  ],
+  "unit_actuals": {
+    "CR01M46BZJ": {
+      "minutes": 0.0,
+      "tokens": null,
+      "started_at": "2026-10-19T07:42:33Z",
+      "start_tokens": null,
+      "open": true,
+      "start_source": null
+    },
+    "CR01M46BC2": {
+      "minutes": 0.0,
+      "tokens": null,
+      "started_at": "2026-10-19T08:09:42Z",
+      "start_tokens": null,
+      "open": true,
+      "start_source": null
+    },
+    "CR01M46B36": {
+      "minutes": 0.0,
+      "tokens": null,
+      "started_at": "2026-10-19T08:09:52Z",
+      "start_tokens": null,
+      "open": true,
+      "start_source": null
+    }
+  },
+  "appetite_changes": [
+    {
+      "action": "resize",
+      "at": "2026-10-19T09:30:10Z",
+      "reason": "The operator approved the three proposed change requests as one sprint. Cutting them into stories produced nine units.",
+      "from": {
+        "units": 8,
+        "minutes": 240.0
+      },
+      "to": {
+        "units": 9,
+        "minutes": 240.0
+      }
+    },
+    {
+      "action": "resize",
+      "at": "2026-10-19T09:31:45Z",
+      "reason": "The run was opened the evening before the build. The wall clock includes that overnight gap, and the nine stories are already implemented.",
+      "from": {
+        "units": 9,
+        "minutes": 240.0
+      },
+      "to": {
+        "units": 9,
+        "minutes": 1200.0
+      }
+    }
+  ],
+  "review_base": {
+    "US01M59HPS": 0,
+    "US01M59HTP": 0,
+    "US01M59HFV": 0,
+    "US01M59H3J": 0,
+    "US01M59K0E": 0,
+    "US01M59KZE": 0,
+    "US01M59KE1": 0,
+    "US01M59K7A": 0,
+    "US01M59K6W": 0
+  },
+  "sprint_goal_verdict": {
+    "verdict": "achieved",
+    "note": "A viewer signs in with GitHub and the reads that were reviewed are limited to repositories they can read. Portfolio and export shipped in the same batch and are outside this sentence."
+  },
+  "close_attempts": [
+    {
+      "at": "2026-10-19T10:20:09Z",
+      "outstanding": 0,
+      "stages": []
+    },
+    {
+      "at": "2026-10-19T10:21:31Z",
+      "outstanding": 0,
+      "stages": []
+    }
+  ],
+  "close_not_measured": [
+    {
+      "id": "cost",
+      "title": "Cost, velocity and estimate accuracy",
+      "detail": "no per-unit telemetry, no measured run total and no supplied sprint total, so what this sprint cost is not attributable - which is not zero"
+    }
+  ],
+  "close_tree": "3ba44aa0c78d6801c5e6bcd0e034dd7785b75794",
+  "report_gate_clear": [
+    "US01M59H3J",
+    "US01M59HFV",
+    "US01M59HPS",
+    "US01M59HTP",
+    "US01M59K0E",
+    "US01M59K6W",
+    "US01M59K7A",
+    "US01M59KE1",
+    "US01M59KZE"
+  ],
+  "verified_sha": "b247546cbcdf7392ed88fb07ac1d499d91df0465",
+  "close_known_issues": [],
+  "ci_runs": {
+    "source": "gh run list",
+    "runs": []
+  },
+  "review_rows": {
+    "CR01M46BZJ": [],
+    "CR01M46BC2": [],
+    "CR01M46B36": [],
+    "US01M59H3J": [
+      "b0faed5a3644f767"
+    ],
+    "US01M59HPS": [
+      "13c6528e5d872af8"
+    ],
+    "US01M59HFV": [
+      "e4e0dd82a621b81c"
+    ],
+    "US01M59HTP": [
+      "ec46ad47e6b5f7e8",
+      "a5f9b673bed2593d"
+    ],
+    "US01M59K0E": [
+      "6aaca84c94d03a6f"
+    ],
+    "US01M59KZE": [
+      "67efc00292cc790b"
+    ],
+    "US01M59K7A": [
+      "b19fe3cf0927ddd4",
+      "db6eb0a1340535d3"
+    ],
+    "US01M59KE1": [
+      "9cbd2ebd3ddf8ee3",
+      "10ae4d513a13ebce"
+    ],
+    "US01M59K6W": [
+      "6462147d0133dfeb"
+    ]
+  },
+  "report_discharged": [],
+  "report": "RPT0004",
+  "report_fingerprint": "1cdfeefd9061e878",
+  "report_window_end": "2026-10-19T10:20:28Z"
+}

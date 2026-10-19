@@ -24,3 +24,4 @@ Registry of sprint/batch retrospectives.
 | [RETRO-0009](RETRO0009-the-lens-validates-as-a-6-1-project.md) | The lens validates as a 6.1 project and reads a 6.1 workspace from one vocabulary | 2026-10-07 | -- | -- |
 | [RETRO-0010](RETRO0010-maya-can-read-the-last-signed-sprint-report.md) | Maya can read the last signed sprint report | 2026-10-09 | -- | -- |
 | [RETRO-0011](RETRO0011-maya-can-read-a-sprint-s-cost-flow.md) | Maya can read a sprint's cost, flow, quality and what was learned | 2026-10-12 | -- | -- |
+| [RETRO-0012](RETRO0012-a-viewer-signs-in-with-github-and-sees.md) | A viewer signs in with GitHub and sees only the repositories they can read | 2026-10-19 | -- | -- |

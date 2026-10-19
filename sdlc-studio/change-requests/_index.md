@@ -1,6 +1,6 @@
 # Change Request Registry
 
-**Last Updated:** 2026-10-09
+**Last Updated:** 2026-10-19
 **PRD Reference:** [Product Requirements Document](../prd.md)
 
 ## Summary
@@ -13,8 +13,8 @@
 | Complete | 32 |
 | Rejected | 0 |
 | Deferred | 0 |
-| inbox | 1 |
-| **Total** | **36** |
+| inbox | 2 |
+| **Total** | **37** |
 
 ## By Priority
 
@@ -61,6 +61,7 @@
 | [CR-01M46BC2](CR-01M46BC2-portfolio-roll-up-across-projects.md) | Portfolio roll-up across projects | Medium | In Progress | Feature | -- | 2026-10-05 |
 | [CR-01M46B36](CR-01M46B36-plain-language-export-and-print-for-non-technical.md) | Plain language, export and print for non-technical readers | Medium | In Progress | Feature | -- | 2026-10-05 |
 | [CR-01M4G3V7](CR-01M4G3V7-prevent-or-retire-lesson-lc-003-mechanism-reaches.md) | Prevent or retire lesson LC-003 (mechanism reaches no caller) | Medium | inbox | Improvement | -- | 2026-10-09 |
+| [CR-01M59T2D](CR-01M59T2D-prevent-or-retire-lesson-lc-002-criterion-words.md) | Prevent or retire lesson LC-002 (criterion words outrun the fixture) | Medium | inbox | Improvement | -- | 2026-10-19 |
 
 ## Dependencies
 
