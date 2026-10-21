@@ -1,6 +1,6 @@
 # US-01M59K0E: Serve the portfolio from summary rows scoped to the viewer
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BC2
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

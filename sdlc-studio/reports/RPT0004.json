@@ -3,9 +3,14 @@
   "report_id": "RPT0004",
   "run_id": "RUN-01M586XB",
   "retro_id": "RETRO0012",
-  "generated_at": "2026-10-19T10:21:46Z",
+  "generated_at": "2026-10-21T07:19:05Z",
   "window_end": "2026-10-19T10:20:28Z",
-  "signature": null,
+  "signature": {
+    "principal": "Darren Benson",
+    "signed_at": "2026-10-21T07:19:48Z",
+    "report": "RPT0004",
+    "fingerprint": "d3ee004d365ff8fe"
+  },
   "sections": [
     {
       "key": "goal",
@@ -48,7 +53,7 @@
         },
         "verified_sha": {
           "key": "verified_sha",
-          "value": "b247546cbcdf7392ed88fb07ac1d499d91df0465",
+          "value": "349b702a185622c113432f5ba2d7719a8e904637",
           "source": "sdlc-studio/.local/run-state.json"
         }
       },
@@ -935,7 +940,7 @@
           },
           "dora_value": {
             "key": "dora_value",
-            "value": 3,
+            "value": 4,
             "source": "git log"
           },
           "dora_mapping": {
@@ -950,7 +955,7 @@
           },
           "dora_source": {
             "key": "dora_source",
-            "value": "git history - 3 commit(s) on main inside the run window",
+            "value": "git history - 4 commit(s) on main inside the run window",
             "source": "git log"
           }
         },
@@ -962,7 +967,7 @@
           },
           "dora_value": {
             "key": "dora_value",
-            "value": "0h 45m",
+            "value": "0h 50m",
             "source": "git log"
           },
           "dora_mapping": {
@@ -977,7 +982,7 @@
           },
           "dora_source": {
             "key": "dora_source",
-            "value": "git history - first to last of 3 commit(s)",
+            "value": "git history - first to last of 4 commit(s)",
             "source": "git log"
           }
         },
@@ -1366,7 +1371,7 @@
       "not_measured": null
     }
   ],
-  "findings_window_end": "2026-10-19T10:21:46Z",
+  "findings_window_end": "2026-10-21T07:19:05Z",
   "record_paths": "portable",
   "token_ratio": "every-delivered-unit-delegated",
   "restore_pairing": "next-success-after-failure",
@@ -1376,5 +1381,5 @@
   "delegated_tokens": "counted-over-a-zero-meter",
   "agent_minutes": "any-agent-supplied",
   "dora_failures": "failure-or-timed-out-only",
-  "fingerprint": "1cdfeefd9061e878"
+  "fingerprint": "d3ee004d365ff8fe"
 }

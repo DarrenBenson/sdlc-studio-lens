@@ -1,6 +1,6 @@
 # US-01M59K6W: Approve the brand guide for glossary, print and export
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46B36
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

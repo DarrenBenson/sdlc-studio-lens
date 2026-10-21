@@ -1,6 +1,6 @@
 # US-01M59HFV: Refuse a mutation from a non-admin and never return a token
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BZJ
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

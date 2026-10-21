@@ -1,6 +1,6 @@
 # US-01M59KE1: Reach a glossary entry from every metric label
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46B36
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

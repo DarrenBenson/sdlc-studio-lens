@@ -1,6 +1,6 @@
 # EP-01M59KWA: Show a portfolio across the projects a viewer may read
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 10
 > **Parent:** CR-01M46BC2
 > **Created:** 2026-10-19
@@ -14,8 +14,8 @@ Decomposed from CR-01M46BC2. Delivers the work CR-01M46BC2 requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M59K0E: Serve the portfolio from summary rows scoped to the viewer](../stories/US-01M59K0E-serve-the-portfolio-from-summary-rows-scoped-to.md)
-- [ ] [US-01M59KZE: Show a portfolio tile and a no-sprint-records tile](../stories/US-01M59KZE-show-a-portfolio-tile-and-a-no-sprint.md)
+- [x] [US-01M59K0E: Serve the portfolio from summary rows scoped to the viewer](../stories/US-01M59K0E-serve-the-portfolio-from-summary-rows-scoped-to.md)
+- [x] [US-01M59KZE: Show a portfolio tile and a no-sprint-records tile](../stories/US-01M59KZE-show-a-portfolio-tile-and-a-no-sprint.md)
 
 ## Acceptance Criteria (Epic Level)
 

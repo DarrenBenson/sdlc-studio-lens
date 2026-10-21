@@ -7,7 +7,7 @@ A viewer signs in with GitHub and sees only repositories they can read.
 **Verdict: Judged achieved** - A viewer signs in with GitHub and the reads that were reviewed are limited to repositories they can read. Portfolio and export shipped in the same batch and are outside this sentence.
 
 > **Run:** 2026-10-18T18:57:44Z to 2026-10-19T10:20:28Z (15.4h)
-> **Verified on:** b247546cbcdf7392ed88fb07ac1d499d91df0465   **Fingerprint:** 1cdfeefd9061e878
+> **Verified on:** 349b702a185622c113432f5ba2d7719a8e904637   **Fingerprint:** d3ee004d365ff8fe
 
 ## Estimates
 
@@ -82,7 +82,7 @@ size, plan and added together: 48.
 
 | Signed by | Date | Fingerprint signed |
 | --- | --- | --- |
-| not yet signed | not yet signed | not yet signed |
+| Darren Benson | 2026-10-21T07:19:48Z | d3ee004d365ff8fe |
 
 Signing records the principal, the date and this report's fingerprint against RUN-01M586XB.
 
@@ -98,8 +98,8 @@ Delegated: NOT MEASURED - no delegated agent supplied a total, which is not the 
 
 | Key | This run | Mapping | Elite band | Derived from |
 | --- | --- | --- | --- | --- |
-| Deployment frequency | 3 | a push to main IS the deployment in this trunk-based repository: there is no separate deploy step, and CI on that commit is what decides whether the change stood up; with no forge run data a deployment is counted as a commit on main inside the run window | on demand | git history - 3 commit(s) on main inside the run window |
-| Lead time for changes | 0h 45m | the span from the run's first commit on main to its last - per-commit lead time is not derived, because the work is committed locally and pushed in batches | under a day | git history - first to last of 3 commit(s) |
+| Deployment frequency | 4 | a push to main IS the deployment in this trunk-based repository: there is no separate deploy step, and CI on that commit is what decides whether the change stood up; with no forge run data a deployment is counted as a commit on main inside the run window | on demand | git history - 4 commit(s) on main inside the run window |
+| Lead time for changes | 0h 50m | the span from the run's first commit on main to its last - per-commit lead time is not derived, because the work is committed locally and pushed in batches | under a day | git history - first to last of 4 commit(s) |
 | Change failure rate | NOT MEASURED - no forge run data | a push to main IS the deployment in this trunk-based repository: there is no separate deploy step, and CI on that commit is what decides whether the change stood up; the rate is the share of push-triggered CI runs on main that concluded failure or timed out - a cancelled or skipped run is not a failed deployment | 0-15% | no push-triggered CI run is readable for this run window |
 | Time to restore | NOT MEASURED - no forge run data | per red streak on main, in creation order, the span from its first failure's conclusion to the conclusion of the first push-triggered run created after it that concluded success, floored at zero; the median over the window's restored streaks, or not restored while the window's last streak is still red | under an hour | no push-triggered CI run is readable for this run window |
 

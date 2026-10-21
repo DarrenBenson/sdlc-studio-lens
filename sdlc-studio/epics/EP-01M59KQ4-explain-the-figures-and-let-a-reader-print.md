@@ -1,6 +1,6 @@
 # EP-01M59KQ4: Explain the figures and let a reader print or export them
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 12
 > **Parent:** CR-01M46B36
 > **Created:** 2026-10-19
@@ -14,9 +14,9 @@ Decomposed from CR-01M46B36. Delivers the work CR-01M46B36 requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M59KE1: Reach a glossary entry from every metric label](../stories/US-01M59KE1-reach-a-glossary-entry-from-every-metric-label.md)
-- [ ] [US-01M59K7A: Print the report and portfolio to A4 and export their tables as CSV](../stories/US-01M59K7A-print-the-report-and-portfolio-to-a4-and.md)
-- [ ] [US-01M59K6W: Approve the brand guide for glossary, print and export](../stories/US-01M59K6W-approve-the-brand-guide-for-glossary-print-and.md)
+- [x] [US-01M59KE1: Reach a glossary entry from every metric label](../stories/US-01M59KE1-reach-a-glossary-entry-from-every-metric-label.md)
+- [x] [US-01M59K7A: Print the report and portfolio to A4 and export their tables as CSV](../stories/US-01M59K7A-print-the-report-and-portfolio-to-a4-and.md)
+- [x] [US-01M59K6W: Approve the brand guide for glossary, print and export](../stories/US-01M59K6W-approve-the-brand-guide-for-glossary-print-and.md)
 
 ## Acceptance Criteria (Epic Level)
 

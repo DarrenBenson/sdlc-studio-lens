@@ -1,6 +1,6 @@
 # US-01M59H3J: Sync through a GitHub App installation and keep a legacy PAT working
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BZJ
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

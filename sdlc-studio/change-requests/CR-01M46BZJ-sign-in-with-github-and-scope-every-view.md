@@ -1,6 +1,6 @@
 # CR-01M46BZJ: Sign in with GitHub and scope every view to what the viewer can read
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M59HDG
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05

@@ -1,6 +1,6 @@
 # US-01M59K7A: Print the report and portfolio to A4 and export their tables as CSV
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46B36
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

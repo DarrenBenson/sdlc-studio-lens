@@ -1,6 +1,6 @@
 # CR-01M46BC2: Portfolio roll-up across projects
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M59KWA
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05

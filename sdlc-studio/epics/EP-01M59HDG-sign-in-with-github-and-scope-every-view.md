@@ -1,6 +1,6 @@
 # EP-01M59HDG: Sign in with GitHub and scope every view
 
-> **Status:** Draft
+> **Status:** Done
 > **Derived Point Total:** 26
 > **Parent:** CR-01M46BZJ
 > **Created:** 2026-10-19
@@ -14,10 +14,10 @@ Decomposed from CR-01M46BZJ. Delivers the work CR-01M46BZJ requested.
 
 ## Story Breakdown
 
-- [ ] [US-01M59HPS: Refuse an API call that has no session](../stories/US-01M59HPS-refuse-an-api-call-that-has-no-session.md)
-- [ ] [US-01M59HTP: Hide a project the signed-in viewer cannot read](../stories/US-01M59HTP-hide-a-project-the-signed-in-viewer-cannot.md)
-- [ ] [US-01M59HFV: Refuse a mutation from a non-admin and never return a token](../stories/US-01M59HFV-refuse-a-mutation-from-a-non-admin-and.md)
-- [ ] [US-01M59H3J: Sync through a GitHub App installation and keep a legacy PAT working](../stories/US-01M59H3J-sync-through-a-github-app-installation-and-keep.md)
+- [x] [US-01M59HPS: Refuse an API call that has no session](../stories/US-01M59HPS-refuse-an-api-call-that-has-no-session.md)
+- [x] [US-01M59HTP: Hide a project the signed-in viewer cannot read](../stories/US-01M59HTP-hide-a-project-the-signed-in-viewer-cannot.md)
+- [x] [US-01M59HFV: Refuse a mutation from a non-admin and never return a token](../stories/US-01M59HFV-refuse-a-mutation-from-a-non-admin-and.md)
+- [x] [US-01M59H3J: Sync through a GitHub App installation and keep a legacy PAT working](../stories/US-01M59H3J-sync-through-a-github-app-installation-and-keep.md)
 
 ## Acceptance Criteria (Epic Level)
 

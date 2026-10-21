@@ -1,6 +1,6 @@
 # CR-01M46B36: Plain language, export and print for non-technical readers
 
-> **Status:** In Progress
+> **Status:** Complete
 > **Decomposed-into:** EP-01M59KQ4
 > **Triaged-by:** Darren Benson; human; v1
 > **Created:** 2026-10-05

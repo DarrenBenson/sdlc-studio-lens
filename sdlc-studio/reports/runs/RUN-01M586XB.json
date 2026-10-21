@@ -2,8 +2,8 @@
   "schema": 1,
   "run_id": "RUN-01M586XB",
   "started_at": "2026-10-18T18:57:44Z",
-  "ended_at": null,
-  "outcome": "running",
+  "ended_at": "2026-10-21T07:19:48Z",
+  "outcome": "goal-reached",
   "goal": "done",
   "batch": [
     "US01M59H3J",
@@ -301,6 +301,11 @@
       "at": "2026-10-19T10:21:31Z",
       "outstanding": 0,
       "stages": []
+    },
+    {
+      "at": "2026-10-21T07:18:45Z",
+      "outstanding": 0,
+      "stages": []
     }
   ],
   "close_not_measured": [
@@ -310,7 +315,7 @@
       "detail": "no per-unit telemetry, no measured run total and no supplied sprint total, so what this sprint cost is not attributable - which is not zero"
     }
   ],
-  "close_tree": "3ba44aa0c78d6801c5e6bcd0e034dd7785b75794",
+  "close_tree": "78100aa65c3aaa1f89b878336215062a5fa4ad6e",
   "report_gate_clear": [
     "US01M59H3J",
     "US01M59HFV",
@@ -322,7 +327,7 @@
     "US01M59KE1",
     "US01M59KZE"
   ],
-  "verified_sha": "b247546cbcdf7392ed88fb07ac1d499d91df0465",
+  "verified_sha": "349b702a185622c113432f5ba2d7719a8e904637",
   "close_known_issues": [],
   "ci_runs": {
     "source": "gh run list",
@@ -365,6 +370,14 @@
   },
   "report_discharged": [],
   "report": "RPT0004",
-  "report_fingerprint": "1cdfeefd9061e878",
-  "report_window_end": "2026-10-19T10:20:28Z"
+  "report_fingerprint": "d3ee004d365ff8fe",
+  "report_window_end": "2026-10-19T10:20:28Z",
+  "unanswered": [],
+  "unanswered_rulings_from": "RETRO0012",
+  "signature": {
+    "principal": "Darren Benson",
+    "signed_at": "2026-10-21T07:19:48Z",
+    "report": "RPT0004",
+    "fingerprint": "d3ee004d365ff8fe"
+  }
 }

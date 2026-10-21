@@ -1,6 +1,6 @@
 # US-01M59HTP: Hide a project the signed-in viewer cannot read
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BZJ
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new

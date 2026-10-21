@@ -11,8 +11,8 @@
 | Ready | 0 |
 | Planned | 0 |
 | In Progress | 0 |
-| Review | 9 |
-| Done | 64 |
+| Review | 0 |
+| Done | 73 |
 | Not Started | 0 |
 | Superseded | 2 |
 | **Total** | **75** |
@@ -199,25 +199,25 @@
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US-01M59H3J](US-01M59H3J-sync-through-a-github-app-installation-and-keep.md) | Sync through a GitHub App installation and keep a legacy PAT working | Review | 8 | -- |
-| [US-01M59HFV](US-01M59HFV-refuse-a-mutation-from-a-non-admin-and.md) | Refuse a mutation from a non-admin and never return a token | Review | 5 | -- |
-| [US-01M59HPS](US-01M59HPS-refuse-an-api-call-that-has-no-session.md) | Refuse an API call that has no session | Review | 5 | -- |
-| [US-01M59HTP](US-01M59HTP-hide-a-project-the-signed-in-viewer-cannot.md) | Hide a project the signed-in viewer cannot read | Review | 8 | -- |
+| [US-01M59H3J](US-01M59H3J-sync-through-a-github-app-installation-and-keep.md) | Sync through a GitHub App installation and keep a legacy PAT working | Done | 8 | -- |
+| [US-01M59HFV](US-01M59HFV-refuse-a-mutation-from-a-non-admin-and.md) | Refuse a mutation from a non-admin and never return a token | Done | 5 | -- |
+| [US-01M59HPS](US-01M59HPS-refuse-an-api-call-that-has-no-session.md) | Refuse an API call that has no session | Done | 5 | -- |
+| [US-01M59HTP](US-01M59HTP-hide-a-project-the-signed-in-viewer-cannot.md) | Hide a project the signed-in viewer cannot read | Done | 8 | -- |
 
 ### [EP-01M59KQ4: Explain the figures and let a reader print or export them](../epics/EP-01M59KQ4-explain-the-figures-and-let-a-reader-print.md)
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US-01M59K6W](US-01M59K6W-approve-the-brand-guide-for-glossary-print-and.md) | Approve the brand guide for glossary, print and export | Review | 2 | -- |
-| [US-01M59K7A](US-01M59K7A-print-the-report-and-portfolio-to-a4-and.md) | Print the report and portfolio to A4 and export their tables as CSV | Review | 5 | -- |
-| [US-01M59KE1](US-01M59KE1-reach-a-glossary-entry-from-every-metric-label.md) | Reach a glossary entry from every metric label | Review | 5 | -- |
+| [US-01M59K6W](US-01M59K6W-approve-the-brand-guide-for-glossary-print-and.md) | Approve the brand guide for glossary, print and export | Done | 2 | -- |
+| [US-01M59K7A](US-01M59K7A-print-the-report-and-portfolio-to-a4-and.md) | Print the report and portfolio to A4 and export their tables as CSV | Done | 5 | -- |
+| [US-01M59KE1](US-01M59KE1-reach-a-glossary-entry-from-every-metric-label.md) | Reach a glossary entry from every metric label | Done | 5 | -- |
 
 ### [EP-01M59KWA: Show a portfolio across the projects a viewer may read](../epics/EP-01M59KWA-show-a-portfolio-across-the-projects-a-viewer.md)
 
 | ID | Title | Status | Points | Owner |
 | --- | --- | --- | --- | --- |
-| [US-01M59K0E](US-01M59K0E-serve-the-portfolio-from-summary-rows-scoped-to.md) | Serve the portfolio from summary rows scoped to the viewer | Review | 5 | -- |
-| [US-01M59KZE](US-01M59KZE-show-a-portfolio-tile-and-a-no-sprint.md) | Show a portfolio tile and a no-sprint-records tile | Review | 5 | -- |
+| [US-01M59K0E](US-01M59K0E-serve-the-portfolio-from-summary-rows-scoped-to.md) | Serve the portfolio from summary rows scoped to the viewer | Done | 5 | -- |
+| [US-01M59KZE](US-01M59KZE-show-a-portfolio-tile-and-a-no-sprint.md) | Show a portfolio tile and a no-sprint-records tile | Done | 5 | -- |
 
 ## All Stories
 
@@ -289,15 +289,15 @@
 | [US-01M4R0Z3](US-01M4R0Z3-show-each-dora-figure-with-its-band-and.md) | Show each DORA figure with its band and mapping | EP-01M4R09A | Done | 5 | -- |
 | [US-01M4R0HM](US-01M4R0HM-flag-a-done-unit-whose-check-or-review.md) | Flag a Done unit whose check or review does not support it | EP-01M4R0AV | Done | 8 | -- |
 | [US-01M4R0JW](US-01M4R0JW-list-decisions-lesson-classes-and-retros-linked-to.md) | List decisions, lesson classes and retros linked to their sprint | EP-01M4R0Q7 | Done | 8 | -- |
-| [US-01M59HPS](US-01M59HPS-refuse-an-api-call-that-has-no-session.md) | Refuse an API call that has no session | EP-01M59HDG | Review | 5 | -- |
-| [US-01M59HTP](US-01M59HTP-hide-a-project-the-signed-in-viewer-cannot.md) | Hide a project the signed-in viewer cannot read | EP-01M59HDG | Review | 8 | -- |
-| [US-01M59HFV](US-01M59HFV-refuse-a-mutation-from-a-non-admin-and.md) | Refuse a mutation from a non-admin and never return a token | EP-01M59HDG | Review | 5 | -- |
-| [US-01M59H3J](US-01M59H3J-sync-through-a-github-app-installation-and-keep.md) | Sync through a GitHub App installation and keep a legacy PAT working | EP-01M59HDG | Review | 8 | -- |
-| [US-01M59K0E](US-01M59K0E-serve-the-portfolio-from-summary-rows-scoped-to.md) | Serve the portfolio from summary rows scoped to the viewer | EP-01M59KWA | Review | 5 | -- |
-| [US-01M59KZE](US-01M59KZE-show-a-portfolio-tile-and-a-no-sprint.md) | Show a portfolio tile and a no-sprint-records tile | EP-01M59KWA | Review | 5 | -- |
-| [US-01M59KE1](US-01M59KE1-reach-a-glossary-entry-from-every-metric-label.md) | Reach a glossary entry from every metric label | EP-01M59KQ4 | Review | 5 | -- |
-| [US-01M59K7A](US-01M59K7A-print-the-report-and-portfolio-to-a4-and.md) | Print the report and portfolio to A4 and export their tables as CSV | EP-01M59KQ4 | Review | 5 | -- |
-| [US-01M59K6W](US-01M59K6W-approve-the-brand-guide-for-glossary-print-and.md) | Approve the brand guide for glossary, print and export | EP-01M59KQ4 | Review | 2 | -- |
+| [US-01M59HPS](US-01M59HPS-refuse-an-api-call-that-has-no-session.md) | Refuse an API call that has no session | EP-01M59HDG | Done | 5 | -- |
+| [US-01M59HTP](US-01M59HTP-hide-a-project-the-signed-in-viewer-cannot.md) | Hide a project the signed-in viewer cannot read | EP-01M59HDG | Done | 8 | -- |
+| [US-01M59HFV](US-01M59HFV-refuse-a-mutation-from-a-non-admin-and.md) | Refuse a mutation from a non-admin and never return a token | EP-01M59HDG | Done | 5 | -- |
+| [US-01M59H3J](US-01M59H3J-sync-through-a-github-app-installation-and-keep.md) | Sync through a GitHub App installation and keep a legacy PAT working | EP-01M59HDG | Done | 8 | -- |
+| [US-01M59K0E](US-01M59K0E-serve-the-portfolio-from-summary-rows-scoped-to.md) | Serve the portfolio from summary rows scoped to the viewer | EP-01M59KWA | Done | 5 | -- |
+| [US-01M59KZE](US-01M59KZE-show-a-portfolio-tile-and-a-no-sprint.md) | Show a portfolio tile and a no-sprint-records tile | EP-01M59KWA | Done | 5 | -- |
+| [US-01M59KE1](US-01M59KE1-reach-a-glossary-entry-from-every-metric-label.md) | Reach a glossary entry from every metric label | EP-01M59KQ4 | Done | 5 | -- |
+| [US-01M59K7A](US-01M59K7A-print-the-report-and-portfolio-to-a4-and.md) | Print the report and portfolio to A4 and export their tables as CSV | EP-01M59KQ4 | Done | 5 | -- |
+| [US-01M59K6W](US-01M59K6W-approve-the-brand-guide-for-glossary-print-and.md) | Approve the brand guide for glossary, print and export | EP-01M59KQ4 | Done | 2 | -- |
 
 ## Notes
 

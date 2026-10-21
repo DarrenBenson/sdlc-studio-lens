@@ -9,8 +9,8 @@
 | --- | --- |
 | Proposed | 0 |
 | Approved | 0 |
-| In Progress | 3 |
-| Complete | 32 |
+| In Progress | 0 |
+| Complete | 35 |
 | Rejected | 0 |
 | Deferred | 0 |
 | inbox | 2 |
@@ -57,9 +57,9 @@
 | [CR-01M46BPJ](CR-01M46BPJ-dora-and-flow-view.md) | DORA and flow view | Medium | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46B04](CR-01M46B04-quality-evidence-view.md) | Quality evidence view | Medium | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M46BT9](CR-01M46BT9-lessons-decisions-and-retros-view.md) | Lessons, decisions and retros view | Medium | Complete | Feature | -- | 2026-10-05 |
-| [CR-01M46BZJ](CR-01M46BZJ-sign-in-with-github-and-scope-every-view.md) | Sign in with GitHub and scope every view to what the viewer can read | High | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46BC2](CR-01M46BC2-portfolio-roll-up-across-projects.md) | Portfolio roll-up across projects | Medium | In Progress | Feature | -- | 2026-10-05 |
-| [CR-01M46B36](CR-01M46B36-plain-language-export-and-print-for-non-technical.md) | Plain language, export and print for non-technical readers | Medium | In Progress | Feature | -- | 2026-10-05 |
+| [CR-01M46BZJ](CR-01M46BZJ-sign-in-with-github-and-scope-every-view.md) | Sign in with GitHub and scope every view to what the viewer can read | High | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46BC2](CR-01M46BC2-portfolio-roll-up-across-projects.md) | Portfolio roll-up across projects | Medium | Complete | Feature | -- | 2026-10-05 |
+| [CR-01M46B36](CR-01M46B36-plain-language-export-and-print-for-non-technical.md) | Plain language, export and print for non-technical readers | Medium | Complete | Feature | -- | 2026-10-05 |
 | [CR-01M4G3V7](CR-01M4G3V7-prevent-or-retire-lesson-lc-003-mechanism-reaches.md) | Prevent or retire lesson LC-003 (mechanism reaches no caller) | Medium | inbox | Improvement | -- | 2026-10-09 |
 | [CR-01M59T2D](CR-01M59T2D-prevent-or-retire-lesson-lc-002-criterion-words.md) | Prevent or retire lesson LC-002 (criterion words outrun the fixture) | Medium | inbox | Improvement | -- | 2026-10-19 |
 

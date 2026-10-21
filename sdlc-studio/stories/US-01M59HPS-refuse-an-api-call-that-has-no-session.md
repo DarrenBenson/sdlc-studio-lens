@@ -1,6 +1,6 @@
 # US-01M59HPS: Refuse an API call that has no session
 
-> **Status:** Review
+> **Status:** Done
 > **Delivers:** CR-01M46BZJ
 > **Created:** 2026-10-19
 > **Created-by:** sdlc-studio new
