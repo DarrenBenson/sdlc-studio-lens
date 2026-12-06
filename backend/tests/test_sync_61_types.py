@@ -26,8 +26,10 @@ async def test_six_one_types_are_not_other(session: AsyncSession, tmp_path: Path
     project = await _create_project(session, str(sdlc))
     await sync_project(project, session)
     rows = (
-        await session.execute(select(Document).where(Document.project_id == project.id))
-    ).scalars().all()
+        (await session.execute(select(Document).where(Document.project_id == project.id)))
+        .scalars()
+        .all()
+    )
     types = {doc.doc_id: doc.doc_type for doc in rows}
     assert types["IS-01M4IS010-a-gap"] == "issue"
     assert types["SC-01M4SC010-next"] == "charter"

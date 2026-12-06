@@ -170,7 +170,7 @@ def cost_view(payload: dict) -> dict:
             )
     figures = cost.get("figures") or {}
     cal = calibration.get("figures") or {}
-    delivered = (_named_section(payload, "delivered").get("figures") or {})
+    delivered = _named_section(payload, "delivered").get("figures") or {}
     return {
         "report_id": payload.get("report_id"),
         "run_id": payload.get("run_id"),

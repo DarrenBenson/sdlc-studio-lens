@@ -85,7 +85,11 @@ jobs:
     # nowhere at all, and a UI rewrite silently invalidated settings.spec.ts while
     # 976 unit tests stayed green (RETRO-0006). Do not let this job rot back into
     # being skipped: if it is red, fix it or delete the suite - never ignore it.
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: once ubuntu-latest became 26.04, `playwright install`
+    # refused it ("Playwright does not support chromium on ubuntu26.04-x64") and the
+    # suite stopped running (BG-01M95CBJ). Move to a newer image only when the pinned
+    # Playwright supports it.
+    runs-on: ubuntu-24.04
     # The Playwright webServer block boots two servers; if either hangs, fail in 20
     # minutes rather than sitting on the 6-hour default.
     timeout-minutes: 20

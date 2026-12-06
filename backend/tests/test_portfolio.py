@@ -151,9 +151,7 @@ class TestPortfolio:
         clear_read_cache()
         monkeypatch.setattr(settings, "admin_logins", "maya")
         _sign_in(session)
-        session.add(
-            Project(slug="bare", name="Bare", source_type="local", sdlc_path="/tmp/bare")
-        )
+        session.add(Project(slug="bare", name="Bare", source_type="local", sdlc_path="/tmp/bare"))
         await session.commit()
         client.cookies.set(COOKIE, "sess-maya")
 
