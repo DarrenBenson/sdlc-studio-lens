@@ -24,8 +24,9 @@ Give the e2e run a signed-in viewer: seed a session in the scratch database glob
 ## Acceptance Criteria
 
 - [ ] **AC1** global-setup.ts creates and syncs the fixture project as a signed-in viewer
-  - **Verify:** manual: gh run list --branch main --limit 1 shows the e2e job succeeded
+  - **Verify:** manual: the e2e job's log shows global-setup created and synced e2e-test-project with no 401
 - [ ] **AC2** The e2e job on main is green
+  - **Verify:** manual: gh run list --branch main --limit 1 shows the e2e job succeeded
 
 ## Impact
 
