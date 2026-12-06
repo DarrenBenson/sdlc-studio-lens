@@ -12,8 +12,8 @@
 | Verified | 0 |
 | Closed | 0 |
 | Won't Fix | 0 |
-| inbox | 0 |
-| **Total** | **19** |
+| inbox | 1 |
+| **Total** | **20** |
 
 ## By Severity
 
@@ -43,6 +43,7 @@
 | [BG-01M46B27](BG-01M46B27-production-compose-file-pins-a-stale-image-tag.md) | Production compose file pins a stale image tag | Medium | Medium | Fixed | -- | -- | 2026-10-05 |
 | [BG01M46XRK](BG-01M46XRK-backend-cannot-start-on-a-fresh-install-sqlalchemy.md) | BG-01M46XRK | High | Medium | Fixed | -- | -- | 2026-10-05 |
 | [BG-01M95CBJ](BG-01M95CBJ-ci-on-main-is-red-three-backend-files.md) | CI on main is red: three backend files fail ruff format, and the e2e job cannot install Chromium on Ubuntu 26.04 | High | Medium | In Progress | -- | -- | 2026-12-06 |
+| [BG-01M95C9Z](BG-01M95C9Z-the-e2e-suite-is-refused-at-setup-since.md) | The e2e suite is refused at setup since GitHub sign-in: global-setup creates the fixture project without signing in (401) | High | Medium | inbox | -- | -- | 2026-12-06 |
 
 ## Notes
 
