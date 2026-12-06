@@ -1,6 +1,7 @@
 # CR-01M59T2D: Prevent or retire lesson LC-002 (criterion words outrun the fixture)
 
 > **Status:** inbox
+> **Difficulty:** low
 > **Priority:** Medium
 > **Type:** Improvement
 > **Size:** M

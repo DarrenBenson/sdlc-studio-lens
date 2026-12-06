@@ -1,6 +1,7 @@
 # CR-01M4G3V7: Prevent or retire lesson LC-003 (mechanism reaches no caller)
 
 > **Status:** inbox
+> **Difficulty:** low
 > **Priority:** Medium
 > **Type:** Improvement
 > **Size:** M

@@ -51,6 +51,8 @@ the `| Status | Count |` table with a `**Total**` row, which `reconcile` maintai
 human-checked AC, write `Verify: manual <what to check>` so it is counted *manual*; never
 hand-stamp `Verified:` for an AC a machine did not check.
 
+**Integrate continuously.** Commit each unit to `main` when its gate passes and push `main`; open no PR and push no branch unless `release_strategy` is `pr-required`. After the push, wait on its CI run with one blocking command under a timeout, never a polling loop, and read a red main before pushing again.
+
 Every substantive change flows through the skill:
 **CR / RFC -> Epic -> Story -> code plan -> code implement -> code verify -> reconcile ->
 review.** No ad-hoc coding. Default to TDD: author the `Verify:` expression or failing test
