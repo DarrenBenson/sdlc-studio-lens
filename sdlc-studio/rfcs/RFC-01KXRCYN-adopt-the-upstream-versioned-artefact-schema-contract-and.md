@@ -1,6 +1,9 @@
 # RFC-01KXRCYN: Adopt the upstream versioned artefact schema contract and become its reference consumer
 
-> **Status:** inbox
+> **Status:** Superseded
+> **Supersession Note:** Superseded 2026-12-13 by operator decision, before this RFC was triaged. RFC-01M46B5Y already reads every artefact through one adapter per (kind, schema) and never computes a competing figure; this RFC is the same principle applied to the markdown headers and health rules. Its recommendation (pin and parse the upstream contract, display upstream health rather than define it, a consumer contract page) is now the "Schema contract" section of RFC-01M46B5Y, and its open decisions D1/D2 are D5/D6 there. Its D3 (whether the evidence-viewer fields ride the same parser work) is answered by the fold itself.
+> **Superseded By:** RFC-01M46B5Y
+> **Triaged-by:** Darren Benson; human; v1
 > **Priority:** High
 > **Created:** 2026-07-17
 > **Created-by:** sdlc-studio new
