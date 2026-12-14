@@ -1,6 +1,6 @@
 # BG-01M95CBJ: CI on main is red: three backend files fail ruff format, and the e2e job cannot install Chromium on Ubuntu 26.04
 
-> **Status:** In Progress
+> **Status:** Closed
 > **Triaged-by:** Claude Opus 5.5; agent; claude-opus-5-5
 > **Severity:** High
 > **Points:** 1
@@ -38,3 +38,4 @@ main has no passing backend, unit-test or e2e signal for fifteen commits of deli
 | Date | Author | Change |
 | --- | --- | --- |
 | 2026-12-06 | sdlc-studio | Filed |
+| 2026-12-14 | Claude Opus 5.5 | Closed: CI run 49186840244 on main green for backend, frontend and e2e |

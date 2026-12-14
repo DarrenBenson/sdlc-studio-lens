@@ -1,6 +1,7 @@
 # BG-01M95C9Z: The e2e suite is refused at setup since GitHub sign-in: global-setup creates the fixture project without signing in (401)
 
-> **Status:** inbox
+> **Status:** Closed
+> **Triaged-by:** Darren Benson; human; operator
 > **Severity:** High
 > **Points:** 3
 > **Affects:** e2e/global-setup.ts, e2e/playwright.config.ts, e2e/specs
@@ -39,3 +40,4 @@ The e2e suite, the only check of the UI end to end, has not run since sign-in la
 | Date | Author | Change |
 | --- | --- | --- |
 | 2026-12-06 | sdlc-studio | Filed |
+| 2026-12-14 | Claude Opus 5.5 | Closed: CI run 49186840244 on main green for backend, frontend and e2e |

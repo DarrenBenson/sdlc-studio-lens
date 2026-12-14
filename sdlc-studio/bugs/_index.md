@@ -7,12 +7,12 @@
 | Status | Count |
 | -------- | ------- |
 | Open | 0 |
-| In Progress | 1 |
+| In Progress | 0 |
 | Fixed | 18 |
 | Verified | 0 |
-| Closed | 0 |
+| Closed | 2 |
 | Won't Fix | 0 |
-| inbox | 1 |
+| inbox | 0 |
 | **Total** | **20** |
 
 ## By Severity
@@ -38,12 +38,12 @@
 | [BG-01KXARHJ](BG-01KXARHJ-byte-unchanged-documents-keep-stale-doc-type-and.md) | Byte-unchanged documents keep stale doc_type and status after an upgrade (incomplete reparse) | Medium | Medium | Fixed | -- | -- | 2026-07-12 |
 | [BG-01KXB3QF](BG-01KXB3QF-org-listing-failure-aborts-the-entire-repo-browse.md) | Org listing failure aborts the entire repo browse instead of degrading | Medium | Medium | Fixed | -- | -- | 2026-07-12 |
 | [BG-01KXCG98](BG-01KXCG98-unreadable-local-file-is-treated-as-deleted-its.md) | Unreadable local file is treated as deleted: its document is destroyed and the sync reports success | High | Medium | Fixed | -- | -- | 2026-07-13 |
-| [BG-01KXDFGD](BG-01KXDFGD-a-project-interrupted-mid-sync-is-stuck-in.md) | A project interrupted mid-sync is stuck in syncing for ever and can never sync again | High | Medium | Fixed | -- | -- | 2026-07-13 |
+| [BG-01KXDFGD](BG-01KXDFGD-a-project-interrupted-mid-sync-is-stuck-in.md) | A project interrupted mid-sync is stuck in "syncing" for ever and can never sync again | High | Medium | Fixed | -- | -- | 2026-07-13 |
 | [BG-01KXDGA1](BG-01KXDGA1-no-application-log-line-ever-reaches-stdout-every.md) | No application log line ever reaches stdout: every logger call in the app is silently discarded | High | Medium | Fixed | -- | -- | 2026-07-13 |
 | [BG-01M46B27](BG-01M46B27-production-compose-file-pins-a-stale-image-tag.md) | Production compose file pins a stale image tag | Medium | Medium | Fixed | -- | -- | 2026-10-05 |
-| [BG01M46XRK](BG-01M46XRK-backend-cannot-start-on-a-fresh-install-sqlalchemy.md) | BG-01M46XRK | High | Medium | Fixed | -- | -- | 2026-10-05 |
-| [BG-01M95CBJ](BG-01M95CBJ-ci-on-main-is-red-three-backend-files.md) | CI on main is red: three backend files fail ruff format, and the e2e job cannot install Chromium on Ubuntu 26.04 | High | Medium | In Progress | -- | -- | 2026-12-06 |
-| [BG-01M95C9Z](BG-01M95C9Z-the-e2e-suite-is-refused-at-setup-since.md) | The e2e suite is refused at setup since GitHub sign-in: global-setup creates the fixture project without signing in (401) | High | Medium | inbox | -- | -- | 2026-12-06 |
+| [BG01M46XRK](BG-01M46XRK-backend-cannot-start-on-a-fresh-install-sqlalchemy.md) | Backend cannot start on a fresh install: SQLAlchemy 2.1 no longer installs greenlet | High | Medium | Fixed | -- | -- | 2026-10-05 |
+| [BG-01M95CBJ](BG-01M95CBJ-ci-on-main-is-red-three-backend-files.md) | CI on main is red: three backend files fail ruff format, and the e2e job cannot install Chromium on Ubuntu 26.04 | High | Medium | Closed | -- | -- | 2026-12-06 |
+| [BG-01M95C9Z](BG-01M95C9Z-the-e2e-suite-is-refused-at-setup-since.md) | The e2e suite is refused at setup since GitHub sign-in: global-setup creates the fixture project without signing in (401) | High | Medium | Closed | -- | -- | 2026-12-06 |
 
 ## Notes
 
