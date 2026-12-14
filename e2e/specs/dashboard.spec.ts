@@ -1,31 +1,35 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Dashboard", () => {
-  test("displays project card with name and document count", async ({
+  // The dashboard became the portfolio in the sign-in sprint (0b8fa6a): one tile per
+  // project the viewer may read, built from its committed sprint records. The document
+  // count and the global stats cards went with it (BG-01M95C9Z).
+  test("displays the project tile with its sprint summary and sync time", async ({
     page,
   }) => {
     await page.goto("/");
 
-    // Project card is a link wrapping the heading
+    // Project tile is a link wrapping the heading
     const main = page.locator("main");
     const card = main.getByRole("link", { name: /E2E Test Project/ });
     await expect(card).toBeVisible();
 
-    // Card should show document count
-    await expect(card.getByText("documents")).toBeVisible();
+    // The fixture commits no sprint reports, and the tile says so rather than inventing figures
+    await expect(card.getByText("no sprint records")).toBeVisible();
+    await expect(card.getByText(/^Synced /)).toBeVisible();
   });
 
-  test("shows global stats", async ({ page }) => {
+  test("shows the portfolio heading and CSV export", async ({ page }) => {
     await page.goto("/");
 
     const main = page.locator("main");
-    // Stats cards show "Projects" and "Documents" labels
-    await expect(main.getByText("Projects", { exact: true })).toBeVisible();
-    await expect(main.getByText("Documents", { exact: true })).toBeVisible();
+    await expect(main.getByRole("heading", { name: "Portfolio" })).toBeVisible();
+    await expect(main.getByRole("button", { name: "Export CSV" })).toBeVisible();
   });
 
-  test("shows story completion progress ring", async ({ page }) => {
-    await page.goto("/");
+  test("shows story completion progress ring on the project page", async ({ page }) => {
+    // The ring moved from the dashboard to the project page with the portfolio
+    await page.goto("/projects/e2e-test-project");
 
     await expect(page.getByText("Story Completion")).toBeVisible();
   });

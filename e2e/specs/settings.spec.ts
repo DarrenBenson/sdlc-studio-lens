@@ -40,7 +40,7 @@ test.describe("Settings - Project Management", () => {
     const nameInput = page.getByPlaceholder("Project Name");
     await nameInput.clear();
     await nameInput.fill("E2E Test Project Renamed");
-    await page.getByRole("button", { name: "Save" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
 
     // Should show success notification
     await expect(
@@ -57,7 +57,7 @@ test.describe("Settings - Project Management", () => {
       .click();
     await nameInput.clear();
     await nameInput.fill("E2E Test Project");
-    await page.getByRole("button", { name: "Save" }).click();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(
       page.getByText('Project "E2E Test Project" updated.'),
     ).toBeVisible();

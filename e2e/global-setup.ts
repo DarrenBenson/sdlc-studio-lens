@@ -1,11 +1,56 @@
 import { execSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import fs from "node:fs";
 import path from "node:path";
+
+import { E2E_ADMIN_LOGIN, STORAGE_STATE } from "./auth";
 
 const BACKEND_DIR = path.resolve(__dirname, "../backend");
 const DB_PATH = "/tmp/sdlc-lens-e2e.db";
 const DB_URL = `sqlite+aiosqlite:///${DB_PATH}`;
 const API_BASE = "http://localhost:8000/api/v1";
 const FIXTURES_DIR = path.resolve(__dirname, "fixtures/sdlc-docs");
+const SESSION_COOKIE = "sdlc_lens_session";
+
+// The API sits behind GitHub sign-in (BG-01M95C9Z). The e2e run cannot do the OAuth
+// dance, so it seeds a server-side session for an admin login straight into the scratch
+// database - exactly the row the /auth/callback route writes - and every request, from
+// this setup and from the browser, carries that session's cookie. The backend webServer
+// names the same login in SDLC_LENS_ADMIN_LOGINS (playwright.config.ts).
+const SESSION_ID = randomBytes(32).toString("base64url");
+const AUTH_HEADERS = { Cookie: `${SESSION_COOKIE}=${SESSION_ID}` };
+
+function seedAdminSession(): void {
+  const script = [
+    "import sqlite3, sys",
+    "db = sqlite3.connect(sys.argv[1])",
+    "db.execute('INSERT INTO viewer_sessions (id, login, access_token, expires_at) "
+      + "VALUES (?, ?, NULL, ?)', (sys.argv[2], sys.argv[3], '2099-01-01 00:00:00.000000'))",
+    "db.commit()",
+  ].join("\n");
+  execSync(`python3 -c "${script}" ${DB_PATH} ${SESSION_ID} ${E2E_ADMIN_LOGIN}`, {
+    stdio: "pipe",
+  });
+  fs.mkdirSync(path.dirname(STORAGE_STATE), { recursive: true });
+  fs.writeFileSync(
+    STORAGE_STATE,
+    JSON.stringify({
+      cookies: [
+        {
+          name: SESSION_COOKIE,
+          value: SESSION_ID,
+          domain: "localhost",
+          path: "/",
+          expires: -1,
+          httpOnly: true,
+          secure: false,
+          sameSite: "Lax",
+        },
+      ],
+      origins: [],
+    }),
+  );
+}
 
 async function waitForServer(
   url: string,
@@ -30,7 +75,7 @@ async function pollSyncComplete(
 ): Promise<void> {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
-    const res = await fetch(`${API_BASE}/projects/${slug}`);
+    const res = await fetch(`${API_BASE}/projects/${slug}`, { headers: AUTH_HEADERS });
     if (res.ok) {
       const project = (await res.json()) as { sync_status: string };
       if (project.sync_status === "synced") return;
@@ -68,20 +113,24 @@ export default async function globalSetup(): Promise<void> {
     },
     stdio: "pipe",
   });
+  seedAdminSession();
 
   // Wait for backend to be ready
   await waitForServer(`${API_BASE}/system/health`);
 
   // A crashed previous run can leave the fixture behind (the teardown removes the DB, but
   // only if it got to run). Clear it first so setup is idempotent rather than fragile.
-  await fetch(`${API_BASE}/projects/e2e-test-project`, { method: "DELETE" }).catch(
+  await fetch(`${API_BASE}/projects/e2e-test-project`, {
+    method: "DELETE",
+    headers: AUTH_HEADERS,
+  }).catch(
     () => undefined,
   );
 
   // Create fixture project
   const createRes = await fetch(`${API_BASE}/projects`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...AUTH_HEADERS },
     body: JSON.stringify({
       name: "E2E Test Project",
       sdlc_path: FIXTURES_DIR,
@@ -96,6 +145,7 @@ export default async function globalSetup(): Promise<void> {
   // Trigger sync
   const syncRes = await fetch(`${API_BASE}/projects/e2e-test-project/sync`, {
     method: "POST",
+    headers: AUTH_HEADERS,
   });
 
   if (!syncRes.ok) {

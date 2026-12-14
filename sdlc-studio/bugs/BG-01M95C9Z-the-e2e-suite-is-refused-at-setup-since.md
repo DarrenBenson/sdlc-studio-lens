@@ -19,7 +19,9 @@ Push main; the e2e job fails in global-setup.ts at 'Failed to create fixture pro
 
 ## Proposed Fix
 
-Give the e2e run a signed-in viewer: seed a session in the scratch database global-setup migrates, sign it with the e2e session secret, set the admin login for the test backend, send the cookie on setup's API calls and hand the browser a storage state carrying it; then re-check the specs written before sign-in.
+Give the e2e run a signed-in viewer: seed a session in the scratch database global-setup migrates, set the admin login for the test backend, send the cookie on setup's API calls and hand the browser a storage state carrying it; then re-check the specs written before sign-in.
+
+**As delivered (2026-12-14):** the session cookie is an unsigned server-side session id (`api/auth.py`), so nothing is signed. global-setup seeds a `viewer_sessions` row for `e2e-admin` after Alembic, sends its cookie on setup's API calls, and writes a Playwright storageState carrying it. The backend webServer sets `SDLC_LENS_ADMIN_LOGINS=e2e-admin`. Four specs written before sign-in were updated to the current UI: the dashboard is now the Portfolio (0b8fa6a), the story-completion ring lives on the project page, and Settings gained a "Save price table" button, so "Save" needs an exact match. Run in mcr.microsoft.com/playwright:v1.58.2-noble: 43 passed on the first attempt.
 
 ## Acceptance Criteria
 
